@@ -63,7 +63,7 @@
     try { hid = +localStorage.getItem(PROMO) || 0; } catch (e) {}
     card.hidden = !paid && (!free() || (!slug && hid > Date.now() - 14 * 86400000));
     if (card.hidden) return;
-    card.innerHTML = '<div><div class="pm-tag">Premium' + (paid ? '' : ', ' + price() + ' once') + '</div><h2></h2><p></p><div class="pm-acts">'
+    card.innerHTML = '<div><div class="pm-tag">Premium' + (paid ? '' : ', ' + price() + ' once, plus tax') + '</div><h2></h2><p></p><div class="pm-acts">'
       + (paid ? '<a class="pm-btn" href="premium.html' + (slug ? '?event=' + slug : '') + '">Open my dashboard</a>'
               : '<a class="pm-btn" href="premium.html' + (slug ? '?event=' + slug : '') + '">See everything in Premium</a><a class="pm-btn alt" href="premium.html' + (slug ? '?event=' + slug : '') + '#sample">Try a free sample</a>')
       + '</div></div><div class="pm-tiles">'
@@ -118,7 +118,7 @@
     el.style.cssText = 'font-size:15px;line-height:1.55;color:var(--ink-soft);text-align:center;margin:22px auto 0;max-width:460px;';
     var n = +bank[SLUG] || 0;
     el.innerHTML = 'Want to know why you missed what you missed? Premium mock exams explain every answer'
-      + (n ? ', with ' + n + ' extra exam-style questions for this event' : '') + '. <a href="premium.html" style="color:var(--accent);white-space:nowrap">See Premium, ' + price() + ' once</a>';
+      + (n ? ', with ' + n + ' extra exam-style questions for this event' : '') + '. <a href="premium.html" style="color:var(--accent);white-space:nowrap">See Premium, ' + price() + ' once, plus tax</a>';
     box.appendChild(el);
   }
 
@@ -154,7 +154,7 @@
       + '<div style="display:flex;gap:10px;flex-wrap:wrap;"><a href="premium.html" style="' + btn + 'background:var(--accent,#b91c1c);color:#fff;font-weight:600;">See Premium</a>'
       + '<button type="button" style="' + btn + 'background:transparent;color:inherit;border:1px solid var(--rule);">Not now</button></div>';
     d.querySelector('h2').textContent = title;
-    d.querySelector('p').textContent = text + ' Premium is ' + price() + ' once, no subscription.';
+    d.querySelector('p').textContent = text + ' Premium is ' + price() + ' once, plus tax. No subscription.';
     d.querySelector('button').addEventListener('click', function () { d.close(); });
     d.addEventListener('close', function () { d.remove(); });
     document.body.appendChild(d);

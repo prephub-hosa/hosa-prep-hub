@@ -1,6 +1,7 @@
 {
   "priceCents": 499,
   "currency": "usd",
+  "taxCode": "txcd_10103000",
   "name": "HOSA Prep Hub Premium",
   "description": "One-time payment. Access through July 31, 2027. Not affiliated with HOSA-Future Health Professionals.",
   "until": "2027-08-01T07:00:00Z",

@@ -394,7 +394,7 @@
     for (var i = 0; i < 20; i++) map += '<i class="' + (i < 11 ? 'd' : i === 13 ? 'f' : '') + '"></i>';
     var h = '<section class="facts"><div class="fact"><b>' + all + '</b><span>events with mock exams</span></div>'
       + (n ? '<div class="fact"><b>' + n + '</b><span>exam-style questions</span></div>' : '<div class="fact"><b>' + FULL + '</b><span>questions in a full exam</span></div>')
-      + '<div class="fact"><b>100%</b><span>of answers explained</span></div><div class="fact"><b>' + (S.cfg ? money(S.cfg.priceCents) : 'Once') + '</b><span>' + (S.cfg ? 'once, no subscription' : 'not a subscription') + '</span></div></section><div class="wrap">';
+      + '<div class="fact"><b>100%</b><span>of answers explained</span></div><div class="fact"><b>' + (S.cfg ? money(S.cfg.priceCents) : 'Once') + '</b><span>' + (S.cfg ? 'once, plus tax' : 'not a subscription') + '</span></div></section><div class="wrap">';
     if (param('cancelled')) h += '<div class="note">Checkout was cancelled. You weren’t charged.</div>';
     h += '<h2>What you get</h2><p class="sub">Free is for learning the terms. Premium is for finding out if you’re ready, and fixing what isn’t.</p><div class="tiles">'
       + tile(1, '<div class="dots">' + map + '</div>', 'Mock exams for all ' + all + ' events', 'Up to ' + FULL + ' questions against the clock. Flag questions, rule out answers and jump around, then see your pace and your score by topic. Events with fewer terms get shorter exams.')
@@ -409,10 +409,10 @@
     if (S.cfg) {
       h += '<section class="band buybox" id="buy-box"><div><h2>Everything above, for one payment.</h2><ul class="ticks"><li>Works through ' + esc(S.cfg.untilLabel) + ', the whole season</li><li>Full refund within ' + S.cfg.refundDays + ' days if it isn’t for you</li><li>Works on any device you sign in on</li><li>It never renews</li></ul></div><div class="till">'
         + (S.cfg.test ? '<div class="note" style="margin-top:0">Test mode: no real money is taken.</div>' : '')
-        + '<div class="price">' + money(S.cfg.priceCents) + ' <small>once. No subscription.</small></div>'
+        + '<div class="price">' + money(S.cfg.priceCents) + ' <small>once, plus tax. No subscription.</small></div>'
         + (!onSale ? '<p><strong>Opening soon.</strong> Until then, nothing on the site is limited.</p>' : S.user
           ? '<label class="agree"><input type="checkbox" id="agree"><span>I agree to the <a href="legal.html#terms" target="_blank" rel="noopener">terms</a>, and I’m 18 or older or have a parent or guardian’s permission to pay.</span></label>'
-            + '<button class="btn gold" id="buy" disabled>Get Premium</button><p>You’ll pay on Stripe’s secure page. Premium goes to ' + esc(S.user.email) + '.</p>'
+            + '<button class="btn gold" id="buy" disabled>Get Premium</button><p>You’ll see any tax on Stripe’s secure page before you pay. It says “Sold through Link”, which is Stripe’s own checkout. Premium goes to ' + esc(S.user.email) + '.</p>'
           : '<button class="btn gold" id="signin" style="margin-top:20px">Sign in to get Premium</button><p>Premium is tied to your free account, so it works on any device.</p>')
         + '<div class="err" id="buy-err" role="alert"></div></div></section>';
     } else h += '<div class="note" id="buy-box">Premium isn’t on sale yet. You can try the sample exams now.</div>';
@@ -484,7 +484,7 @@
         : low ? ['Drill ' + esc(low.name), 'Your lowest topic, at ' + Math.round(100 * low.right / low.total) + '%. Ten questions, answers as you go.', 'weak', 'Start the drill']
         : miss >= 5 ? ['Clear your mistakes', count(miss, 'question') + ' waiting. Get each one right twice.', 'mistakes', 'Open mistakes']
         : ['Take another mock exam', 'No topic is under 75%. See if it holds against the clock.', 'exam', 'Set one up'];
-      shell((param('paid') ? '<div class="note" style="margin-top:0"><strong>You’re in.</strong> Premium is on through ' + esc(until) + '. Stripe emailed your receipt.</div>' : '')
+      shell((param('paid') ? '<div class="note" style="margin-top:0"><strong>You’re in.</strong> Premium is on through ' + esc(until) + '. Your receipt is in your email, from Link, Stripe’s checkout.</div>' : '')
         + '<h1>' + esc(nameOf(slug)) + '</h1>' + picker(slug)
         + '<div class="top3"><div class="pane"><div class="score" style="gap:20px;flex-wrap:nowrap">' + ring(ready) + '<div><strong style="font-size:18px">Readiness</strong><p style="margin-top:4px">' + (ready === null ? 'Take a mock exam to get your score.' : '60% your last ' + (Math.min(3, taken.length) === 1 ? 'mock exam' : Math.min(3, taken.length) + ' mock exams') + ', 40% terms mastered. A guide, not a prediction.') + '</p></div></div></div>'
         + '<div class="pane">' + (days >= 0 ? '<span class="lbl">Competition</span><div class="huge">' + (days || 'Today') + '</div><p>' + (days ? 'day' + (days === 1 ? '' : 's') + ' to go' : 'You’ve done the work.') + '</p>' : '<span class="lbl">Competition</span><p style="margin-bottom:14px">Set your date to get a countdown and a daily plan.</p><button class="btn glass small" data-v="plan">Set my date</button>') + '</div>'

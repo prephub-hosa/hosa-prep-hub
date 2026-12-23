@@ -171,14 +171,18 @@ async function checkout(req, env, url) {
 
   const form = {
     mode: 'payment',
-    // Live accounts can have Stripe's Managed Payments on by default, which
-    // refuses a product without a tax code and adds a 3.5% fee.
-    'managed_payments[enabled]': 'false',
+    // Stripe is the seller: it works out, collects and pays the sales tax, for
+    // an extra 3.5%. It must also be on in the Stripe dashboard, and it refuses
+    // a product without a tax code.
+    'managed_payments[enabled]': 'true',
     'line_items[0][quantity]': 1,
     'line_items[0][price_data][currency]': PREMIUM.currency,
     'line_items[0][price_data][unit_amount]': PREMIUM.priceCents,
+    // Tax goes on top of the price, never out of it.
+    'line_items[0][price_data][tax_behavior]': 'exclusive',
     'line_items[0][price_data][product_data][name]': PREMIUM.name,
     'line_items[0][price_data][product_data][description]': PREMIUM.description,
+    'line_items[0][price_data][product_data][tax_code]': PREMIUM.taxCode,
     client_reference_id: user.sub,
     'metadata[product]': 'premium', 'metadata[uid]': user.sub,
     // Copied onto the charge, which is what a refund event carries.
@@ -215,7 +219,9 @@ async function webhook(req, env) {
     const have = await db(path);
     // Events can arrive twice or late: never re-open a refunded payment.
     if (have && have.intent === o.payment_intent) return json({ already: true });
-    await db(path, 'PUT', { until: UNTIL, paidAt: event.created * 1000, amount: o.amount_total,
+    // Without the tax, which Stripe keeps back and pays.
+    const amount = o.amount_total - ((o.total_details && o.total_details.amount_tax) || 0);
+    await db(path, 'PUT', { until: UNTIL, paidAt: event.created * 1000, amount,
                             intent: o.payment_intent, source: event.livemode ? 'stripe' : 'stripe-test' });
     return json({ unlocked: true });
   }
