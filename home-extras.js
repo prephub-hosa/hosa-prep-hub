@@ -3658,6 +3658,16 @@ window.hosaXPFlyup = function(el, amount) {
   }
 
   var TOP_CHAPTERS = 25;
+  // Every chapter that has registered, whether or not it has earned XP. Asked
+  // for again each time the board refreshes; the browser keeps it a minute.
+  var REGISTERED = 0;
+  function _loadRegistered() {
+    fetch('/api/chapters').then(function(r) { return r.ok ? r.json() : null; }).then(function(c) {
+      if (!c || !(c.registered > 0) || c.registered === REGISTERED) return;
+      REGISTERED = c.registered;
+      renderChapters();
+    }).catch(function() {});
+  }
   function renderChapters() {
     var section = document.getElementById('lb-chapters-section');
     if (!section) return;
@@ -3725,15 +3735,13 @@ window.hosaXPFlyup = function(el, amount) {
     });
     _renderFeatured(rows);
 
-    // Only chapters whose members have earned something, and only once the
-    // real board has loaded. Refreshed every 20 seconds with the rest of it.
-    var total = LB_OK ? rows.filter(function(r) { return r.xp > 0; }).length : 0;
-    var top = total > TOP_CHAPTERS;
-    var head = (top ? '<div class="ch-live"><span class="ch-live-n">' + fmtNum(total) + '</span>'
-             +   '<span class="ch-live-t">chapters have earned XP so far<small>Live count</small></span></div>' : '')
+    var total = REGISTERED;
+    var top = LB_OK && rows.length > TOP_CHAPTERS;
+    var head = (total > TOP_CHAPTERS ? '<div class="ch-live"><span class="ch-live-n">' + fmtNum(total) + '</span>'
+             +   '<span class="ch-live-t">HOSA chapters registered so far<small>Live count</small></span></div>' : '')
              + '<div class="ch-head"><div>'
              + '<div class="ch-title">' + (top ? 'Top ' + TOP_CHAPTERS + ' chapters' : 'Chapter leaderboard') + '</div>'
-             + '<div class="ch-sub">' + (top ? 'The ' + TOP_CHAPTERS + ' highest out of ' + fmtNum(total) + ', ranked' : 'Ranked') + ' by the XP their members have earned.</div>'
+             + '<div class="ch-sub">' + 'Ranked by the XP their members have earned.</div>'
              + '</div><a href="chapters.html" style="font-family:\'Source Serif 4\',Georgia,serif;font-size:13.5px;color:var(--accent);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;">Register your chapter →</a></div>';
 
     if (!rows.length) {
@@ -3864,6 +3872,7 @@ window.hosaXPFlyup = function(el, amount) {
 
   function refreshAndRender() {
     syncGuest();
+    _loadRegistered();
     // Founding marks come from chapters/, the board from leaderboard/level;
     // render once both are in so a chapter never flickers without its mark.
     _loadFounding(function() {

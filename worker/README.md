@@ -49,7 +49,8 @@ and replace the two Stripe secrets with the live ones.
 `/api/stats` counts visitors, accounts, chapters and page views at most every six
 hours and rounds them down. "Practice questions answered" comes from the last
 time you opened the Impact section of `/admin.html`, so open it now and then.
-`site-stats.js` sets the smallest total worth showing.
+`/api/chapters` is the exact number of registered chapters shown above the chapter
+leaderboard, recounted at most every five minutes. `site-stats.js` sets the smallest total worth showing.
 
 ## 6. Moving again later
 `NEW_HOME` near the top of `pwa.js` is where the old Vercel site forwards

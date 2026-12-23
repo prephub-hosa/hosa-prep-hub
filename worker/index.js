@@ -3,6 +3,7 @@
 
      GET  /api/config          price and whether Premium can be bought
      GET  /api/stats           rounded totals for the home page
+     GET  /api/chapters        how many chapters have registered
      POST /api/checkout        signed-in student -> a Stripe payment page
      POST /api/stripe-webhook  Stripe -> unlock (or, on refund, lock)
 
@@ -57,6 +58,7 @@ async function api(req, env, url, ctx) {
                   test: /^(sk|rk)_test_/.test(env.STRIPE_SECRET_KEY || '') });
   }
   if (route === 'GET /api/stats') return stats(env, ctx);
+  if (route === 'GET /api/chapters') return chapterCount(env);
   if (route === 'POST /api/checkout') return checkout(req, env, url);
   if (route === 'POST /api/stripe-webhook') return webhook(req, env);
   return json({ error: 'Not found' }, 404);
@@ -96,6 +98,32 @@ function roundDown(n) {
   return Math.floor(n / unit) * unit;
 }
 
+/** The leaderboard also leaves marks here for chapters nobody registered. */
+function registered(chapters) {
+  return Object.values(chapters || {}).filter(c => c && c.contactEmail).length;
+}
+
+const CHAPTERS_AGE = 5 * 60e3;
+let chapterTotal = null;
+
+/** The exact number, for the live count above the chapter leaderboard.
+    Recounted at most every five minutes, however many people are looking. */
+async function chapterCount(env) {
+  if (!env.FIREBASE_SERVICE_ACCOUNT) return json({ error: 'Not found' }, 404);
+  const old = t => !t || !(Date.now() - t.at < CHAPTERS_AGE);
+  if (old(chapterTotal)) {
+    const db = await database(env);
+    chapterTotal = await db('public-chapters');
+    if (old(chapterTotal)) {
+      chapterTotal = { n: registered(await db('analytics/chapters')), at: Date.now() };
+      await db('public-chapters', 'PUT', chapterTotal);
+    }
+  }
+  const res = json({ registered: chapterTotal.n });
+  res.headers.set('cache-control', 'public, max-age=60');
+  return res;
+}
+
 async function countStats(db) {
   const keysOf = async p => Object.keys(await db(p, 'GET', undefined, 'shallow=true') || {});
   const [seen, users, chapters, views, snaps] = await Promise.all([
@@ -106,8 +134,7 @@ async function countStats(db) {
     // One per browser. An account id is the same person again, so leave those out.
     visitors: seen.filter(id => id.startsWith('g-')).length,
     accounts: users.length,
-    // The leaderboard also leaves marks here for chapters nobody registered.
-    chapters: Object.values(chapters || {}).filter(c => c && c.contactEmail).length,
+    chapters: registered(chapters),
     views: Object.values(views || {}).reduce((a, day) => a + Object.values(day).reduce((b, n) => b + (+n || 0), 0), 0),
     // Worked out by the admin page's Impact section each time it is opened.
     questions: latest ? +snaps[latest].questions || 0 : 0
