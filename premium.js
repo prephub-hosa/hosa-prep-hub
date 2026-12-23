@@ -228,18 +228,27 @@
       + (n ? '<div class="card"><h3>' + n + ' exam-style questions</h3><p>Written for ' + esc(banked.map(nameOf).join(', ')) + '. Other events use questions built from their term decks.</p></div>' : '')
       + '<div class="card"><h3>Mistakes</h3><p>Every question you miss is saved. Drill them until you get each one right twice.</p></div>'
       + '<div class="card"><h3>Competition plan</h3><p>Enter your event and date. You get a daily to-do list that adjusts as you master terms.</p></div></div>';
-    if (onSale) {
+    if (S.cfg) {
       h += '<div class="card buy">' + (S.cfg.test ? '<div class="note" style="margin-top:0">Test mode: no real money is taken.</div>' : '')
         + '<div class="price">' + money(S.cfg.priceCents) + ' <small>once. No subscription.</small></div>'
         + '<p style="margin-top:12px">Access through ' + esc(S.cfg.untilLabel) + ', so it covers this season. Full refund within ' + S.cfg.refundDays + ' days if it isn’t for you.</p>'
-        + (S.user
+        + (!onSale ? '<p><strong>Opening soon.</strong> Until then, nothing on the site is limited.</p>' : S.user
           ? '<label class="agree"><input type="checkbox" id="agree"><span>I agree to the <a href="legal.html#terms" target="_blank" rel="noopener">terms</a>, and I’m 18 or older or have a parent or guardian’s permission to pay.</span></label>'
             + '<button class="btn" id="buy" disabled>Get Premium</button><p class="hint">You’ll pay on Stripe’s secure page. Premium goes to ' + esc(S.user.email) + '.</p>'
           : '<button class="btn" id="signin">Sign in to get Premium</button><p class="hint">Premium is tied to your free account, so it works on any device.</p>')
         + '<div class="err" id="buy-err" role="alert"></div></div>';
     } else h += '<div class="note">Premium isn’t on sale yet. You can try the sample exams now.</div>';
-    h += sampleCard()
-      + '<h2>What stays free</h2><ul class="free"><li>All ' + Object.keys(EVENTS).length + ' events: flashcards, Learn, quizzes and timed tests</li><li>Study sets, XP, streaks and the leaderboard</li><li>Readiness reports, printable exams and chat for chapter members</li></ul>';
+    h += '<h2>Free and Premium</h2><table class="cmp"><thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead><tbody>'
+      + [['Flashcards, Learn and quizzes for all ' + Object.keys(EVENTS).length + ' events', 'Yes', 'Yes'],
+         ['XP, streaks and the leaderboard', 'Yes', 'Yes'],
+         ['Chapter tools: readiness report, printable exams, chat', 'Yes, with a chapter', 'Yes, with a chapter'],
+         ['Timed tests', '3 a week', 'Unlimited'],
+         ['Your own study sets', '3', 'Unlimited'],
+         ['Cram mode and bookmark cheat sheets', 'No', 'Yes'],
+         ['Full mock exams with explanations', 'Samples', 'All events'],
+         ['Mistakes drill and competition plan', 'No', 'Yes']]
+        .map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('')
+      + '</tbody></table>' + sampleCard();
     app.innerHTML = h;
     wireSample();
     on('#agree', 'change', function () { document.getElementById('buy').disabled = !this.checked; });

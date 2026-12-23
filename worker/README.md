@@ -38,6 +38,10 @@ Buy Premium with card `4242 4242 4242 4242`, any future date, any CVC. The page
 should unlock by itself. Then refund it in Stripe: Premium should turn off.
 
 ## 5. Go live
+The free limits (3 timed tests a week, 3 study sets, no cram mode or cheat
+sheets) switch on by themselves once live payments work and questions are
+uploaded. In test mode nothing is limited. They live in `premium-link.js`.
+
 Turn on live payments in Stripe, make a live webhook with the same three events,
 and replace the two Stripe secrets with the live ones.
 

@@ -342,7 +342,7 @@
       host.innerHTML =
           '<div class="mt-kicker">Locked &mdash; chapter members only</div>'
         + '<div class="mt-title">Two tools that tell you if you are actually ready</div>'
-        + '<p class="mt-sub">Flashcards, quizzes and timed tests are free for everyone. These two are for chapters, '
+        + '<p class="mt-sub">Flashcards and quizzes are free for everyone. These two are for chapters, '
           + 'and any member can unlock them for their whole school in about a minute.</p>'
         + tool('rr', 'Exam Readiness Report',
                'A projected score built from your own recall history, every category ranked weakest first, '
