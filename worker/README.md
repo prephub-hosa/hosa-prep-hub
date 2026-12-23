@@ -12,9 +12,9 @@ Paste `firebase/database.rules.json` over the Rules tab (see `firebase/README.md
 ## 2. Put the site on Cloudflare
 1. Make a free account at https://dash.cloudflare.com.
 2. **Workers & Pages** → **Create** → import a Git repository → `hosa-prep-hub`.
-3. Name it `hosaprephub` (it must match `wrangler.jsonc`). Leave the build
+3. Name it `hosa-prep-hub` (it must match `wrangler.jsonc`). Leave the build
    command empty and the deploy command as `npx wrangler deploy`. Branch: `main`.
-4. Deploy. You get an address like `https://hosaprephub.<yours>.workers.dev`.
+4. Deploy. You get an address like `https://hosa-prep-hub.<yours>.workers.dev`.
    Open it, sign in, study a card. The Vercel site keeps working throughout.
 
 ## 3. Upload the paid questions

@@ -1,7 +1,7 @@
 {
   // Cloudflare Workers: serves the site as it is, plus the /api/ routes in
   // worker/index.js. Setup steps are in worker/README.md.
-  "name": "hosaprephub",
+  "name": "hosa-prep-hub",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "keep_vars": true,
