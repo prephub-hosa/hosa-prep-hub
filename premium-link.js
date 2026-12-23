@@ -16,6 +16,7 @@
   'use strict';
   var FREE_TESTS = 3, FREE_SETS = 3, WEEK = 7 * 86400000;
   var CFG = 'hosa-premium-cfg', TESTS = 'hosa-timed-tests';
+  var bank = {}, PROMO = 'hosa-premium-promo-hidden';
   var cfg = null, limited = false, known = false, until = 0;
 
   function show() { document.querySelectorAll('[data-premium-link]').forEach(function (el) { el.hidden = false; }); }
@@ -38,7 +39,7 @@
     if (!c.payments || c.test || !window.firebase || !firebase.auth || !firebase.database) return;
     firebase.database().ref('bank-index').get().then(function (s) {
       if (!s.exists()) return;
-      limited = true;
+      limited = true; bank = s.val();
       firebase.auth().onAuthStateChanged(function (u) {
         known = !u; until = 0; note();
         if (!u) return;
@@ -49,6 +50,38 @@
     }).catch(function () {});
   });
 
+  function price() { return '$' + (cfg.priceCents / 100).toFixed(2); }
+
+  /** The home page card, for students who can buy Premium and haven't. */
+  function promo() {
+    var card = document.getElementById('premium-promo'), tag = document.getElementById('sb-price');
+    if (tag) tag.textContent = free() ? price() : '';
+    if (!card) return;
+    var hid = 0;
+    try { hid = +localStorage.getItem(PROMO) || 0; } catch (e) {}
+    card.hidden = !free() || hid > Date.now() - 14 * 86400000;
+    document.getElementById('pp-price').textContent = price();
+    document.getElementById('pp-x').onclick = function () {
+      try { localStorage.setItem(PROMO, Date.now()); } catch (e) {}
+      card.hidden = true;
+    };
+  }
+
+  /** One line under a finished timed test. */
+  function afterTest() {
+    var box = document.getElementById('test-results'), el = document.getElementById('test-premium');
+    if (!box) return;
+    if (!free()) { if (el) el.remove(); return; }
+    if (el) return;
+    el = document.createElement('p');
+    el.id = 'test-premium';
+    el.style.cssText = 'font-size:15px;line-height:1.55;color:var(--ink-soft);text-align:center;margin:22px auto 0;max-width:460px;';
+    var n = +bank[location.pathname.split('/').pop().replace(/\.html$/, '')] || 0;
+    el.innerHTML = 'Want to know why you missed what you missed? Premium mock exams explain every answer'
+      + (n ? ', with ' + n + ' extra exam-style questions for this event' : '') + '. <a href="premium.html" style="color:var(--accent);white-space:nowrap">See Premium, ' + price() + ' once</a>';
+    box.appendChild(el);
+  }
+
   function free() { return limited && known && until <= Date.now(); }
   function recent() {
     var t = [];
@@ -58,6 +91,7 @@
 
   /** Say how many are left before they start, not after. */
   function note() {
+    promo(); afterTest();
     var b = document.getElementById('test-begin'), el = document.getElementById('test-left');
     if (!b) return;
     if (!free()) { if (el) el.remove(); return; }
@@ -80,7 +114,7 @@
       + '<div style="display:flex;gap:10px;flex-wrap:wrap;"><a href="premium.html" style="' + btn + 'background:var(--accent,#b91c1c);color:#fff;font-weight:600;">See Premium</a>'
       + '<button type="button" style="' + btn + 'background:transparent;color:inherit;border:1px solid var(--rule);">Not now</button></div>';
     d.querySelector('h2').textContent = title;
-    d.querySelector('p').textContent = text + ' Premium is $' + (cfg.priceCents / 100).toFixed(2) + ' once, no subscription.';
+    d.querySelector('p').textContent = text + ' Premium is ' + price() + ' once, no subscription.';
     d.querySelector('button').addEventListener('click', function () { d.close(); });
     d.addEventListener('close', function () { d.remove(); });
     document.body.appendChild(d);

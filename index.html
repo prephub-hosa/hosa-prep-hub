@@ -1322,6 +1322,36 @@
   #chapter-cta .cc-kicker::before { animation: none; }
 }
 
+#site-stats:not([hidden]) {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px 24px; margin-bottom: 30px;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+#site-stats b { display: block; font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); }
+#site-stats span { display: block; font-size: 13px; line-height: 1.4; color: var(--ink-soft); }
+#premium-promo:not([hidden]) {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px;
+  background: var(--bg-card); border: 1px solid var(--rule-strong, var(--rule)); border-radius: 18px;
+  padding: 24px 52px 24px 30px; margin-bottom: 26px;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+#premium-promo .pp-copy { flex: 1 1 320px; min-width: 0; }
+#premium-promo .pp-kicker { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+#premium-promo .pp-title { font: 700 22px/1.25 'Inter', -apple-system, sans-serif; letter-spacing: -0.028em; color: var(--ink); margin: 0 0 7px; }
+#premium-promo .pp-sub { font: 400 14px/1.6 'Inter', -apple-system, sans-serif; color: var(--ink-soft); margin: 0; max-width: 560px; }
+#premium-promo .pp-acts { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+#premium-promo .pp-btn { background: var(--accent); color: #fff; border-radius: 11px; padding: 13px 24px; font-size: 14.5px; font-weight: 650; text-decoration: none; white-space: nowrap; }
+#premium-promo .pp-alt { color: var(--ink-soft); font-size: 13.5px; padding: 10px 6px; text-decoration: underline; text-underline-offset: 3px; }
+#premium-promo .pp-x { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; color: var(--ink-soft); font-size: 22px; line-height: 1; cursor: pointer; }
+@media (max-width: 620px) {
+  #site-stats:not([hidden]) { grid-template-columns: 1fr 1fr; margin-bottom: 24px; }
+  #site-stats b { font-size: 23px; }
+  #premium-promo:not([hidden]) { padding: 20px; border-radius: 16px; }
+  #premium-promo .pp-kicker { padding-right: 28px; }
+  #premium-promo .pp-acts { flex: 1 1 100%; align-items: stretch; text-align: center; }
+}
+.sb-price:not(:empty) { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--accent); }
+
 /* Sidebar: the chapter entry is the one thing we want every member to find. */
 .sb-item-chapter {
   text-decoration: none;
@@ -1512,6 +1542,7 @@
 <script>try{window.HosaChapterLink.rescueMisdirectedJoin();}catch(e){}</script>
 <script src="pwa.js" defer></script>
 <script src="premium-link.js" defer></script>
+<script src="site-stats.js" defer></script>
 <script src="reminder.js" defer></script>
 <script src="feedback-widget.js" defer></script>
 <style id="enhancements-v2">
@@ -2552,6 +2583,12 @@ footer { display: none; }
       Rewards
     </button>
   </div>
+  <div class="sb-section" data-premium-link hidden>
+    <a class="sb-item" href="premium.html" style="text-decoration:none;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.2 7 22l5-3 5 3-1.2-8.8"/></svg>
+      Premium<span class="sb-price" id="sb-price"></span>
+    </a>
+  </div>
   <div class="sb-label">Events</div>
   <div class="sb-section">
     <button class="sb-item" data-tab="events">
@@ -2580,13 +2617,6 @@ footer { display: none; }
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="4" y="12" width="4" height="8"/><rect x="10" y="8" width="4" height="12"/><rect x="16" y="4" width="4" height="16"/></svg>
       Levels &amp; XP
     </button>
-  </div>
-
-  <div class="sb-section" data-premium-link hidden>
-    <a class="sb-item" href="premium.html" style="text-decoration:none;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.2 7 22l5-3 5 3-1.2-8.8"/></svg>
-      Premium
-    </a>
   </div>
 
   <div class="sb-label">Chapters</div>
@@ -2720,6 +2750,24 @@ footer { display: none; }
       </section>
 
     <div class="tab-inner">
+
+      <!-- Real totals, filled by site-stats.js. Hidden until there are some. -->
+      <div id="site-stats" aria-label="HOSA Prep Hub so far" role="group" hidden></div>
+
+      <!-- Premium card. premium-link.js shows it to students who can buy
+           Premium and haven't. -->
+      <section id="premium-promo" aria-labelledby="pp-title" hidden>
+        <div class="pp-copy">
+          <div class="pp-kicker">Premium &middot; <span id="pp-price"></span> once, no subscription</div>
+          <h2 class="pp-title" id="pp-title">See how you’d score before competition day</h2>
+          <p class="pp-sub">Full mock exams with explanations, a plan built around your competition date, drills on every question you miss, and unlimited timed tests.</p>
+        </div>
+        <div class="pp-acts">
+          <a class="pp-btn" href="premium.html">See Premium</a>
+          <a class="pp-alt" href="premium.html#sample">Try a free sample exam</a>
+        </div>
+        <button type="button" class="pp-x" id="pp-x" aria-label="Hide for two weeks">&times;</button>
+      </section>
 
       <!-- Start-a-chapter card. It used to lead with "Find out if you're
            actually ready" and a paragraph about readiness reports, so nobody
