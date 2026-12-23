@@ -45,11 +45,12 @@ uploaded. In test mode nothing is limited. They live in `premium-link.js`.
 Turn on live payments in Stripe, make a live webhook with the same three events,
 and replace the two Stripe secrets with the live ones.
 
-## 6. Move everyone over
-Set `NEW_HOME` near the top of `pwa.js` to the new address and update the
-`hosaprephub.vercel.app` links in the pages, `sitemap.xml` and `robots.txt`.
-The Vercel site then forwards visitors with their saved progress. Keep it up
-for as long as old links are around. Students with accounts sign in again once.
+## 6. Moving again later
+`NEW_HOME` near the top of `pwa.js` is where the old Vercel site forwards
+visitors, with their saved progress. For another address (your own domain,
+say), change it there and in the pages, `sitemap.xml` and `robots.txt`, and
+update the webhook address in Stripe. Keep the Vercel site up for as long as
+old links are around. Students with accounts sign in again once.
 
 ## Price and season
 `worker/premium.json` sets the price, the end date and the refund window. The

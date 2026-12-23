@@ -192,7 +192,7 @@
           ? '<h2>Fix these first</h2><ol class="wk">' + weakList + '</ol>'
           : '<h2>Fix these first</h2><p style="color:#666;font-size:14px">Nothing is sitting at level 2 or below. '
             + 'Keep reviewing so it stays that way.</p>')
-      + '<div class="foot">HOSA Prep Hub &middot; hosaprephub.vercel.app &middot; '
+      + '<div class="foot">HOSA Prep Hub &middot; hosa-prep-hub.hosahub.workers.dev &middot; '
       + 'generated ' + new Date().toLocaleDateString() + '</div>'
       + '<p class="noprint" style="margin-top:26px"><button onclick="window.print()" '
       + 'style="background:#b91c1c;color:#fff;border:none;border-radius:9px;padding:12px 22px;'
@@ -285,7 +285,7 @@
       + '<div class="key"><h1 style="font-size:22px">Answer key</h1>'
       + '<div class="meta">' + esc(ev) + ' &middot; ' + n + ' questions</div>'
       + '<div class="keys">' + key + '</div></div>'
-      + '<div class="foot">HOSA Prep Hub &middot; hosaprephub.vercel.app &middot; '
+      + '<div class="foot">HOSA Prep Hub &middot; hosa-prep-hub.hosahub.workers.dev &middot; '
       + 'questions drawn at random &mdash; reload for a different paper</div>'
       + '<p class="noprint" style="margin-top:26px"><button onclick="window.print()" '
       + 'style="background:#b91c1c;color:#fff;border:none;border-radius:9px;padding:12px 22px;'

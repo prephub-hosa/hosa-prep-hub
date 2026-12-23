@@ -15,7 +15,7 @@
 (function (global) {
   'use strict';
 
-  var SITE = 'https://hosaprephub.vercel.app/';
+  var SITE = 'https://hosa-prep-hub.hosahub.workers.dev/';
   var KEY  = 'hosa::reminder';
 
   var DAYS = [
