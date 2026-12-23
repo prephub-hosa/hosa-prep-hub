@@ -355,22 +355,13 @@
         + '<p class="mt-foot">Starting a chapter takes a school name and an email. You do not have to be an '
           + 'officer, and it unlocks these for everyone who uses your link.</p>';
     }
-    premiumLine(host);
   }
 
-  /** One quiet line under the tools, shown only where Premium is on sale. */
-  function premiumLine(host) {
-    var slug = '';
-    try { slug = DB_PATH; } catch (e) {}
-    var p = document.createElement('p');
-    p.className = 'mt-foot'; p.hidden = true;
-    p.setAttribute('data-premium-link', '');
-    p.innerHTML = 'Want full timed mock exams and a daily plan? <a href="premium.html?event=' + encodeURIComponent(slug) + '">See Premium</a>.';
-    host.appendChild(p);
-    if (window.hosaPremiumLinks) { window.hosaPremiumLinks(); return; }
-    if (document.getElementById('premium-link-js')) return;
+  /** premium-link.js puts the Premium card under the study tabs. */
+  function loadPremium() {
+    if (document.querySelector('script[src^="premium-link.js"]')) return;
     var s = document.createElement('script');
-    s.id = 'premium-link-js'; s.src = 'premium-link.js';
+    s.src = 'premium-link.js';
     document.head.appendChild(s);
   }
 
@@ -378,6 +369,7 @@
   // time the Guide tab is opened rather than only once on load.
   function boot() {
     var host = document.getElementById('member-tools');
+    loadPremium();
     if (!host) return;
     mount(host);
     var tabs = document.getElementById('tabs');

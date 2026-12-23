@@ -1,4 +1,61 @@
 {
+ "anatomy-physiology": [
+  {
+   "q": "Which chamber pumps oxygen-rich blood to the body?",
+   "o": [
+    "Left ventricle",
+    "Right ventricle",
+    "Left atrium",
+    "Right atrium"
+   ],
+   "c": "Heart and blood",
+   "w": "The left ventricle pumps into the aorta and has the thickest wall. The right ventricle only pumps to the lungs."
+  },
+  {
+   "q": "Which cells build new bone?",
+   "o": [
+    "Osteoblasts",
+    "Osteoclasts",
+    "Osteocytes",
+    "Chondrocytes"
+   ],
+   "c": "Skeleton and muscle",
+   "w": "Osteoblasts build. Osteoclasts break bone down, osteocytes maintain it, and chondrocytes make cartilage."
+  },
+  {
+   "q": "A person loses balance and coordination after a head injury. Which part of the brain is most likely affected?",
+   "o": [
+    "Cerebellum",
+    "Hypothalamus",
+    "Occipital lobe",
+    "Medulla oblongata"
+   ],
+   "c": "Nervous system",
+   "w": "The cerebellum coordinates movement and balance. The occipital lobe handles vision and the medulla controls breathing and heart rate."
+  },
+  {
+   "q": "Which hormone lowers blood glucose?",
+   "o": [
+    "Insulin",
+    "Glucagon",
+    "Cortisol",
+    "Epinephrine"
+   ],
+   "c": "Endocrine",
+   "w": "Insulin moves glucose into cells. The other three all raise blood glucose."
+  },
+  {
+   "q": "Where does gas exchange take place in the lungs?",
+   "o": [
+    "Alveoli",
+    "Bronchi",
+    "Trachea",
+    "Bronchioles"
+   ],
+   "c": "Lungs",
+   "w": "Alveoli have walls one cell thick, wrapped in capillaries. The other structures only carry air."
+  }
+ ],
  "behavioral-health": [
   {
    "q": "For the past month, a student has had low mood, no interest in activities, poor sleep and trouble concentrating nearly every day. This best fits:",
@@ -87,6 +144,120 @@
    ],
    "c": "Neuro",
    "w": "Selective serotonin reuptake inhibitors keep more serotonin available between nerve cells."
+  }
+ ],
+ "clinical-nursing": [
+  {
+   "q": "Which adult resting pulse should be reported as tachycardia?",
+   "o": [
+    "112 beats per minute",
+    "64 beats per minute",
+    "78 beats per minute",
+    "96 beats per minute"
+   ],
+   "c": "Vital signs",
+   "w": "A normal adult resting pulse is 60 to 100. Over 100 is tachycardia and under 60 is bradycardia."
+  },
+  {
+   "q": "A patient has active tuberculosis. Which type of precautions is needed?",
+   "o": [
+    "Airborne",
+    "Droplet",
+    "Contact",
+    "Standard only"
+   ],
+   "c": "Infection control",
+   "w": "TB travels on tiny particles that stay in the air. Staff wear a fitted respirator, and the room has negative pressure."
+  },
+  {
+   "q": "You find a fire in a patient's room. What do you do first?",
+   "o": [
+    "Move the patient to safety",
+    "Pull the alarm",
+    "Close the doors",
+    "Use the extinguisher"
+   ],
+   "c": "Safety",
+   "w": "Remember RACE: rescue, alarm, contain, extinguish."
+  },
+  {
+   "q": "A nurse is about to give a drug. Which is the best way to check identity?",
+   "o": [
+    "Two identifiers, such as name and birth date",
+    "The room number",
+    "Asking \"Are you Mr. Lee?\"",
+    "The name on the door"
+   ],
+   "c": "Medications",
+   "w": "Rooms change, and a confused patient may say yes to any name."
+  },
+  {
+   "q": "A bed-bound patient should be turned at least how often to prevent pressure injuries?",
+   "o": [
+    "Every 2 hours",
+    "Every 4 hours",
+    "Every 8 hours",
+    "Once a day"
+   ],
+   "c": "Patient care",
+   "w": "Turning restores blood flow to skin under pressure."
+  }
+ ],
+ "human-growth-development": [
+  {
+   "q": "A child thinks a tall glass holds more juice than a wide one with the same amount. Which idea has the child not learned yet?",
+   "o": [
+    "Conservation",
+    "Object permanence",
+    "Abstract thinking",
+    "Attachment"
+   ],
+   "c": "Theories",
+   "w": "Conservation means knowing the amount stays the same when the shape changes. It usually develops around age 7."
+  },
+  {
+   "q": "During which stage do the major organs form?",
+   "o": [
+    "Embryonic",
+    "Germinal",
+    "Fetal",
+    "Neonatal"
+   ],
+   "c": "Prenatal",
+   "w": "The embryonic stage runs from about week 3 to week 8. It is when teratogens do the most harm."
+  },
+  {
+   "q": "A baby looks for a toy hidden under a blanket. What does this show?",
+   "o": [
+    "Object permanence",
+    "Conservation",
+    "Egocentrism",
+    "Stranger anxiety"
+   ],
+   "c": "Infancy",
+   "w": "The baby knows the toy still exists when it is out of sight. This starts at about 8 months."
+  },
+  {
+   "q": "According to Erikson, what is the main conflict of the teenage years?",
+   "o": [
+    "Identity vs. role confusion",
+    "Trust vs. mistrust",
+    "Intimacy vs. isolation",
+    "Industry vs. inferiority"
+   ],
+   "c": "Adolescence",
+   "w": "Teenagers work out who they are. Intimacy vs. isolation comes next, in young adulthood."
+  },
+  {
+   "q": "Which stage of grief is shown by \"If I get better, I'll never smoke again\"?",
+   "o": [
+    "Bargaining",
+    "Denial",
+    "Acceptance",
+    "Depression"
+   ],
+   "c": "Aging and death",
+   "w": "Bargaining tries to trade something for more time. The Kübler-Ross stages don't always come in order."
   }
  ],
  "medical-law-ethics": [
@@ -179,6 +350,63 @@
    "w": "Health workers are mandated reporters. Reasonable suspicion is enough, and good-faith reports are protected."
   }
  ],
+ "medical-math": [
+  {
+   "q": "A patient weighs 154 lb. What is the weight in kilograms?",
+   "o": [
+    "70 kg",
+    "77 kg",
+    "339 kg",
+    "64 kg"
+   ],
+   "c": "Conversions",
+   "w": "Divide pounds by 2.2: 154 ÷ 2.2 = 70 kg. Multiplying by 2.2 gives 339 kg, which is a clue you went the wrong way."
+  },
+  {
+   "q": "The order is 0.5 g of a drug. Tablets are 250 mg each. How many tablets do you give?",
+   "o": [
+    "2 tablets",
+    "0.5 tablet",
+    "4 tablets",
+    "5 tablets"
+   ],
+   "c": "Dosage",
+   "w": "Match the units first: 0.5 g = 500 mg. Then 500 ÷ 250 = 2 tablets."
+  },
+  {
+   "q": "An IV of 1,000 mL runs over 8 hours. What rate goes on the pump?",
+   "o": [
+    "125 mL/hr",
+    "80 mL/hr",
+    "250 mL/hr",
+    "100 mL/hr"
+   ],
+   "c": "IV rates",
+   "w": "Volume ÷ time: 1,000 ÷ 8 = 125 mL/hr."
+  },
+  {
+   "q": "A thermometer reads 39°C. What is this in Fahrenheit?",
+   "o": [
+    "102.2°F",
+    "98.6°F",
+    "100.4°F",
+    "106.2°F"
+   ],
+   "c": "Temperature",
+   "w": "Multiply by 1.8 and add 32: 39 × 1.8 = 70.2, and 70.2 + 32 = 102.2°F."
+  },
+  {
+   "q": "How many grams of dextrose are in 500 mL of a 5% dextrose solution?",
+   "o": [
+    "25 g",
+    "5 g",
+    "50 g",
+    "2.5 g"
+   ],
+   "c": "Percentages",
+   "w": "5% means 5 g in every 100 mL. 500 mL holds five of those: 5 × 5 = 25 g."
+  }
+ ],
  "medical-terminology": [
   {
    "q": "A patient's operative report lists a cholecystectomy. What was removed?",
@@ -267,6 +495,63 @@
    ],
    "c": "Symptoms",
    "w": "Diaphoresis is heavy sweating. Diuresis is increased urine output."
+  }
+ ],
+ "nutrition": [
+  {
+   "q": "A food has 10 g of fat, 20 g of carbohydrate and 5 g of protein. How many calories does it have?",
+   "o": [
+    "190",
+    "140",
+    "315",
+    "235"
+   ],
+   "c": "Macronutrients",
+   "w": "Fat has 9 kcal per gram; carbohydrate and protein have 4. 90 + 80 + 20 = 190."
+  },
+  {
+   "q": "A patient has bleeding gums and slow wound healing. Which vitamin is most likely low?",
+   "o": [
+    "Vitamin C",
+    "Vitamin D",
+    "Vitamin K",
+    "Vitamin A"
+   ],
+   "c": "Vitamins and minerals",
+   "w": "Vitamin C is needed to make collagen. Severe lack of it is scurvy."
+  },
+  {
+   "q": "A patient with celiac disease should avoid bread made from:",
+   "o": [
+    "Barley",
+    "Rice",
+    "Corn",
+    "Potato flour"
+   ],
+   "c": "Medical diets",
+   "w": "Celiac disease means avoiding gluten, found in wheat, barley and rye. The others are gluten-free."
+  },
+  {
+   "q": "Leftover chili should be reheated to at least which internal temperature?",
+   "o": [
+    "165°F",
+    "145°F",
+    "125°F",
+    "100°F"
+   ],
+   "c": "Food safety",
+   "w": "Reheat leftovers to 165°F. Bacteria grow fastest between 40°F and 140°F."
+  },
+  {
+   "q": "Which nutrient taken before and early in pregnancy lowers the risk of neural tube defects?",
+   "o": [
+    "Folic acid",
+    "Vitamin C",
+    "Calcium",
+    "Zinc"
+   ],
+   "c": "Life stages",
+   "w": "The neural tube closes in the first month, often before a person knows they are pregnant."
   }
  ],
  "pathophysiology": [

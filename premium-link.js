@@ -2,8 +2,8 @@
    Premium on the rest of the site: the links to it, and the limits on
    the free version.
 
-   Free keeps every flashcard, quiz, Learn and review, plus 3 timed tests
-   a week and 3 study sets. Premium lifts those two limits and adds cram
+   Free keeps every flashcard, quiz, Learn and review, plus 1 timed test
+   a week and 1 study set. Premium lifts those two limits and adds cram
    mode and bookmark cheat sheets.
 
    Nothing is limited unless Premium can really be bought: live payments,
@@ -14,13 +14,12 @@
    ═════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
-  var FREE_TESTS = 3, FREE_SETS = 3, WEEK = 7 * 86400000;
+  var FREE_TESTS = 1, FREE_SETS = 1, WEEK = 7 * 86400000;
   var CFG = 'hosa-premium-cfg', TESTS = 'hosa-timed-tests';
   var bank = {}, PROMO = 'hosa-premium-promo-hidden';
   var cfg = null, limited = false, known = false, until = 0;
 
   function show() { document.querySelectorAll('[data-premium-link]').forEach(function (el) { el.hidden = false; }); }
-  window.hosaPremiumLinks = function () { if (cfg) show(); };
 
   function fetchConfig() {
     try { var c = JSON.parse(sessionStorage.getItem(CFG)); if (c && c.at > Date.now() - 600000) return Promise.resolve(c); } catch (e) {}
@@ -52,19 +51,60 @@
 
   function price() { return '$' + (cfg.priceCents / 100).toFixed(2); }
 
-  /** The home page card, for students who can buy Premium and haven't. */
-  function promo() {
-    var card = document.getElementById('premium-promo'), tag = document.getElementById('sb-price');
-    if (tag) tag.textContent = free() ? price() : '';
-    if (!card) return;
-    var hid = 0;
+  var SLUG = location.pathname.split('/').pop().replace(/\.html$/, '');
+  function tile(slug, view, title, text) {
+    return '<a class="pm-tile" href="premium.html?' + (slug ? 'event=' + slug + '&' : '') + 'v=' + view + '"><b>' + title + '</b><span>' + text + '</span></a>';
+  }
+  /** The pitch for students who can buy Premium, shortcuts for those who
+      have it, nothing for anyone else. */
+  function fill(card, slug, name) {
+    var paid = limited && known && until > Date.now(), n = +bank[slug] || 0, total = 0, hid = 0;
+    for (var k in bank) total += +bank[k] || 0;
     try { hid = +localStorage.getItem(PROMO) || 0; } catch (e) {}
-    card.hidden = !free() || hid > Date.now() - 14 * 86400000;
-    document.getElementById('pp-price').textContent = price();
-    document.getElementById('pp-x').onclick = function () {
+    card.hidden = !paid && (!free() || (!slug && hid > Date.now() - 14 * 86400000));
+    if (card.hidden) return;
+    card.innerHTML = '<div><div class="pm-tag">Premium' + (paid ? '' : ', ' + price() + ' once') + '</div><h2></h2><p></p><div class="pm-acts">'
+      + (paid ? '<a class="pm-btn" href="premium.html' + (slug ? '?event=' + slug : '') + '">Open my dashboard</a>'
+              : '<a class="pm-btn" href="premium.html' + (slug ? '?event=' + slug : '') + '">See everything in Premium</a><a class="pm-btn alt" href="premium.html' + (slug ? '?event=' + slug : '') + '#sample">Try a free sample</a>')
+      + '</div></div><div class="pm-tiles">'
+      + tile(slug, 'exam', 'Mock exam', n ? n + ' exam-style questions' : slug ? 'Timed, with a score by topic' : 'All 91 events, timed')
+      + tile(slug, 'home', 'Weak spot drills', 'Built from your lowest topics')
+      + tile(slug, 'listen', 'Listen mode', 'Study without looking')
+      + tile(slug, slug ? 'guide' : 'plan', slug ? 'Study guide' : 'Competition plan', slug ? 'Print it or save a PDF' : 'What to do each day') + '</div>'
+      + (paid || slug ? '' : '<button type="button" class="pm-x" id="pp-x" aria-label="Hide for two weeks">&times;</button>');
+    card.querySelector('h2').textContent = paid ? (slug ? 'Test yourself on ' + name + '.' : 'Pick up your training.') : slug ? 'Would you pass ' + name + ' today?' : 'Would you pass today?';
+    card.querySelector('p').textContent = paid ? 'Your exams, mistakes and plan are saved to your account.'
+      : 'Flashcards teach you the terms. A mock exam shows which topics still cost you points, then Premium drills those with you.' + (!slug && total ? ' Includes ' + total + ' exam-style questions with every answer explained.' : '');
+    var x = card.querySelector('.pm-x');
+    if (x) x.onclick = function () {
       try { localStorage.setItem(PROMO, Date.now()); } catch (e) {}
       card.hidden = true;
     };
+  }
+  function promo() {
+    var tag = document.getElementById('sb-price'), home = document.getElementById('premium-promo'), tabs = document.getElementById('tabs');
+    if (tag) { tag.textContent = free() ? price() : limited && known && until > Date.now() ? 'On' : ''; tag.className = 'sb-price' + (tag.textContent === 'On' ? ' on' : ''); }
+    if (home) { fill(home, ''); marks(); }
+    if (!tabs || !document.getElementById('view-guide')) return;
+    var card = document.getElementById('ev-premium');
+    if (!card) {
+      card = document.createElement('section');
+      card.id = 'ev-premium'; card.className = 'pm-card'; card.hidden = true;
+      card.setAttribute('aria-label', 'Premium');
+      document.getElementById('view-guide').parentNode.appendChild(card);
+    }
+    fill(card, SLUG, document.title.split(/ [—–|-] /)[0].trim());
+  }
+  /** Mark the events that have exam-style questions. */
+  function marks() {
+    Object.keys(bank).forEach(function (slug) {
+      var stats = document.querySelector('#tab-events a[href="' + slug + '.html"] .card-stats');
+      if (!stats || stats.querySelector('.is-premium')) return;
+      var d = document.createElement('div');
+      d.className = 'card-stat is-premium';
+      d.innerHTML = '<div class="stat-num">' + (+bank[slug] || 0) + '</div><div class="stat-label">Exam-style</div>';
+      stats.appendChild(d);
+    });
   }
 
   /** One line under a finished timed test. */
@@ -76,7 +116,7 @@
     el = document.createElement('p');
     el.id = 'test-premium';
     el.style.cssText = 'font-size:15px;line-height:1.55;color:var(--ink-soft);text-align:center;margin:22px auto 0;max-width:460px;';
-    var n = +bank[location.pathname.split('/').pop().replace(/\.html$/, '')] || 0;
+    var n = +bank[SLUG] || 0;
     el.innerHTML = 'Want to know why you missed what you missed? Premium mock exams explain every answer'
       + (n ? ', with ' + n + ' extra exam-style questions for this event' : '') + '. <a href="premium.html" style="color:var(--accent);white-space:nowrap">See Premium, ' + price() + ' once</a>';
     box.appendChild(el);
@@ -135,9 +175,9 @@
         note();
         return;
       }
-      var back = new Date(Math.min.apply(null, t) + WEEK).toLocaleDateString([], { weekday: 'long' });
-      title = 'That’s your ' + FREE_TESTS + ' free timed tests this week';
-      text = 'You get another on ' + back + '. Flashcards and quizzes are still unlimited.';
+      var back = new Date(t.sort(function (a, b) { return b - a; })[FREE_TESTS - 1] + WEEK).toLocaleDateString([], { weekday: 'long' });
+      title = 'That’s your free timed test this week';
+      text = 'You get another on ' + back + '. Flashcards and quizzes are still unlimited, and Premium has mock exams that explain every answer.';
     } else if (b.id === 'cram-btn') {
       title = 'Cram mode is part of Premium';
       text = 'Your due cards still come up in your normal flashcards for free.';
@@ -146,8 +186,8 @@
       text = 'Your bookmarks stay here and are still free to study.';
     } else {
       if (!window.HosaSets || HosaSets.index().length < FREE_SETS) return;
-      title = 'You’ve used your ' + FREE_SETS + ' free study sets';
-      text = 'Delete one to make room, or get unlimited sets. The sets you have are yours to keep.';
+      title = 'You’ve used your free study set';
+      text = 'Get unlimited sets, or delete one to make room. Any sets you already have are yours to keep.';
     }
     e.preventDefault(); e.stopImmediatePropagation();
     ask(title, text);
