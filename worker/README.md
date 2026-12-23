@@ -46,9 +46,11 @@ Turn on live payments in Stripe, make a live webhook with the same three events,
 and replace the two Stripe secrets with the live ones.
 
 ## Home page numbers
-`/api/stats` counts visitors, accounts, chapters and page views at most once an
-hour. "Practice questions answered" comes from the last
-time you opened the Impact section of `/admin.html`, so open it now and then.
+`/api/stats` gives exact totals. `engage.js` reports each finished quiz and each new
+visitor to `/api/count`, which adds them at once. Accounts and chapters are recounted
+at most every five minutes, and all visitors every six hours. Opening the Impact section
+of `/admin.html` adds up every quiz ever taken, and the questions total restarts from that
+exact figure, so open it now and then.
 `/api/chapters` is the exact number of registered chapters shown above the chapter
 leaderboard, recounted at most every five minutes. `site-stats.js` sets the smallest total worth showing.
 

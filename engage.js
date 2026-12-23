@@ -668,7 +668,45 @@
     }
   }
 
+  /* ─── Live totals on the home page ────────────────────────── */
+  // Tells the server that a quiz was finished or that this browser is new.
+  // Only the fact is sent, nothing about the student.
+  function tell(what) {
+    try { navigator.sendBeacon('/api/count', JSON.stringify(what)); } catch (e) {}
+  }
+  function countNewVisitor() {
+    try {
+      if (localStorage.getItem('hosa-counted')) return;
+      const id = localStorage.getItem('hosa-guest-id') || '';
+      if (id.indexOf('g-') !== 0) return;
+      localStorage.setItem('hosa-counted', '1');
+      // The id ends with the time it was made. Anyone here before today's
+      // visit is already in the total.
+      if (Math.abs(Date.now() - parseInt(id.slice(-8), 36)) < 10 * 60e3) tell({ visitor: true });
+    } catch (e) {}
+  }
+  function countQuizzes() {
+    if (typeof window.saveProgress !== 'function') return;
+    const save = window.saveProgress;
+    let since = Date.now();
+    window.saveProgress = function () {
+      const out = save.apply(this, arguments);
+      try {
+        // Only quizzes finished on this page since the last save, not ones
+        // that arrived from another device.
+        const done = state.progress.quizzes.filter(q => q && q.total > 0 && +new Date(q.date) > since);
+        if (done.length) {
+          since = Math.max.apply(null, done.map(q => +new Date(q.date)));
+          tell({ answered: done.reduce((n, q) => n + q.total, 0) });
+        }
+      } catch (e) {}
+      return out;
+    };
+  }
+
   function init() {
+    countNewVisitor();
+    countQuizzes();
     setTimeout(patchAwardXP, 80);
     setTimeout(watchSC, 160);
     const isHome = !!document.getElementById('lib-achievements');

@@ -4,6 +4,7 @@
      GET  /api/config          price and whether Premium can be bought
      GET  /api/stats           totals for the home page
      GET  /api/chapters        how many chapters have registered
+     POST /api/count           a finished quiz or a new visitor, for those totals
      POST /api/checkout        signed-in student -> a Stripe payment page
      POST /api/stripe-webhook  Stripe -> unlock (or, on refund, lock)
 
@@ -59,6 +60,7 @@ async function api(req, env, url, ctx) {
   }
   if (route === 'GET /api/stats') return stats(env, ctx);
   if (route === 'GET /api/chapters') return chapterCount(env);
+  if (route === 'POST /api/count') return count(req, env, url);
   if (route === 'POST /api/checkout') return checkout(req, env, url);
   if (route === 'POST /api/stripe-webhook') return webhook(req, env);
   return json({ error: 'Not found' }, 404);
@@ -66,29 +68,66 @@ async function api(req, env, url, ctx) {
 
 /* ── How much the site is used ────────────────────────────────────── */
 
-const STATS_AGE = 3600e3;
-const STATS_V = 2;   // raise when the counting changes, so saved totals are redone
-let totals = null;
+/* Exact totals, kept in public-stats, which browsers cannot read or write
+   directly. Recounting everything each time would use up the database's free
+   download allowance, so each total is a full recount plus what has happened
+   since: browsers report finished quizzes and new visitors to /api/count. */
+const STATS_V = 3;               // raise when the shape changes, so it is redone
+const QUICK_AGE = 5 * 60e3;      // accounts, and a newer figure from Impact
+const VISITORS_AGE = 6 * 3600e3; // the long list; new visitors are added live
+let saved = null, savedAt = 0, recounting = false;
 
-/** Totals only, nothing about anyone. Counted at most once an hour and kept in
-    public-stats, which browsers cannot read or write directly. */
 async function stats(env, ctx) {
   if (!env.FIREBASE_SERVICE_ACCOUNT) return json({ error: 'Not found' }, 404);
   const db = await database(env);
-  if (!totals || Date.now() - totals.at > STATS_AGE) totals = await db('public-stats');
-  if (totals && totals.v !== STATS_V) totals = null;
-  if (!totals) totals = await countStats(db);
-  else if (Date.now() - totals.at > STATS_AGE) {
-    // Answer now with the old totals; the next visitor gets the new ones.
-    const old = totals;
-    totals = { ...old, at: Date.now() };
-    ctx.waitUntil(countStats(db).then(t => { totals = t; }, e => { totals = { ...old, at: Date.now() - STATS_AGE + 600e3 }; console.error('stats', e.message); }));
+  if (!saved || Date.now() - savedAt > 5e3) { saved = await db('public-stats'); savedAt = Date.now(); }
+  if (!saved || saved.v !== STATS_V) saved = await recount(db, null);
+  else if (!recounting && Date.now() - saved.at > QUICK_AGE) {
+    // Answer now with what we have; the page asks again in a few seconds.
+    recounting = true;
+    ctx.waitUntil(recount(db, saved).catch(e => console.error('stats', e.message)).finally(() => { recounting = false; }));
   }
-  const out = {};
-  for (const k of ['visitors', 'views', 'accounts', 'chapters', 'questions']) if (totals[k] > 0) out[k] = totals[k];
-  const res = json(out);
-  res.headers.set('cache-control', 'public, max-age=600');
-  return res;
+  const s = saved, out = {
+    questions: (s.questions || 0) + (s.newQuestions || 0),
+    visitors: (s.visitors || 0) + (s.newVisitors || 0),
+    accounts: s.accounts || 0,
+    chapters: await chaptersNow(db)
+  };
+  for (const k in out) if (!(out[k] > 0)) delete out[k];
+  return json(out);
+}
+
+async function recount(db, old) {
+  const now = Date.now(), visitorsDue = !old || !(now - old.visitorsAt < VISITORS_AGE);
+  const keysOf = async p => Object.keys(await db(p, 'GET', undefined, 'shallow=true') || {});
+  const [users, snaps, seen] = await Promise.all([
+    keysOf('users'), db('proof/snapshots', 'GET', undefined, 'orderBy="$key"&limitToLast=1'),
+    visitorsDue ? keysOf('analytics/vis-alltime') : null]);
+  const change = { v: STATS_V, at: now, accounts: users.length };
+  // One per browser. An account id is the same person again, so leave those out.
+  if (seen) Object.assign(change, { visitors: seen.filter(id => id.startsWith('g-')).length, visitorsAt: now, newVisitors: 0 });
+  // The admin page's Impact section adds up every quiz ever taken. When it has
+  // done so again, start from its figure; until then keep adding to the last.
+  const snap = Object.values(snaps || {})[0] || {}, snapAt = +snap.at || 0;
+  if (!old || snapAt !== old.questionsAt) Object.assign(change, { questions: +snap.questions || 0, questionsAt: snapAt, newQuestions: 0 });
+  // A patch, so anything counted meanwhile is not overwritten.
+  await db('public-stats', 'PATCH', change);
+  savedAt = 0;
+  return { ...old, ...change };
+}
+
+/** Sent by engage.js. Nothing about who: only that it happened. */
+async function count(req, env, url) {
+  if (!env.FIREBASE_SERVICE_ACCOUNT) return json({ error: 'Not found' }, 404);
+  if (req.headers.get('origin') !== url.origin) return json({ error: 'Not allowed' }, 403);
+  let b = null;
+  try { b = JSON.parse((await req.text()).slice(0, 200)); } catch (e) {}
+  const n = b && b.answered, add = by => ({ '.sv': { increment: by } });
+  const change = b && b.visitor === true ? { newVisitors: add(1) }
+    : Number.isInteger(n) && n > 0 && n <= 100 ? { newQuestions: add(n) } : null;
+  if (!change) return json({ error: 'Bad request' }, 400);
+  await (await database(env))('public-stats', 'PATCH', change);
+  return json({ ok: true });
 }
 
 /** The leaderboard also leaves marks here for chapters nobody registered. */
@@ -99,41 +138,25 @@ function registered(chapters) {
 const CHAPTERS_AGE = 5 * 60e3;
 let chapterTotal = null;
 
-/** The exact number, for the live count above the chapter leaderboard.
+/** The exact number, for the home page and above the chapter leaderboard.
     Recounted at most every five minutes, however many people are looking. */
-async function chapterCount(env) {
-  if (!env.FIREBASE_SERVICE_ACCOUNT) return json({ error: 'Not found' }, 404);
+async function chaptersNow(db) {
   const old = t => !t || !(Date.now() - t.at < CHAPTERS_AGE);
   if (old(chapterTotal)) {
-    const db = await database(env);
     chapterTotal = await db('public-chapters');
     if (old(chapterTotal)) {
       chapterTotal = { n: registered(await db('analytics/chapters')), at: Date.now() };
       await db('public-chapters', 'PUT', chapterTotal);
     }
   }
-  const res = json({ registered: chapterTotal.n });
-  res.headers.set('cache-control', 'public, max-age=60');
-  return res;
+  return chapterTotal.n;
 }
 
-async function countStats(db) {
-  const keysOf = async p => Object.keys(await db(p, 'GET', undefined, 'shallow=true') || {});
-  const [seen, users, chapters, views, snaps] = await Promise.all([
-    keysOf('analytics/vis-alltime'), keysOf('users'), db('analytics/chapters'), db('analytics/pv'), db('proof/snapshots')]);
-  const latest = Object.keys(snaps || {}).sort().pop();
-  const t = {
-    at: Date.now(), v: STATS_V,
-    // One per browser. An account id is the same person again, so leave those out.
-    visitors: seen.filter(id => id.startsWith('g-')).length,
-    accounts: users.length,
-    chapters: registered(chapters),
-    views: Object.values(views || {}).reduce((a, day) => a + Object.values(day).reduce((b, n) => b + (+n || 0), 0), 0),
-    // Worked out by the admin page's Impact section each time it is opened.
-    questions: latest ? +snaps[latest].questions || 0 : 0
-  };
-  await db('public-stats', 'PUT', t);
-  return t;
+async function chapterCount(env) {
+  if (!env.FIREBASE_SERVICE_ACCOUNT) return json({ error: 'Not found' }, 404);
+  const res = json({ registered: await chaptersNow(await database(env)) });
+  res.headers.set('cache-control', 'public, max-age=60');
+  return res;
 }
 
 /* ── Buying ───────────────────────────────────────────────────────── */
