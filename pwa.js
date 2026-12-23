@@ -19,7 +19,7 @@
   // look like every guest lost everything. Once NEW_HOME is filled in, the
   // old host sends visitors on with their progress packed in the link, and
   // moved.html unpacks it. Empty means: do nothing.
-  var NEW_HOME = '';      // e.g. 'https://hosaprephub.example.workers.dev'
+  var NEW_HOME = 'https://hosa-prep-hub.hosahub.workers.dev';
   if (NEW_HOME && location.hostname === 'hosaprephub.vercel.app' && !/^\/admin/.test(location.pathname)) {
     (async function () {
       var to = location.pathname + location.search + location.hash, link = NEW_HOME + '/moved.html#to=' + encodeURIComponent(to);

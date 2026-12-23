@@ -167,7 +167,7 @@
     c.fillText(clip(ch.name || 'HOSA competitor', 44) + '  ·  Level ' + s.level, 80, H - 175);
     c.fillStyle = 'rgba(255,255,255,.55)';
     c.font = '500 32px Inter, system-ui, sans-serif';
-    c.fillText('Study free at hosaprephub.vercel.app', 80, H - 90);
+    c.fillText('Study free at hosa-prep-hub.hosahub.workers.dev', 80, H - 90);
   }
   function tile(c, x, y, w, h, big, small) {
     c.fillStyle = 'rgba(255,255,255,.08)'; roundRect(c, x, y, w, h, 28); c.fill();
@@ -275,7 +275,7 @@
         var file = null;
         try { file = new File([blob], filename, { type: 'image/png' }); } catch (e) {}
         if (share && file && navigator.canShare && navigator.canShare({ files: [file] })) {
-          navigator.share({ files: [file], title: 'HOSA Prep Hub', text: 'Studying for HOSA? hosaprephub.vercel.app' })
+          navigator.share({ files: [file], title: 'HOSA Prep Hub', text: 'Studying for HOSA? hosa-prep-hub.hosahub.workers.dev' })
             .then(function () { resolve(true); }, function () { resolve(false); });
           return;
         }

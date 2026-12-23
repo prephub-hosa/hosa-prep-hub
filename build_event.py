@@ -15,7 +15,7 @@ import sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(BASE, 'sports-medicine.html')
-SITE = 'https://hosaprephub.vercel.app/'
+SITE = 'https://hosa-prep-hub.hosahub.workers.dev/'
 
 MAX_MEANING = 115
 

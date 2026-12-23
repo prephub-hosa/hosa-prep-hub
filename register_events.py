@@ -10,7 +10,7 @@ import os
 import re
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-SITE = 'https://hosaprephub.vercel.app/'
+SITE = 'https://hosa-prep-hub.hosahub.workers.dev/'
 
 # slug, display name, group, card description, difficulty, picker blurb,
 # interest keys, and three searchable terms.

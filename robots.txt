@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://hosaprephub.vercel.app/sitemap.xml
+Sitemap: https://hosa-prep-hub.hosahub.workers.dev/sitemap.xml
