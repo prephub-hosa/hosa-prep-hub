@@ -3657,6 +3657,7 @@ window.hosaXPFlyup = function(el, amount) {
     } catch(e) {}
   }
 
+  var TOP_CHAPTERS = 25;
   function renderChapters() {
     var section = document.getElementById('lb-chapters-section');
     if (!section) return;
@@ -3701,16 +3702,6 @@ window.hosaXPFlyup = function(el, amount) {
       try { lname = (localStorage.getItem('hosa::chapter-name') || '').trim(); } catch(e) {}
       groups[mine].name = lname || mine.replace(/-/g, ' ');
     }
-    // Display-only seed rows, so a board with three chapters on it does not
-    // read as abandoned. A real chapter with the same slug always wins, and
-    // these carry confirmed:0 so no badge logic below can fire on them.
-    try {
-      if (window.HosaChapterSeed) {
-        window.HosaChapterSeed.rows().forEach(function(r){
-          if (!groups[r.slug]) groups[r.slug] = r;
-        });
-      }
-    } catch(e) {}
     var rows = Object.keys(groups).map(function(k){ return groups[k]; });
     rows.sort(function(a, b){
       return (b.xp - a.xp) || (b.members - a.members) || String(a.name).localeCompare(String(b.name));
@@ -3728,15 +3719,21 @@ window.hosaXPFlyup = function(el, amount) {
         // Stamped by a browser's local state rather than by real membership.
         r.founding = false; _unmarkFounding(r.slug);
       }
-      if (!r.founding && !r.seeded && i < 10 && (r.confirmed || 0) > 0) { r.founding = true; _markFounding(r.slug); }
-      r.featured = !r.seeded && (r.active || 0) >= 15 && (r.confirmed || 0) >= 15;
+      if (!r.founding && i < 10 && (r.confirmed || 0) > 0) { r.founding = true; _markFounding(r.slug); }
+      r.featured = (r.active || 0) >= 15 && (r.confirmed || 0) >= 15;
       if (r.featured && !FEATURED[r.slug]) { FEATURED[r.slug] = true; _markFeatured(r.slug, r.name, r.active); }
     });
     _renderFeatured(rows);
 
-    var head = '<div class="ch-head"><div>'
-             + '<div class="ch-title">Chapter leaderboard</div>'
-             + '<div class="ch-sub">Every chapter ranked by the XP its members have earned.</div>'
+    // Only chapters whose members have earned something, and only once the
+    // real board has loaded. Refreshed every 20 seconds with the rest of it.
+    var total = LB_OK ? rows.filter(function(r) { return r.xp > 0; }).length : 0;
+    var top = total > TOP_CHAPTERS;
+    var head = (top ? '<div class="ch-live"><span class="ch-live-n">' + fmtNum(total) + '</span>'
+             +   '<span class="ch-live-t">chapters have earned XP so far<small>Live count</small></span></div>' : '')
+             + '<div class="ch-head"><div>'
+             + '<div class="ch-title">' + (top ? 'Top ' + TOP_CHAPTERS + ' chapters' : 'Chapter leaderboard') + '</div>'
+             + '<div class="ch-sub">' + (top ? 'The ' + TOP_CHAPTERS + ' highest out of ' + fmtNum(total) + ', ranked' : 'Ranked') + ' by the XP their members have earned.</div>'
              + '</div><a href="chapters.html" style="font-family:\'Source Serif 4\',Georgia,serif;font-size:13.5px;color:var(--accent);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;">Register your chapter →</a></div>';
 
     if (!rows.length) {
@@ -3746,7 +3743,7 @@ window.hosaXPFlyup = function(el, amount) {
     }
     var html = head + '<div class="ch-list">'
              + '<div class="ch-row ch-row-head"><span>Rank</span><span>Chapter</span><span class="ch-xp">Chapter XP</span><span class="ch-mem">Members</span></div>';
-    rows.slice(0, 25).forEach(function(r, i) {
+    rows.slice(0, TOP_CHAPTERS).forEach(function(r, i) {
       var isMine = mine && r.slug === mine;
       html += '<div class="ch-row' + (isMine ? ' ch-row-you' : '') + '">'
             + '<span class="ch-rank">' + medalFor(i + 1) + '</span>'
