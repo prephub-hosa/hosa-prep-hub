@@ -47,7 +47,6 @@ const SHELL = [
   'learn.js',
   'sets-ui.js',
   'chapter-link.js',
-  'chapter-seed.js',
   'manifest.json',
   'icon-192.png',
   'icon-512.png',

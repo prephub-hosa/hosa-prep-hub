@@ -1364,6 +1364,11 @@
 .sb-item-chapter:hover { background: var(--accent) !important; color: #fff !important; }
 
 /* Chapter leaderboard */
+.ch-live { display:flex; align-items:center; gap:14px; margin-bottom:22px; }
+.ch-live-n { font-family:'Fraunces',Georgia,serif; font-size:44px; line-height:1; font-weight:500; color:var(--accent); font-variant-numeric:tabular-nums; }
+.ch-live-t { font-family:'Source Serif 4',Georgia,serif; font-size:16px; line-height:1.35; color:var(--ink); }
+.ch-live-t small { display:block; font-size:13px; color:var(--ink-soft); }
+.ch-live-t small::before { content:''; display:inline-block; width:7px; height:7px; border-radius:50%; background:#16a34a; margin-right:6px; vertical-align:1px; }
 .ch-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
 .ch-title { font-family:'Fraunces',Georgia,serif; font-size:20px; font-weight:500; color:var(--ink); }
 .ch-sub { font-family:'Source Serif 4',Georgia,serif; font-size:13px; color:var(--ink-soft); }
@@ -1527,7 +1532,6 @@
 <script src="terms.js"></script>
 <script src="due.js"></script>
 <script src="chapter-link.js"></script>
-<script src="chapter-seed.js"></script>
 <!-- These four stay blocking on purpose. Deferring them saved a trivial
      number of bytes and introduced a race: onAuthStateChanged can fire
      before a deferred script has run, and the sign-in handler would then

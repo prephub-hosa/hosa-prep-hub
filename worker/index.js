@@ -65,6 +65,7 @@ async function api(req, env, url, ctx) {
 /* ── How much the site is used ────────────────────────────────────── */
 
 const STATS_AGE = 6 * 3600e3;
+const STATS_V = 2;   // raise when the counting changes, so saved totals are redone
 let totals = null;
 
 /** Totals only, rounded down. Counted at most every few hours and kept in
@@ -73,6 +74,7 @@ async function stats(env, ctx) {
   if (!env.FIREBASE_SERVICE_ACCOUNT) return json({ error: 'Not found' }, 404);
   const db = await database(env);
   if (!totals || Date.now() - totals.at > STATS_AGE) totals = await db('public-stats');
+  if (totals && totals.v !== STATS_V) totals = null;
   if (!totals) totals = await countStats(db);
   else if (Date.now() - totals.at > STATS_AGE) {
     // Answer now with the old totals; the next visitor gets the new ones.
@@ -97,14 +99,15 @@ function roundDown(n) {
 async function countStats(db) {
   const keysOf = async p => Object.keys(await db(p, 'GET', undefined, 'shallow=true') || {});
   const [seen, users, chapters, views, snaps] = await Promise.all([
-    keysOf('analytics/vis-alltime'), keysOf('users'), keysOf('analytics/chapters'), db('analytics/pv'), db('proof/snapshots')]);
+    keysOf('analytics/vis-alltime'), keysOf('users'), db('analytics/chapters'), db('analytics/pv'), db('proof/snapshots')]);
   const latest = Object.keys(snaps || {}).sort().pop();
   const t = {
-    at: Date.now(),
+    at: Date.now(), v: STATS_V,
     // One per browser. An account id is the same person again, so leave those out.
     visitors: seen.filter(id => id.startsWith('g-')).length,
     accounts: users.length,
-    chapters: chapters.length,
+    // The leaderboard also leaves marks here for chapters nobody registered.
+    chapters: Object.values(chapters || {}).filter(c => c && c.contactEmail).length,
     views: Object.values(views || {}).reduce((a, day) => a + Object.values(day).reduce((b, n) => b + (+n || 0), 0), 0),
     // Worked out by the admin page's Impact section each time it is opened.
     questions: latest ? +snaps[latest].questions || 0 : 0
