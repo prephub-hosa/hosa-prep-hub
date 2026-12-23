@@ -72,6 +72,9 @@ async function checkout(req, env, url) {
 
   const form = {
     mode: 'payment',
+    // Live accounts can have Stripe's Managed Payments on by default, which
+    // refuses a product without a tax code and adds a 3.5% fee.
+    'managed_payments[enabled]': 'false',
     'line_items[0][quantity]': 1,
     'line_items[0][price_data][currency]': PREMIUM.currency,
     'line_items[0][price_data][unit_amount]': PREMIUM.priceCents,
