@@ -45,6 +45,13 @@ uploaded. In test mode nothing is limited. They live in `premium-link.js`.
 Turn on live payments in Stripe, make a live webhook with the same three events,
 and replace the two Stripe secrets with the live ones.
 
+## Sales tax
+Checkout uses Stripe's Managed Payments: Stripe is the seller, adds the tax on top of
+the price and pays it, for about 3.5% more per sale. It has to be on in Stripe under
+Settings → Managed Payments, or checkout fails. The tax code in `worker/premium.json` is
+"Software as a service, personal use". Sales in `/admin.html` are counted without tax.
+To stop using it, set `managed_payments[enabled]` to `false` in `worker/index.js`.
+
 ## Home page numbers
 `/api/stats` gives exact totals. `engage.js` reports each finished quiz and each new
 visitor to `/api/count`, which adds them at once. Accounts and chapters are recounted
