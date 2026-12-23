@@ -9,7 +9,7 @@
      throttled connection it queued behind fourteen of them, did not arrive
      for 4.9 s, and the page stayed blank for exactly that long. Asking for
      it first takes a quarter off first paint. -->
-<link rel="stylesheet" href="aura.css?v=41">
+<link rel="stylesheet" href="aura.css?v=42">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S4BPXCT41X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -1244,25 +1244,20 @@ body:not(.has-studied) .home-hero-right { display: none; }
 #tab-home #exam-countdown-section { margin-bottom: 44px; }
 .dc-section-sub, #dc-section .dc-sub { font-size: 15px; }
 #fresh-finds .jbi-row { grid-template-columns: repeat(4, 1fr); }
-/* Premium and chapters side by side; one alone takes the full width. */
 .home-duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; margin-bottom: 44px; }
 .home-duo > [hidden] { display: none; }
-#premium-promo:not([hidden]), #chapter-cta:not([hidden]) {
+#chapter-cta:not([hidden]) {
   position: relative; display: flex; flex-direction: column; text-decoration: none;
   background: var(--bg-card); border: 1px solid var(--rule); border-radius: 16px; padding: 24px 26px;
   font-family: 'Inter', -apple-system, sans-serif;
 }
-#premium-promo .pp-kicker, #chapter-cta .cc-kicker { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 6px; padding-right: 30px; }
-#premium-promo .pp-title, #chapter-cta .cc-title { font: 700 20px/1.25 'Inter', -apple-system, sans-serif; letter-spacing: -0.026em; color: var(--ink); margin: 0 0 7px; }
-#premium-promo .pp-sub, #chapter-cta .cc-sub { font: 400 14px/1.6 'Inter', -apple-system, sans-serif; color: var(--ink-soft); margin: 0 0 18px; }
-#premium-promo .pp-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: auto; }
-#premium-promo .pp-btn, #chapter-cta .cc-btn { display: inline-block; border-radius: 10px; padding: 12px 20px; font-size: 14.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-#premium-promo .pp-btn { background: var(--accent); color: #fff; }
+#chapter-cta .cc-kicker { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 6px; padding-right: 30px; }
+#chapter-cta .cc-title { font: 700 20px/1.25 'Inter', -apple-system, sans-serif; letter-spacing: -0.026em; color: var(--ink); margin: 0 0 7px; }
+#chapter-cta .cc-sub { font: 400 14px/1.6 'Inter', -apple-system, sans-serif; color: var(--ink-soft); margin: 0 0 18px; }
+#chapter-cta .cc-btn { display: inline-block; border-radius: 10px; padding: 12px 20px; font-size: 14.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 #chapter-cta .cc-inner { display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
 #chapter-cta .cc-btn { margin-top: auto; color: var(--ink); border: 1px solid var(--rule-strong, var(--rule)); }
 #chapter-cta:hover .cc-btn { border-color: var(--accent); color: var(--accent); }
-#premium-promo .pp-alt { color: var(--ink-soft); font-size: 14px; padding: 11px 0; text-decoration: underline; text-underline-offset: 3px; }
-#premium-promo .pp-x { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; color: var(--ink-soft); font-size: 22px; line-height: 1; cursor: pointer; }
 /* The mock exam is one row until it starts. */
 .mfe-intro:not([style*="none"]) { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; text-align: left; padding: 22px 24px; }
 .mfe-intro-copy { flex: 1 1 260px; }
@@ -1273,7 +1268,7 @@ body:not(.has-studied) .home-hero-right { display: none; }
   #site-stats { grid-template-columns: 1fr 1fr; }
   #site-stats b { font-size: 27px; }
   #live-stats:not([hidden]) { padding: 26px 0 22px; margin-bottom: 30px; }
-  #premium-promo:not([hidden]), #chapter-cta:not([hidden]) { padding: 20px; }
+  #chapter-cta:not([hidden]) { padding: 20px; }
   .home-duo { gap: 14px; margin-bottom: 34px; }
 }
 .sb-price:not(:empty) { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--accent); }
@@ -2778,6 +2773,10 @@ footer { display: none; }
       </section>
 
       <!-- Real totals, filled by site-stats.js. Hidden until there are some. -->
+      <!-- Filled in by premium-link.js: the pitch for students who can buy
+           Premium, shortcuts for those who have it. -->
+      <section id="premium-promo" class="pm-card" aria-label="Premium" hidden></section>
+
       <section id="live-stats" aria-labelledby="ls-title" hidden>
         <div class="ls-kicker">Live data and statistics</div>
         <h2 class="ls-title" id="ls-title">Thank you for the support</h2>
@@ -2786,21 +2785,8 @@ footer { display: none; }
         <p class="ls-note">Exact counts. Questions and new visitors are added as they happen, accounts and chapters every few minutes.</p>
       </section>
 
-      <!-- The Premium card is shown by premium-link.js to students who can buy
-           Premium and haven't. The chapter card goes once they are in one. -->
+      <!-- Goes once they are in a chapter. -->
       <div class="home-duo">
-      <section id="premium-promo" aria-labelledby="pp-title" hidden>
-        <div class="pp-copy">
-          <div class="pp-kicker">Premium &middot; <span id="pp-price"></span> once, no subscription</div>
-          <h2 class="pp-title" id="pp-title">See how you’d score before competition day</h2>
-          <p class="pp-sub">Full mock exams with explanations, a plan built around your competition date, drills on every question you miss, and unlimited timed tests.</p>
-        </div>
-        <div class="pp-acts">
-          <a class="pp-btn" href="premium.html">See Premium</a>
-          <a class="pp-alt" href="premium.html#sample">Try a free sample exam</a>
-        </div>
-        <button type="button" class="pp-x" id="pp-x" aria-label="Hide for two weeks">&times;</button>
-      </section>
       <a href="chapters.html" id="chapter-cta">
         <div class="cc-inner">
           <div class="cc-copy">
