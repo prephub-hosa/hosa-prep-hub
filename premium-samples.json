@@ -1,0 +1,452 @@
+{
+ "behavioral-health": [
+  {
+   "q": "For the past month, a student has had low mood, no interest in activities, poor sleep and trouble concentrating nearly every day. This best fits:",
+   "o": [
+    "Major depressive disorder",
+    "Bipolar I disorder",
+    "Normal sadness",
+    "Generalized anxiety disorder"
+   ],
+   "c": "Mood",
+   "w": "A major depressive episode needs at least two weeks of five or more symptoms, including low mood or loss of interest."
+  },
+  {
+   "q": "Which feature separates bipolar I disorder from major depression?",
+   "o": [
+    "A manic episode",
+    "Low mood",
+    "Poor sleep",
+    "Low energy"
+   ],
+   "c": "Mood",
+   "w": "At least one manic episode is required for bipolar I."
+  },
+  {
+   "q": "Sudden intense fear with a racing heart, sweating and a feeling of dying, peaking within minutes, is a:",
+   "o": [
+    "Panic attack",
+    "Delusion",
+    "Manic episode",
+    "Compulsion"
+   ],
+   "c": "Anxiety",
+   "w": "Panic attacks peak quickly. Repeated unexpected attacks with ongoing worry suggest panic disorder."
+  },
+  {
+   "q": "Hearing voices that nobody else hears is a:",
+   "o": [
+    "Hallucination",
+    "Delusion",
+    "Illusion",
+    "Phobia"
+   ],
+   "c": "Psychotic",
+   "w": "A hallucination is a perception with no stimulus. A delusion is a fixed false belief."
+  },
+  {
+   "q": "Which therapy helps people identify and change unhelpful thoughts and behaviors?",
+   "o": [
+    "Cognitive behavioral therapy",
+    "Electroconvulsive therapy",
+    "Art therapy",
+    "Hypnosis"
+   ],
+   "c": "Therapy",
+   "w": "CBT is structured, goal-focused and well supported by research."
+  },
+  {
+   "q": "A friend says they are thinking about ending their life. What is the best first response?",
+   "o": [
+    "Take it seriously, stay with them and get help",
+    "Promise to keep it secret",
+    "Tell them others have it worse",
+    "Change the subject"
+   ],
+   "c": "Safety",
+   "w": "Asking directly does not plant the idea. In the US, calling or texting 988 reaches a crisis line."
+  },
+  {
+   "q": "Needing more of a substance to get the same effect is called:",
+   "o": [
+    "Tolerance",
+    "Withdrawal",
+    "Relapse",
+    "Detoxification"
+   ],
+   "c": "Substance",
+   "w": "Withdrawal is the set of symptoms that appears when use stops."
+  },
+  {
+   "q": "Which neurotransmitter do SSRIs mainly affect?",
+   "o": [
+    "Serotonin",
+    "Dopamine",
+    "GABA",
+    "Glutamate"
+   ],
+   "c": "Neuro",
+   "w": "Selective serotonin reuptake inhibitors keep more serotonin available between nerve cells."
+  }
+ ],
+ "medical-law-ethics": [
+  {
+   "q": "Before surgery, who is responsible for explaining the risks and alternatives to the patient?",
+   "o": [
+    "The provider performing the procedure",
+    "The receptionist",
+    "The patient's family",
+    "The insurance company"
+   ],
+   "c": "Consent",
+   "w": "Informed consent is the provider's duty. Staff may witness the signature but do not replace the explanation."
+  },
+  {
+   "q": "A medical assistant looks up a neighbor's chart out of curiosity. This is:",
+   "o": [
+    "A HIPAA violation",
+    "Allowed because they work there",
+    "Allowed if nobody is told",
+    "Only a problem if it is printed"
+   ],
+   "c": "Privacy",
+   "w": "Access must be needed for the job. Looking without a work reason is a violation even if nothing is shared."
+  },
+  {
+   "q": "Restraining a competent patient against their will without a legal reason is:",
+   "o": [
+    "False imprisonment",
+    "Slander",
+    "Libel",
+    "Abandonment"
+   ],
+   "c": "Torts",
+   "w": "False imprisonment is unlawful restriction of a person's freedom."
+  },
+  {
+   "q": "Which ethical principle means \"do no harm\"?",
+   "o": [
+    "Nonmaleficence",
+    "Beneficence",
+    "Autonomy",
+    "Justice"
+   ],
+   "c": "Ethics",
+   "w": "Beneficence means doing good, autonomy is self-determination and justice is fairness."
+  },
+  {
+   "q": "Which is NOT one of the four elements needed to prove negligence?",
+   "o": [
+    "Intent to harm",
+    "Duty",
+    "Breach of duty",
+    "Damages"
+   ],
+   "c": "Negligence",
+   "w": "The four are duty, breach (dereliction), direct cause and damages. Intent is not needed."
+  },
+  {
+   "q": "An unconscious patient needs life-saving treatment and no family can be found. Treatment may proceed under:",
+   "o": [
+    "Implied consent",
+    "Expressed consent",
+    "Written consent",
+    "Power of attorney"
+   ],
+   "c": "Consent",
+   "w": "In an emergency the law presumes a reasonable person would agree to be saved."
+  },
+  {
+   "q": "A document naming someone to make medical decisions if the patient cannot is a:",
+   "o": [
+    "Durable power of attorney for health care",
+    "Last will and testament",
+    "Release of information",
+    "Living trust"
+   ],
+   "c": "Documents",
+   "w": "A living will states treatment wishes. A health care proxy or durable power of attorney names a person."
+  },
+  {
+   "q": "A nurse suspects a child is being abused. The nurse must:",
+   "o": [
+    "Report the suspicion to the authorities",
+    "Wait until there is proof",
+    "Ask the parents for permission",
+    "Tell only a coworker"
+   ],
+   "c": "Reporting",
+   "w": "Health workers are mandated reporters. Reasonable suspicion is enough, and good-faith reports are protected."
+  }
+ ],
+ "medical-terminology": [
+  {
+   "q": "A patient's operative report lists a cholecystectomy. What was removed?",
+   "o": [
+    "Gallbladder",
+    "Urinary bladder",
+    "Colon",
+    "Bile duct stones only"
+   ],
+   "c": "Surgery",
+   "w": "Cholecyst/o means gallbladder and -ectomy means surgical removal. Cyst/o alone would be the urinary bladder."
+  },
+  {
+   "q": "A nurse charts that a patient has dysphagia. The patient most likely says:",
+   "o": [
+    "\"It is hard to swallow.\"",
+    "\"It is hard to speak.\"",
+    "\"It is hard to breathe.\"",
+    "\"It hurts to urinate.\""
+   ],
+   "c": "Symptoms",
+   "w": "Dys- means difficult or painful and -phagia means swallowing. Dysphasia is trouble with speech, dyspnea with breathing and dysuria with urination."
+  },
+  {
+   "q": "Which procedure lets a physician look directly inside the colon?",
+   "o": [
+    "Colonoscopy",
+    "Colostomy",
+    "Colectomy",
+    "Colopexy"
+   ],
+   "c": "Diagnostics",
+   "w": "-scopy is visual examination. -stomy creates an opening, -ectomy removes, and -pexy fixes in place."
+  },
+  {
+   "q": "A heart rate of 48 beats per minute at rest is described as:",
+   "o": [
+    "Bradycardia",
+    "Tachycardia",
+    "Bradypnea",
+    "Hypotension"
+   ],
+   "c": "Prefixes",
+   "w": "Brady- means slow and cardi/o means heart. Bradypnea is slow breathing."
+  },
+  {
+   "q": "A lab report notes leukopenia. Which finding does this describe?",
+   "o": [
+    "Too few white blood cells",
+    "Too many white blood cells",
+    "Too few platelets",
+    "Too few red blood cells"
+   ],
+   "c": "Blood",
+   "w": "Leuk/o means white and -penia means deficiency. Too many white cells is leukocytosis."
+  },
+  {
+   "q": "A nephrologist specializes in which organ?",
+   "o": [
+    "Kidney",
+    "Liver",
+    "Nerves",
+    "Lung"
+   ],
+   "c": "Anatomy",
+   "w": "Nephr/o means kidney. Hepat/o is liver, neur/o is nerve and pneum/o is lung."
+  },
+  {
+   "q": "In the word arthrocentesis, the suffix means:",
+   "o": [
+    "Surgical puncture to remove fluid",
+    "Surgical repair",
+    "Abnormal condition",
+    "Visual examination"
+   ],
+   "c": "Suffixes",
+   "w": "-centesis is a puncture to withdraw fluid; arthrocentesis draws fluid from a joint."
+  },
+  {
+   "q": "Which term describes profuse sweating, often seen during a heart attack?",
+   "o": [
+    "Diaphoresis",
+    "Diuresis",
+    "Dialysis",
+    "Diastole"
+   ],
+   "c": "Symptoms",
+   "w": "Diaphoresis is heavy sweating. Diuresis is increased urine output."
+  }
+ ],
+ "pathophysiology": [
+  {
+   "q": "A 60-year-old has crushing chest pain radiating to the left arm and an elevated troponin. Which condition is most likely?",
+   "o": [
+    "Myocardial infarction",
+    "Stable angina",
+    "Pericarditis",
+    "Aortic stenosis"
+   ],
+   "c": "Cardiovascular",
+   "w": "Troponin is released when heart muscle dies. Stable angina causes chest pain without cell death, so troponin stays normal."
+  },
+  {
+   "q": "A teenager has weight loss, extreme thirst, frequent urination and fruity-smelling breath. These suggest:",
+   "o": [
+    "Diabetic ketoacidosis",
+    "Hypoglycemia",
+    "Hypothyroidism",
+    "Cushing syndrome"
+   ],
+   "c": "Endocrine",
+   "w": "Without insulin, the body burns fat and makes ketones, which smell fruity and make the blood acidic."
+  },
+  {
+   "q": "Which change is typical of emphysema?",
+   "o": [
+    "Destruction of alveolar walls",
+    "Fluid in the pleural space",
+    "Reversible airway spasm",
+    "Collapse of the trachea"
+   ],
+   "c": "Respiratory",
+   "w": "Emphysema destroys alveolar walls, reducing surface area for gas exchange. Reversible spasm describes asthma."
+  },
+  {
+   "q": "A patient suddenly has right-sided weakness and cannot speak. Where is the stroke most likely located?",
+   "o": [
+    "Left cerebral hemisphere",
+    "Right cerebral hemisphere",
+    "Cerebellum",
+    "Spinal cord"
+   ],
+   "c": "Neurological",
+   "w": "Each hemisphere controls the opposite side of the body, and language is usually on the left."
+  },
+  {
+   "q": "Which finding is most typical of nephrotic syndrome?",
+   "o": [
+    "Heavy protein loss in urine",
+    "Glucose in urine",
+    "Bacteria in urine",
+    "Very dilute urine"
+   ],
+   "c": "Renal",
+   "w": "Damaged glomeruli leak protein. Low blood albumin then causes edema."
+  },
+  {
+   "q": "Sickle cell disease causes pain crises mainly because the misshapen cells:",
+   "o": [
+    "Block small blood vessels",
+    "Carry too much oxygen",
+    "Attack the joints",
+    "Multiply uncontrollably"
+   ],
+   "c": "Hematologic",
+   "w": "Rigid sickled cells obstruct small vessels, so the tissue beyond them is starved of oxygen."
+  },
+  {
+   "q": "Pain that begins near the navel and moves to the right lower abdomen, with fever, suggests:",
+   "o": [
+    "Appendicitis",
+    "Cholecystitis",
+    "Pancreatitis",
+    "Diverticulitis"
+   ],
+   "c": "Gastrointestinal",
+   "w": "This migration of pain is classic for appendicitis. Diverticulitis usually hurts in the left lower abdomen."
+  },
+  {
+   "q": "Which disease is an autoimmune attack on the joint lining?",
+   "o": [
+    "Rheumatoid arthritis",
+    "Osteoarthritis",
+    "Gout",
+    "Osteoporosis"
+   ],
+   "c": "Musculoskeletal",
+   "w": "Rheumatoid arthritis inflames the synovium. Osteoarthritis is mostly wear of cartilage and gout is caused by uric acid crystals."
+  }
+ ],
+ "pharmacology": [
+  {
+   "q": "A provider orders 500 mg of a drug. Tablets on hand are 250 mg. How many tablets are given?",
+   "o": [
+    "2",
+    "0.5",
+    "1",
+    "4"
+   ],
+   "c": "Calculations",
+   "w": "Desired ÷ on hand: 500 ÷ 250 = 2 tablets."
+  },
+  {
+   "q": "A patient taking an ACE inhibitor such as lisinopril commonly reports which side effect?",
+   "o": [
+    "Dry cough",
+    "Hair loss",
+    "Ringing in the ears",
+    "Green urine"
+   ],
+   "c": "Cardiovascular",
+   "w": "ACE inhibitors raise bradykinin levels, which can cause a persistent dry cough."
+  },
+  {
+   "q": "Drugs whose generic names end in -olol, such as metoprolol, work by blocking:",
+   "o": [
+    "Beta receptors",
+    "Calcium channels",
+    "Histamine receptors",
+    "Sodium pumps in the kidney"
+   ],
+   "c": "Cardiovascular",
+   "w": "-olol marks beta blockers, which slow the heart and lower blood pressure."
+  },
+  {
+   "q": "Taking too much acetaminophen most seriously damages the:",
+   "o": [
+    "Liver",
+    "Lungs",
+    "Skin",
+    "Thyroid"
+   ],
+   "c": "Analgesics",
+   "w": "A toxic by-product builds up in overdose and destroys liver cells. The antidote is acetylcysteine."
+  },
+  {
+   "q": "A patient develops hives and trouble breathing after amoxicillin. Which class should be avoided in future?",
+   "o": [
+    "Penicillins",
+    "Statins",
+    "Antifungals",
+    "Diuretics"
+   ],
+   "c": "Antibiotics",
+   "w": "Amoxicillin is a penicillin. A severe reaction to one is a reason to avoid the class."
+  },
+  {
+   "q": "Which route avoids absorption entirely because the drug enters the bloodstream directly?",
+   "o": [
+    "Intravenous",
+    "Oral",
+    "Subcutaneous",
+    "Transdermal"
+   ],
+   "c": "Principles",
+   "w": "IV drugs have 100% bioavailability and act quickly."
+  },
+  {
+   "q": "A patient on insulin is shaky, sweaty and confused. What should be suspected first?",
+   "o": [
+    "Hypoglycemia",
+    "Hyperglycemia",
+    "Allergic reaction",
+    "Infection"
+   ],
+   "c": "Endocrine",
+   "w": "Too much insulin or too little food drops blood sugar. A conscious patient is given fast-acting sugar."
+  },
+  {
+   "q": "The generic name of a drug differs from the brand name in that it is:",
+   "o": [
+    "The official nonproprietary name",
+    "Owned by one company",
+    "Always capitalized",
+    "The chemical formula"
+   ],
+   "c": "Principles",
+   "w": "Generic names are nonproprietary and lowercase. Brand names are trademarks and capitalized."
+  }
+ ]
+}

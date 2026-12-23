@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S4BPXCT41X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-S4BPXCT41X');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premium — HOSA Prep Hub</title>
+<meta name="description" content="Timed mock exams, a daily plan to your competition date, and drills built from your mistakes. The rest of the site stays free.">
+<script>try{var t=localStorage.getItem('hosa-theme');if(t!=='dark')document.documentElement.setAttribute('data-theme',t||'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafafa; --bg-card: #ffffff; --ink: #111111; --ink-soft: #5a5a5a;
+    --ink-faint: #8a8a8a; --rule: rgba(17,17,17,0.10); --accent: #b91c1c;
+  }
+  :root[data-theme="sepia"] { --bg:#f3ead6; --bg-card:#fbf5e7; --ink:#2b2213; --ink-soft:#5b4c33; --ink-faint:#8a7857; --rule:#ddd0b4; --accent:#9a3412; }
+  html:not([data-theme]) {
+    --bg:#050505; --bg-card:#121212; --ink:#ffffff; --ink-soft:#b5b5b5;
+    --ink-faint:#7c7c7c; --rule:#262626; --accent:#ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 22px 90px; }
+  header.top {
+    border-bottom: 1px solid var(--rule); background: var(--bg);
+    padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 500; color: var(--ink); text-decoration: none; }
+  .brand span { color: var(--accent); }
+  .back { font-size: 13.5px; color: var(--ink-soft); text-decoration: none; white-space: nowrap; }
+  .hero { padding: 56px 0 12px; }
+  .kicker {
+    font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif; font-size: clamp(32px, 6vw, 46px); font-weight: 500;
+    line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 16px;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .lede { font-size: 17px; color: var(--ink-soft); max-width: 620px; margin: 0 0 8px; }
+  h2 {
+    font-family: 'Fraunces', serif; font-size: 24px; font-weight: 500;
+    letter-spacing: -0.01em; margin: 54px 0 6px;
+  }
+  .sub { font-size: 14.5px; color: var(--ink-soft); margin: 0 0 22px; max-width: 640px; }
+
+  
+  .card { border: 1px solid var(--rule); border-radius: 13px; padding: 28px 26px; background: var(--bg-card); }
+  .fg { margin-bottom: 17px; }
+  .inp, select.inp {
+    display: block; width: 100%; background: var(--bg); border: 1px solid var(--rule);
+    border-radius: 7px; padding: 12px 14px; font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px; color: var(--ink); outline: none; transition: border-color .15s;
+  }
+  .inp:focus { border-color: var(--accent); }
+  .hint { font-size: 11.5px; color: var(--ink-faint); margin: 5px 0 0; }
+  .btn {
+    background: var(--accent); color: #fff; border: none; border-radius: 8px;
+    padding: 14px 24px; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px;
+    font-weight: 600; cursor: pointer; width: 100%; min-height: 48px; transition: opacity .15s;
+  }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; }
+  .err { color: var(--accent); font-size: 13px; min-height: 18px; margin-top: 9px; }
+  .cmp-col, .tier, .card, .ch-card, .stat-card {
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 3px 10px -3px rgba(17,17,17,0.07);
+  }
+  .btn { width: auto; display: inline-flex; align-items: center; justify-content: center; }
+  .card .hint { font-size: 13.5px; color: var(--ink-soft); margin: 10px 0 0; }
+  .lbl { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #qtext:focus { outline: none; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+  .btn.small { min-height: 40px; padding: 9px 16px; font-size: 14.5px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+  .card h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 19px; margin: 0 0 7px; }
+  .card p { font-size: 14.5px; color: var(--ink-soft); margin: 0 0 12px; }
+  .grid .card { padding: 21px; }
+  .buy { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; margin: 26px 0; }
+  .price { font-family: 'Fraunces', serif; font-size: 42px; line-height: 1; }
+  .price small { font-size: 15px; color: var(--ink-soft); }
+  .agree { display: flex; gap: 10px; font-size: 14px; color: var(--ink-soft); margin: 16px 0; align-items: flex-start; }
+  .agree input { width: 19px; height: 19px; margin: 2px 0 0; flex: none; accent-color: var(--accent); }
+  .free { font-size: 14.5px; color: var(--ink-soft); padding-left: 19px; }
+  .note { background: var(--bg-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 8px; padding: 13px 16px; font-size: 14.5px; margin: 18px 0; }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 26px; }
+  .nav button { font: inherit; font-size: 15px; padding: 9px 16px; border-radius: 99px; border: 1px solid var(--rule); background: var(--bg-card); color: var(--ink); cursor: pointer; min-height: 42px; }
+  .nav button[aria-current="page"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .row > .fg { flex: 1 1 220px; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 13px; color: var(--ink-soft); }
+  .meter { height: 5px; background: var(--rule); border-radius: 9px; overflow: hidden; margin: 10px 0 22px; }
+  .meter i { display: block; height: 100%; background: var(--accent); }
+  .q { font-size: 19px; line-height: 1.45; margin: 0 0 17px; border: 0; padding: 0; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .opt { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--rule); border-radius: 9px; padding: 13px 15px; margin-bottom: 9px; cursor: pointer; background: var(--bg); font-size: 16px; line-height: 1.4; }
+  .opt input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--accent); }
+  .opt:has(input:checked) { border-color: var(--accent); }
+  .opt.right { border-color: #15803d; box-shadow: 0 0 0 1px #15803d inset; }
+  .opt.wrong { border-color: var(--accent); }
+  .opt b { margin-left: auto; font-size: 13px; white-space: nowrap; }
+  .why { font-size: 15px; color: var(--ink-soft); margin: 10px 0 0; }
+  .rev { border-top: 1px solid var(--rule); padding: 20px 0; }
+  .rev .q { font-size: 16.5px; }
+  .rev .opt { cursor: default; font-size: 15px; padding: 9px 13px; }
+  .cat { display: grid; grid-template-columns: minmax(110px, 190px) 1fr auto; gap: 12px; align-items: center; font-size: 14.5px; margin: 8px 0; }
+  .cat .meter { margin: 0; }
+  .big { font-family: 'Fraunces', serif; font-size: 54px; line-height: 1; }
+  .day { display: grid; grid-template-columns: 108px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+  .day time { color: var(--ink-faint); font-size: 13.5px; }
+  .day ul { margin: 0; padding-left: 17px; }
+  .foot { margin-top: 60px; font-size: 13px; color: var(--ink-faint); border-top: 1px solid var(--rule); padding-top: 18px; }
+  @media (max-width: 520px) { .day { grid-template-columns: 1fr; gap: 3px; } .hero { padding-top: 34px; } .card { padding: 20px 17px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">✚ HOSA <span>Prep Hub</span></a>
+  <a class="back" href="index.html">← Back to the site</a>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="hero">
+    <div class="kicker">Premium</div>
+    <h1>Practice like it&rsquo;s <em>competition day</em>.</h1>
+    <p class="lede">Timed mock exams, a daily plan to your competition date, and drills built from what you got wrong. Everything that&rsquo;s free on HOSA Prep Hub stays free.</p>
+  </section>
+  <div id="app" aria-live="polite"><p class="sub">Loading&hellip;</p></div>
+  <div class="foot">
+    HOSA Prep Hub is a student-built study tool. It is not affiliated with or endorsed by HOSA&ndash;Future Health Professionals. Practice questions are original and are not real HOSA test questions.
+    &nbsp;<a href="legal.html#terms">Terms</a> &middot; <a href="legal.html#refunds">Refunds</a> &middot; <a href="legal.html#privacy">Privacy</a>
+  </div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="terms.js"></script>
+<script src="premium-events.js"></script>
+<script src="premium.js"></script>
+<script src="pwa.js" defer></script>
+<script src="feedback-widget.js" defer></script>
+<script id="hosa-analytics">
+(function(){
+  var PAGE_KEY=(function(){var p=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');return(!p||p==='index')?'home':p;})();
+  var t0=Date.now();
+  var today=new Date().toISOString().slice(0,10);
+  var vid=localStorage.getItem('hosa-guest-id');
+  if(!vid){vid='g-'+Math.random().toString(36).slice(2,9)+Date.now().toString(36);localStorage.setItem('hosa-guest-id',vid);}
+  var ua=navigator.userAgent;
+  var dev=/Mobi|Android/i.test(ua)?'mobile':/iPad|Tablet/i.test(ua)?'tablet':'desktop';
+  var ref=document.referrer,src='direct';
+  if(ref){if(/google\./i.test(ref))src='google';else if(/bing\.|yahoo\./i.test(ref))src='search';else if(/instagram\.|facebook\.|twitter\.|tiktok\.|reddit\./i.test(ref))src='social';else src='other';}
+  var pushed=false;
+  function push(uid){
+    if(pushed)return;pushed=true;
+    var id=uid||vid;
+    var inc=firebase.database.ServerValue.increment(1);
+    var u={};
+    u['analytics/pv/'+today+'/'+PAGE_KEY]=inc;
+    u['analytics/vis/'+today+'/'+id]=true;
+    u['analytics/vis-alltime/'+id]=true;
+    u['analytics/dev/'+today+'/'+dev]=inc;
+    u['analytics/src/'+today+'/'+src]=inc;
+    firebase.database().ref().update(u).catch(function(){});
+  }
+  firebase.auth().onAuthStateChanged(function(user){push(user?user.uid:null);});
+  setTimeout(function(){push(null);},4000);
+  window.addEventListener('pagehide',function(){
+    var dur=Math.round((Date.now()-t0)/1000);
+    if(dur<5)return;
+    var id=(firebase.auth().currentUser||{}).uid||vid;
+    firebase.database().ref('analytics/sess').push({id:id,page:PAGE_KEY,sec:dur,dev:dev,src:src,ts:new Date().toISOString()}).catch(function(){});
+  });
+})();
+</script>
+</body>
+</html>

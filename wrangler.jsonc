@@ -1,0 +1,17 @@
+{
+  // Cloudflare Workers: serves the site as it is, plus the /api/ routes in
+  // worker/index.js. Setup steps are in worker/README.md.
+  "name": "hosa-prep-hub",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "keep_vars": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // Leave URLs alone: /chapters.html stays /chapters.html, as on Vercel.
+    // Redirecting them would break the offline copies sw.js keeps.
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "observability": { "enabled": true }
+}

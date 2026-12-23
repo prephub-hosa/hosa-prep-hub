@@ -1,3 +1,39 @@
+# Database rules
+
+`database.rules.json` is the **complete** set of rules for the site. To publish:
+
+1. **Back up first.** [Firebase console](https://console.firebase.google.com/) →
+   **hosa-prep-hub** → **Realtime Database** → **Data** → ⋮ → **Export JSON**.
+   Keep that file private; it holds student information. Also copy your
+   current rules somewhere, so you can paste them back.
+2. Make sure the matching site code is live (merged to `main` and deployed).
+3. **Rules** tab → select everything → paste all of `database.rules.json` over
+   it → **Publish**.
+4. Open the site, study a card, and check `/admin.html` still loads. If
+   anything breaks, paste the old rules back.
+
+Never edit the JSON by hand: change `build-rules.py`, run
+`python3 firebase/build-rules.py`, and publish the result. It rebuilds the chat
+and rewards rules too.
+
+| Section | Who can write | Who can read |
+|---|---|---|
+| `users/` | The student, their own record only | The student and the admin |
+| `leaderboard/level/` | Signed-in students: their own row. Guest rows: anyone, but not delete | Everyone |
+| `analytics/` counters, visits | Everyone, add only | Admin |
+| `analytics/chapters/` | Anyone may register a new chapter; after that only the admin | Admin |
+| `feedback/` | Everyone, add only | Admin |
+| `guest-stats/` | Everyone, no deleting | Admin |
+| `premium/` | The admin and the payment server | The student (their own) and the admin |
+| `bank/` (paid questions) | Admin | Accounts with Premium |
+| `subscribers/`, `requests/` | Nobody (nothing uses them) | Admin |
+
+Known limits: guests do not sign in, so a guest row can still be edited by
+anyone who looks up its id, and any signed-in student can join any chapter.
+
+The sections below cover chat and rewards in detail. If you have published
+`database.rules.json`, skip their "publish the rules" steps.
+
 # Chapter chat — switching it on
 
 The chat is already on the site, but it stays **hidden** until the database
@@ -52,10 +88,12 @@ clickable. The people using this are mostly high-school students.
 
 A chapter's founder gets the private line to you when either:
 
-- they sign in with **the same email the chapter was registered under** —
-  this is automatic; or
+- they sign in with **the same email the chapter was registered under** and
+  verify it — the chapter chat shows them a "Verify your email" link; or
 - **you** make them founder from the chapter's chat on the admin page
-  (Chapter chats → open the chapter → "Make a member founder…").
+  (Chapter chats → open the chapter → "Make them founder" when an account
+  matches the registration, or "Make a member founder…"). A match is not
+  proof: anyone can sign up with someone else's email or name.
 
 A founder who registered with a school email they can't sign in with needs
 the second route. They must have joined their own chapter and signed in at
@@ -71,13 +109,13 @@ It appears in three places, which must agree:
   because that file loads on every page for every visitor. Regenerate with
   `python3 -c "import hashlib;print(hashlib.sha256(b'new@email.com').hexdigest())"`
 
-Change all three, run `python3 firebase/build-chat-rules.py`, and publish the
+Change all three (and `build-proof-rules.py`), run `python3 firebase/build-rules.py`, and publish the
 regenerated rules.
 
 ## Testing the rules locally
 
-`chat.rules.test.mjs` runs 54 checks against Firebase's real rules engine in
-the local emulator. See the comment at the top of that file for how to run it.
+`chat.rules.test.mjs` runs 60 checks against Firebase's real rules engine in
+the local emulator; `database.rules.test.mjs` covers the rest of the site. See the comment at the top of that file for how to run it.
 
 ## Rewards (reviews, competition results, chapter shout-outs)
 
@@ -92,8 +130,8 @@ admin page's Impact section shows the block to paste with a Copy button.
 
 What the rules guarantee: every review and result belongs to a signed-in
 account and is stamped with server time; only the chapter's founder can post
-its shout-out; snapshots are admin-only. Only the admin page reads the
-records back.
+its shout-out; snapshots are admin-only. Reviews and results can be read only
+by their author and the admin.
 
 Regenerate with `python3 firebase/build-proof-rules.py`; tests are in
-`proof.rules.test.mjs` (43 checks, each confirmed to fail when its rule is removed).
+`proof.rules.test.mjs` (50 checks, each confirmed to fail when its rule is removed).

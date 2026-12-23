@@ -1,0 +1,52 @@
+# Hosting on Cloudflare and selling Premium
+
+The site runs on Cloudflare Workers' free plan. `wrangler.jsonc` in the root
+tells Cloudflare what to serve. Nothing here changes the Vercel site: Premium
+stays hidden there because `/api/config` does not exist.
+
+Do these in order. Nobody can be charged until step 5.
+
+## 1. Publish the rules
+Paste `firebase/database.rules.json` over the Rules tab (see `firebase/README.md`).
+
+## 2. Put the site on Cloudflare
+1. Make a free account at https://dash.cloudflare.com.
+2. **Workers & Pages** → **Create** → import a Git repository → `hosa-prep-hub`.
+3. Name it `hosa-prep-hub` (it must match `wrangler.jsonc`). Leave the build
+   command empty and the deploy command as `npx wrangler deploy`. Branch: `main`.
+4. Deploy. You get an address like `https://hosa-prep-hub.<yours>.workers.dev`.
+   Open it, sign in, study a card. The Vercel site keeps working throughout.
+
+## 3. Upload the paid questions
+`/admin.html` → **Premium** → **Upload premium questions**. The file is never
+committed, because this repo is public.
+
+## 4. Test the payments
+In Cloudflare: your Worker → **Settings** → **Variables and Secrets**. Add each
+as type **Secret**:
+
+| Name | Where it comes from |
+|---|---|
+| `FIREBASE_SERVICE_ACCOUNT` | Firebase console → Project settings → Service accounts → Generate new private key. Paste the whole file, then delete the download. |
+| `STRIPE_SECRET_KEY` | Stripe, in test mode or a sandbox → Developers → API keys → Secret key (`sk_test_…`) |
+| `STRIPE_WEBHOOK_SECRET` | Stripe → Developers → Webhooks → add an endpoint for `https://<your address>/api/stripe-webhook` with the events `checkout.session.completed`, `checkout.session.async_payment_succeeded` and `charge.refunded`. Copy its signing secret (`whsec_…`). |
+
+Never put these in the repo, a chat or an email. The Firebase one opens the
+whole database.
+
+Buy Premium with card `4242 4242 4242 4242`, any future date, any CVC. The page
+should unlock by itself. Then refund it in Stripe: Premium should turn off.
+
+## 5. Go live
+Turn on live payments in Stripe, make a live webhook with the same three events,
+and replace the two Stripe secrets with the live ones.
+
+## 6. Move everyone over
+Set `NEW_HOME` near the top of `pwa.js` to the new address and update the
+`hosaprephub.vercel.app` links in the pages, `sitemap.xml` and `robots.txt`.
+The Vercel site then forwards visitors with their saved progress. Keep it up
+for as long as old links are around. Students with accounts sign in again once.
+
+## Price and season
+`worker/premium.json` sets the price, the end date and the refund window. The
+end date is also in `premium-admin.js`, and the refund window in `legal.html`.

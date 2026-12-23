@@ -1511,6 +1511,7 @@
 <script src="sets-ui.js" defer></script>
 <script>try{window.HosaChapterLink.rescueMisdirectedJoin();}catch(e){}</script>
 <script src="pwa.js" defer></script>
+<script src="premium-link.js" defer></script>
 <script src="reminder.js" defer></script>
 <script src="feedback-widget.js" defer></script>
 <style id="enhancements-v2">
@@ -2579,6 +2580,13 @@ footer { display: none; }
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="4" y="12" width="4" height="8"/><rect x="10" y="8" width="4" height="12"/><rect x="16" y="4" width="4" height="16"/></svg>
       Levels &amp; XP
     </button>
+  </div>
+
+  <div class="sb-section" data-premium-link hidden>
+    <a class="sb-item" href="premium.html" style="text-decoration:none;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.2 7 22l5-3 5 3-1.2-8.8"/></svg>
+      Premium
+    </a>
   </div>
 
   <div class="sb-label">Chapters</div>
@@ -5729,7 +5737,8 @@ if (formSignup) formSignup.addEventListener('submit', async e => {
       if (!u && location.hash === '#signin') setTimeout(openSignin, 0);
       if (u && back) {
         try { sessionStorage.removeItem('hosa-after-signin'); } catch(e) {}
-        location.href = back;
+        // A new account is still saving its name and school at this moment.
+        setTimeout(function() { location.href = back; }, 1500);
       }
     });
   }

@@ -46,8 +46,9 @@ const who = {
   alice: () => env.authenticatedContext('alice', { email: 'alice@gmail.com' }).database(),
   bob:   () => env.authenticatedContext('bob',   { email: 'bob@gmail.com' }).database(),
   eve:   () => env.authenticatedContext('eve',   { email: 'eve@gmail.com' }).database(),
-  fran:  () => env.authenticatedContext('fran',  { email: 'founder@school.org' }).database(),   // lower-case vs record
-  otto:  () => env.authenticatedContext('otto',  { email: 'otherfounder@x.com' }).database(),
+  fran:  () => env.authenticatedContext('fran',  { email: 'founder@school.org', email_verified: true }).database(),   // lower-case vs record
+  otto:  () => env.authenticatedContext('otto',  { email: 'otherfounder@x.com', email_verified: true }).database(),
+  faker: () => env.authenticatedContext('faker', { email: 'founder@school.org', email_verified: false }).database(),
   admin: () => env.authenticatedContext('tyler', { email: 'tylerkim1215@gmail.com' }).database(),
   anon:  () => env.authenticatedContext('anon',  {}).database(),
   guest: () => env.unauthenticatedContext().database(),
@@ -114,6 +115,8 @@ await allow('the admin deletes anyone\'s message', remove(ref(who.admin(), 'chat
 /* ── Founder claim ───────────────────────────────────────────────── */
 await deny ('a member cannot make themselves founder',
   set(ref(who.alice(), 'chat/' + SLUG + '/owners/alice'), true));
+await deny ('signing up with the founder\'s address without verifying it is not enough',
+  set(ref(who.faker(), 'chat/' + SLUG + '/owners/faker'), true));
 await allow('the founder claims with the email the chapter was registered under (any case)',
   set(ref(who.fran(), 'chat/' + SLUG + '/owners/fran'), true));
 await deny ('once claimed, nobody else can self-claim',

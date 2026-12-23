@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Moving your progress — HOSA Prep Hub</title>
+<style>body{font:17px/1.6 Georgia,serif;margin:20vh auto;max-width:420px;padding:0 22px;color:#111;background:#fafafa}a{color:#b91c1c}</style>
+</head>
+<body>
+<p id="msg">Bringing your progress over&hellip;</p>
+<!-- No analytics here on purpose: the address carries the student's progress. -->
+<script>
+/* The other half of the hand-over in pwa.js. Study progress lives in the
+   browser under the old address; this puts it under the new one. */
+(async function () {
+  var OLD = 'https://hosaprephub.vercel.app/';
+  var hash = location.hash.slice(1), to = '/';
+  history.replaceState(null, '', location.pathname);
+  try {
+    var parts = new URLSearchParams(hash);
+    var want = new URL(parts.get('to') || '/', location.origin);
+    if (want.origin === location.origin) to = want.pathname + want.search + want.hash;
+    // Only the old site may hand data over; any other page linking here cannot.
+    if (document.referrer === OLD && parts.get('d')) {
+      var bytes = Uint8Array.from(atob(parts.get('d').replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); });
+      var text = parts.get('z')
+        ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+        : new TextDecoder().decode(bytes);
+      var data = JSON.parse(text);
+      Object.keys(data).forEach(function (k) {
+        // Never overwrite what is already here.
+        if (/^hosa/.test(k) && typeof data[k] === 'string' && localStorage.getItem(k) === null) localStorage.setItem(k, data[k]);
+      });
+    }
+  } catch (e) { console.warn('[moved]', e); }
+  location.replace(to);
+})();
+</script>
+</body>
+</html>
