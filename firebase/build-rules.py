@@ -146,6 +146,16 @@ rules.update({
         "schools": {"$gid": school},
     },
     "feedback": {".read": is_admin, "$fid": feedback},
+    # Who has Premium. Only the payment server (which bypasses rules) and the
+    # admin write it, so nobody can give it to themselves.
+    "premium": {".read": is_admin, "$uid": {".read": own, ".write": is_admin,
+        ".validate": "newData.child('until').isNumber()"}},
+    # The paid questions. The repo is public, so this is the only copy online.
+    "bank": {".read": is_admin, "$slug": {".write": is_admin, ".read":
+        "auth != null && root.child('premium/' + auth.uid + '/until').isNumber() && "
+        "root.child('premium/' + auth.uid + '/until').val() > now"}},
+    # How many there are per event, for the sales page.
+    "bank-index": {".read": True, ".write": is_admin},
     "leaderboard": {".read": True, "level": {"$uid": row}},
 })
 

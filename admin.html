@@ -225,6 +225,11 @@
     <div id="usage-users"><p class="empty">Loading…</p></div>
   </section>
 
+  <section id="section-premium">
+    <h2>Premium <span class="badge" id="premium-count">0</span></h2>
+    <div id="premium-body"><p class="empty">Loading…</p></div>
+  </section>
+
   <section id="section-subscribers">
     <h2>Subscribers <span class="badge" id="sub-count">0</span></h2>
     <div id="sub-body"><p class="empty">No subscribers yet.</p></div>
@@ -250,6 +255,7 @@
 <script src="chapter-chat.js"></script>
 <script src="chat-admin.js"></script>
 <script src="impact-admin.js"></script>
+<script src="premium-admin.js"></script>
 <script>try{window.HosaChapterLink.rescueMisdirectedJoin();}catch(e){}</script>
 <script src="pwa.js" defer></script>
 <script>
@@ -1065,6 +1071,7 @@ auth.onAuthStateChanged(function(user) {
   loadFeedback();
   loadSignups();
   loadChapters();
+  if (window.HosaPremiumAdmin) window.HosaPremiumAdmin.mount(document.getElementById('premium-body'), document.getElementById('premium-count'));
   if (window.HosaImpact) window.HosaImpact.mount(document.getElementById('impact-root'));
   if (window.HosaChatAdmin) {
     window.HosaChatAdmin.mountInbox(document.getElementById('chat-inbox'), document.getElementById('chat-count'));

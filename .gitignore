@@ -5,3 +5,9 @@ admin-rename.png
 admin-link.png
 join-qr.png
 sample.ics
+
+# Paid questions: this repo is public, so they live in the database only.
+question-packs/
+.wrangler/
+.dev.vars
+node_modules/

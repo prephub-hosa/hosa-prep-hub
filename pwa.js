@@ -14,6 +14,37 @@
 (function () {
   'use strict';
 
+  /* ── Moving house ─────────────────────────────────────────────── */
+  // Progress is stored per address, so a plain redirect to a new host would
+  // look like every guest lost everything. Once NEW_HOME is filled in, the
+  // old host sends visitors on with their progress packed in the link, and
+  // moved.html unpacks it. Empty means: do nothing.
+  var NEW_HOME = '';      // e.g. 'https://hosaprephub.example.workers.dev'
+  if (NEW_HOME && location.hostname === 'hosaprephub.vercel.app' && !/^\/admin/.test(location.pathname)) {
+    (async function () {
+      var to = location.pathname + location.search + location.hash, link = NEW_HOME + '/moved.html#to=' + encodeURIComponent(to);
+      try {
+        var data = {}, any = false;
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (/^hosa/.test(k)) { data[k] = localStorage.getItem(k); any = true; }
+        }
+        if (any) {
+          var bytes = new TextEncoder().encode(JSON.stringify(data)), z = '';
+          if (window.CompressionStream) {
+            bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+            z = '&z=1';
+          }
+          var s = '';
+          for (var j = 0; j < bytes.length; j += 8192) s += String.fromCharCode.apply(null, bytes.subarray(j, j + 8192));
+          link += z + '&d=' + btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+      } catch (e) {}
+      location.replace(link);
+    })();
+    return;
+  }
+
   /* ── Service worker ───────────────────────────────────────────── */
   // Needs a secure origin. isSecureContext is the browser's own answer, and
   // covers https, localhost and 127.0.0.1; file:// simply skips it.

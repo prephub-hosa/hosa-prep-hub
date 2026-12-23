@@ -165,6 +165,26 @@ await allow('a student sends feedback', push(ref(bob, 'feedback'), { ...fb, user
 await deny('…not as someone else', push(ref(bob, 'feedback'), { ...fb, userId: 'alice', userEmail: 'alice@gmail.com' }));
 await deny('sent feedback cannot be changed', set(ref(guest, 'feedback/f1/text'), 'x'));
 
+/* ── Premium ────────────────────────────────────────────────────── */
+await env.withSecurityRulesDisabled(c => update(ref(c.database()), {
+  'premium/alice': { until: Date.now() + 1e6 }, 'premium/bob': { until: Date.now() - 1000 },
+  'bank/pharmacology/q1': { q: 'x' }, 'bank-index/pharmacology': 1 }));
+await allow('a paying student reads the questions', get(ref(alice, 'bank/pharmacology')));
+await deny('…but cannot take the whole bank at once', get(ref(alice, 'bank')));
+await deny('expired Premium does not open them', get(ref(bob, 'bank/pharmacology')));
+await deny('no Premium does not open them', get(ref(mallory, 'bank/pharmacology')));
+await deny('a visitor cannot open them', get(ref(guest, 'bank/pharmacology')));
+await deny('nobody gives themselves Premium', set(ref(bob, 'premium/bob'), { until: Date.now() + 1e9 }));
+await deny('…or extends it', set(ref(alice, 'premium/alice/until'), Date.now() + 1e9));
+await deny('…or edits the questions', set(ref(alice, 'bank/pharmacology/q1'), { q: 'y' }));
+await allow('a student sees their own Premium', get(ref(bob, 'premium/bob')));
+await deny('…not someone else\'s', get(ref(bob, 'premium/alice')));
+await deny('…nor the list of buyers', get(ref(bob, 'premium')));
+await allow('anyone sees how many questions there are', get(ref(guest, 'bank-index')));
+await allow('the admin sees buyers', get(ref(admin, 'premium')));
+await allow('the admin gives someone Premium', set(ref(admin, 'premium/bob'), { until: Date.now() + 1e6, source: 'admin' }));
+await allow('the admin uploads questions', set(ref(admin, 'bank/nutrition'), { q1: { q: 'x' } }));
+
 console.log('site rules: ' + pass + ' passed, ' + fail + ' failed');
 await env.cleanup();
 process.exit(fail ? 1 : 0);

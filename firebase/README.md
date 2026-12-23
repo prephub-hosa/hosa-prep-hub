@@ -24,6 +24,8 @@ and rewards rules too.
 | `analytics/chapters/` | Anyone may register a new chapter; after that only the admin | Admin |
 | `feedback/` | Everyone, add only | Admin |
 | `guest-stats/` | Everyone, no deleting | Admin |
+| `premium/` | The admin and the payment server | The student (their own) and the admin |
+| `bank/` (paid questions) | Admin | Accounts with Premium |
 | `subscribers/`, `requests/` | Nobody (nothing uses them) | Admin |
 
 Known limits: guests do not sign in, so a guest row can still be edited by
