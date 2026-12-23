@@ -716,126 +716,6 @@ window.hosaXPFlyup = function(el, amount) {
 })();
 
 /* ═══════════════════════════════════════════════════════════════
-   ACTIVITY HEATMAP
-   ═══════════════════════════════════════════════════════════════ */
-(function() {
-  function getActivityMap() {
-    try {
-      var raw = JSON.parse(localStorage.getItem('hosa::activity') || '[]');
-      var map = {};
-      raw.forEach(function(d) { map[d] = (map[d] || 0) + 1; });
-      return map;
-    } catch(e) { return {}; }
-  }
-
-  function render() {
-    var section = document.getElementById('heatmap-section');
-    var actMap = getActivityMap();
-    var dates = Object.keys(actMap);
-
-    // Also count days where any daily:: key has data (from existing tracking)
-    try {
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (k && k.startsWith('hosa::daily::')) {
-          var d = k.slice(13);
-          if (d && parseInt(localStorage.getItem(k), 10) > 0) {
-            actMap[d] = (actMap[d] || 0) + parseInt(localStorage.getItem(k), 10);
-            if (dates.indexOf(d) === -1) dates.push(d);
-          }
-        }
-      }
-    } catch(e) {}
-
-    if (dates.length === 0 || !section) return;
-    section.style.display = '';
-
-    var cols = document.getElementById('hm-cols');
-    var daysEl = document.getElementById('hm-days');
-    var monthsEl = document.getElementById('hm-months');
-    if (!cols || !daysEl || !monthsEl) return;
-
-    var WEEKS = 13;
-    var today = new Date();
-    today.setHours(23, 59, 59, 999);
-
-    // Start from WEEKS*7 days ago, aligned to Sunday
-    var startDate = new Date(today);
-    startDate.setDate(today.getDate() - (WEEKS * 7 - 1));
-
-    // Day labels (Mon, Wed, Fri)
-    daysEl.innerHTML = '';
-    var dayNames = ['', 'Mon', '', 'Wed', '', 'Fri', ''];
-    dayNames.forEach(function(label) {
-      var el = document.createElement('div');
-      el.className = 'hm-day-label';
-      el.textContent = label;
-      daysEl.appendChild(el);
-    });
-
-    var maxVal = Math.max.apply(null, dates.map(function(d) { return actMap[d] || 0; }));
-
-    cols.innerHTML = '';
-    var monthsSeen = {};
-    var monthPositions = [];
-    var weekIdx = 0;
-
-    for (var w = 0; w < WEEKS; w++) {
-      var col = document.createElement('div');
-      col.className = 'hm-col';
-      for (var d = 0; d < 7; d++) {
-        var cellDate = new Date(startDate);
-        cellDate.setDate(startDate.getDate() + w * 7 + d);
-        var key = cellDate.toISOString().slice(0, 10);
-        var val = actMap[key] || 0;
-        var level = 0;
-        if (val > 0) {
-          if (maxVal <= 1) level = 4;
-          else if (val >= maxVal * 0.75) level = 4;
-          else if (val >= maxVal * 0.50) level = 3;
-          else if (val >= maxVal * 0.25) level = 2;
-          else level = 1;
-        }
-        var cell = document.createElement('div');
-        cell.className = 'hm-cell';
-        if (level > 0) cell.setAttribute('data-level', level);
-        cell.title = key + (val ? ': ' + val + ' session' + (val > 1 ? 's' : '') : ': no activity');
-        col.appendChild(cell);
-
-        // Track month label positions
-        if (cellDate <= today) {
-          var month = cellDate.getMonth();
-          var year = cellDate.getFullYear();
-          var monthKey = year + '-' + month;
-          if (!monthsSeen[monthKey]) {
-            monthsSeen[monthKey] = true;
-            monthPositions.push({ w: w, month: month });
-          }
-        }
-      }
-      cols.appendChild(col);
-    }
-
-    // Render month labels
-    var MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    monthsEl.innerHTML = '';
-    var lastW = -3;
-    monthPositions.forEach(function(mp) {
-      if (mp.w - lastW < 2) return; // avoid crowding
-      lastW = mp.w;
-      var span = document.createElement('span');
-      span.className = 'hm-month-label';
-      span.textContent = MONTH_NAMES[mp.month];
-      span.style.width = '52px'; // roughly 4 cells wide
-      monthsEl.appendChild(span);
-    });
-  }
-
-  document.addEventListener('DOMContentLoaded', function() { setTimeout(render, 300); });
-  if (document.readyState !== 'loading') setTimeout(render, 300);
-})();
-
-/* ═══════════════════════════════════════════════════════════════
    GLOBAL TERM SEARCH
    ═══════════════════════════════════════════════════════════════ */
 (function() {
@@ -1791,7 +1671,7 @@ window.hosaXPFlyup = function(el, amount) {
       var o = { overdue: 0, soon: 1, new: 2 };
       return (o[a.urgency] || 3) - (o[b.urgency] || 3);
     });
-    return suggestions.slice(0, 8);
+    return suggestions.slice(0, 4);
   }
 
   function render() {
@@ -2313,17 +2193,16 @@ window.hosaXPFlyup = function(el, amount) {
     var bookmarks = 0;
     try { bookmarks = (JSON.parse(localStorage.getItem('hosa::bookmarks') || '[]')).length; } catch(e) {}
 
+    // XP, streak, mastered cards and bookmarks already have their own place in
+    // Your Library, so this holds only the game and mock exam bests.
     var records = [
-      { icon: '💎', label: 'Total XP', val: xp.toLocaleString(), color: '#fbbf24' },
-      { icon: '🔥', label: 'Longest streak', val: longestStreak ? longestStreak + 'd' : '—', color: '#ef4444' },
-      { icon: '📚', label: 'Cards mastered', val: mastered, color: '#22c55e' },
       { icon: '🏆', label: 'Best Mock Exam', val: mfeBest ? mfeBest.pct + '%' : '—', sub: mfeBest ? Math.floor(mfeBest.time/60)+':'+((mfeBest.time%60)<10?'0':'')+(mfeBest.time%60) : '', color: '#f97316' },
       { icon: '🧩', label: 'Match Game best', val: matchBest ? Math.floor(matchBest.time/60) + ':' + ((matchBest.time%60)<10?'0':'') + (matchBest.time%60) : '—', color: '#60a5fa' },
       { icon: '⏱', label: 'Speed Drill best', val: speedBest ? speedBest.score : '—', sub: speedBest ? 'correct' : '', color: '#a78bfa' },
-      { icon: '⭐', label: 'Bookmarks', val: bookmarks, color: '#fbbf24' },
     ];
     // Only show if there's any meaningful data
-    var hasData = xp > 0 || mastered > 0 || mfeBest || matchBest || speedBest || longestStreak > 0 || bookmarks > 0;
+    records = records.filter(function(r) { return r.val !== '—'; });
+    var hasData = records.length > 0;
     if (!hasData) { section.style.display = 'none'; return; }
     section.style.display = 'block';
     grid.innerHTML = '';
@@ -3063,32 +2942,19 @@ window.hosaXPFlyup = function(el, amount) {
     due.sort(function(a, b){ return (b.due || 0) - (a.due || 0); });
     var steps = due.slice(0, 3);
 
-    if (!steps.length) {
-      var keys = [];
-      try {
-        for (var i = 0; i < localStorage.length; i++) {
-          var k = localStorage.key(i);
-          if (k && k.startsWith('hosa::') && k !== 'hosa::xp' && k !== 'hosa::streak' && k !== 'hosa::sound') keys.push(k);
-        }
-      } catch(e) {}
-      if (!keys.length) { section.style.display = 'none'; return; }
-    }
+    if (!steps.length) { section.style.display = 'none'; return; }
 
     section.style.display = '';
     var html = '<div class="dp-wrap"><div class="dp-header"><span class="dp-icon" data-ic="path" aria-hidden="true"></span><div><div class="dp-title">Today\'s Study Path</div><div class="dp-sub">Your prioritized plan for today</div></div></div><div class="dp-steps">';
 
-    if (steps.length) {
-      steps.forEach(function(s, i) {
-        var label = s.due > 0 ? s.due + ' card' + (s.due !== 1 ? 's' : '') + ' due' : 'Explore';
-        html += '<a href="' + s.slug + '.html" class="dp-step">' +
-          '<div class="dp-step-num">' + (i + 1) + '</div>' +
-          '<div class="dp-step-body"><div class="dp-step-title">' + escHtml(s.name || s.title || s.slug) + '</div><div class="dp-step-sub">' + label + '</div></div>' +
-          '<div class="dp-arrow">→</div>' +
-        '</a>';
-      });
-    } else {
-      html += '<a href="index.html" class="dp-step"><div class="dp-step-num">1</div><div class="dp-step-body"><div class="dp-step-title">Start studying</div><div class="dp-step-sub">Pick any event to begin</div></div><div class="dp-arrow">→</div></a>';
-    }
+    steps.forEach(function(s, i) {
+      var label = s.due > 0 ? s.due + ' card' + (s.due !== 1 ? 's' : '') + ' due' : 'Explore';
+      html += '<a href="' + s.slug + '.html" class="dp-step">' +
+        '<div class="dp-step-num">' + (i + 1) + '</div>' +
+        '<div class="dp-step-body"><div class="dp-step-title">' + escHtml(s.name || s.title || s.slug) + '</div><div class="dp-step-sub">' + label + '</div></div>' +
+        '<div class="dp-arrow">→</div>' +
+      '</a>';
+    });
 
     html += '</div></div>';
     section.innerHTML = html;

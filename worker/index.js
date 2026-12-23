@@ -2,7 +2,7 @@
    The only server code the site has.
 
      GET  /api/config          price and whether Premium can be bought
-     GET  /api/stats           rounded totals for the home page
+     GET  /api/stats           totals for the home page
      GET  /api/chapters        how many chapters have registered
      POST /api/checkout        signed-in student -> a Stripe payment page
      POST /api/stripe-webhook  Stripe -> unlock (or, on refund, lock)
@@ -66,11 +66,11 @@ async function api(req, env, url, ctx) {
 
 /* ── How much the site is used ────────────────────────────────────── */
 
-const STATS_AGE = 6 * 3600e3;
+const STATS_AGE = 3600e3;
 const STATS_V = 2;   // raise when the counting changes, so saved totals are redone
 let totals = null;
 
-/** Totals only, rounded down. Counted at most every few hours and kept in
+/** Totals only, nothing about anyone. Counted at most once an hour and kept in
     public-stats, which browsers cannot read or write directly. */
 async function stats(env, ctx) {
   if (!env.FIREBASE_SERVICE_ACCOUNT) return json({ error: 'Not found' }, 404);
@@ -85,17 +85,10 @@ async function stats(env, ctx) {
     ctx.waitUntil(countStats(db).then(t => { totals = t; }, e => { totals = { ...old, at: Date.now() - STATS_AGE + 600e3 }; console.error('stats', e.message); }));
   }
   const out = {};
-  for (const k of ['visitors', 'views', 'accounts', 'chapters', 'questions']) if (totals[k] > 0) out[k] = roundDown(totals[k]);
+  for (const k of ['visitors', 'views', 'accounts', 'chapters', 'questions']) if (totals[k] > 0) out[k] = totals[k];
   const res = json(out);
-  res.headers.set('cache-control', 'public, max-age=3600');
+  res.headers.set('cache-control', 'public, max-age=600');
   return res;
-}
-
-/** 1,287 -> 1,200. Under 100 is left exact. */
-function roundDown(n) {
-  if (n < 100) return n;
-  const unit = 10 ** (Math.floor(Math.log10(n)) - 1);
-  return Math.floor(n / unit) * unit;
 }
 
 /** The leaderboard also leaves marks here for chapters nobody registered. */
