@@ -211,11 +211,15 @@
   function sampleCard() {
     var slugs = Object.keys(S.samples);
     if (!slugs.length) return '';
-    return '<h2>Try a sample exam</h2><p class="sub">Free, no account needed. Every question comes with an explanation.</p>'
+    return '<h2 id="sample">Try a sample exam</h2><p class="sub">Free, no account needed. Every question comes with an explanation.</p>'
       + '<div class="card row"><div class="fg" style="margin:0"><label class="lbl" for="s-ev">Event</label><select class="inp" id="s-ev">' + options(slugs, param('event')) + '</select></div>'
       + '<button class="btn" id="s-go">Start sample</button></div>';
   }
-  function wireSample() { on('#s-go', 'click', function () { startSample(document.getElementById('s-ev').value); }); }
+  function wireSample() {
+    // The heading is drawn after the page loads, so the browser can't jump to it.
+    if (location.hash === '#sample' && document.getElementById('sample')) document.getElementById('sample').scrollIntoView();
+    on('#s-go', 'click', function () { startSample(document.getElementById('s-ev').value); });
+  }
 
   function sales() {
     hero.style.display = '';

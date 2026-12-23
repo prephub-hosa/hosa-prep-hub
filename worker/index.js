@@ -2,6 +2,7 @@
    The only server code the site has.
 
      GET  /api/config          price and whether Premium can be bought
+     GET  /api/stats           rounded totals for the home page
      POST /api/checkout        signed-in student -> a Stripe payment page
      POST /api/stripe-webhook  Stripe -> unlock (or, on refund, lock)
 
@@ -23,10 +24,10 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
 });
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname.startsWith('/api/')) {
-      try { return await api(req, env, url); }
+      try { return await api(req, env, url, ctx); }
       catch (e) {
         console.error(url.pathname, e && e.message);
         return json({ error: 'Something went wrong. Please try again.' }, 500);
@@ -48,16 +49,68 @@ function ready(env) {
   return !!(env.STRIPE_SECRET_KEY && env.STRIPE_WEBHOOK_SECRET && env.FIREBASE_SERVICE_ACCOUNT) && Date.now() < UNTIL;
 }
 
-async function api(req, env, url) {
+async function api(req, env, url, ctx) {
   const route = req.method + ' ' + url.pathname;
   if (route === 'GET /api/config') {
     return json({ payments: ready(env), priceCents: PREMIUM.priceCents, until: UNTIL,
                   untilLabel: PREMIUM.untilLabel, refundDays: PREMIUM.refundDays,
                   test: /^(sk|rk)_test_/.test(env.STRIPE_SECRET_KEY || '') });
   }
+  if (route === 'GET /api/stats') return stats(env, ctx);
   if (route === 'POST /api/checkout') return checkout(req, env, url);
   if (route === 'POST /api/stripe-webhook') return webhook(req, env);
   return json({ error: 'Not found' }, 404);
+}
+
+/* ── How much the site is used ────────────────────────────────────── */
+
+const STATS_AGE = 6 * 3600e3;
+let totals = null;
+
+/** Totals only, rounded down. Counted at most every few hours and kept in
+    public-stats, which browsers cannot read or write directly. */
+async function stats(env, ctx) {
+  if (!env.FIREBASE_SERVICE_ACCOUNT) return json({ error: 'Not found' }, 404);
+  const db = await database(env);
+  if (!totals || Date.now() - totals.at > STATS_AGE) totals = await db('public-stats');
+  if (!totals) totals = await countStats(db);
+  else if (Date.now() - totals.at > STATS_AGE) {
+    // Answer now with the old totals; the next visitor gets the new ones.
+    const old = totals;
+    totals = { ...old, at: Date.now() };
+    ctx.waitUntil(countStats(db).then(t => { totals = t; }, e => { totals = { ...old, at: Date.now() - STATS_AGE + 600e3 }; console.error('stats', e.message); }));
+  }
+  const out = {};
+  for (const k of ['visitors', 'views', 'accounts', 'chapters', 'questions']) if (totals[k] > 0) out[k] = roundDown(totals[k]);
+  const res = json(out);
+  res.headers.set('cache-control', 'public, max-age=3600');
+  return res;
+}
+
+/** 1,287 -> 1,200. Under 100 is left exact. */
+function roundDown(n) {
+  if (n < 100) return n;
+  const unit = 10 ** (Math.floor(Math.log10(n)) - 1);
+  return Math.floor(n / unit) * unit;
+}
+
+async function countStats(db) {
+  const keysOf = async p => Object.keys(await db(p, 'GET', undefined, 'shallow=true') || {});
+  const [seen, users, chapters, views, snaps] = await Promise.all([
+    keysOf('analytics/vis-alltime'), keysOf('users'), keysOf('analytics/chapters'), db('analytics/pv'), db('proof/snapshots')]);
+  const latest = Object.keys(snaps || {}).sort().pop();
+  const t = {
+    at: Date.now(),
+    // One per browser. An account id is the same person again, so leave those out.
+    visitors: seen.filter(id => id.startsWith('g-')).length,
+    accounts: users.length,
+    chapters: chapters.length,
+    views: Object.values(views || {}).reduce((a, day) => a + Object.values(day).reduce((b, n) => b + (+n || 0), 0), 0),
+    // Worked out by the admin page's Impact section each time it is opened.
+    questions: latest ? +snaps[latest].questions || 0 : 0
+  };
+  await db('public-stats', 'PUT', t);
+  return t;
 }
 
 /* ── Buying ───────────────────────────────────────────────────────── */
@@ -191,11 +244,12 @@ async function accessToken(env) {
   return access;
 }
 
-/** db(path) reads, db(path, 'PUT', value) writes. */
+/** db(path) reads, db(path, 'PUT', value) writes. query is extra REST options. */
 async function database(env) {
   const token = await accessToken(env);
-  return async (path, method = 'GET', value) => {
-    const r = await fetch((env.FIREBASE_DB || DB) + '/' + path + '.json' + (env.FIREBASE_NS || ''), {
+  return async (path, method = 'GET', value, query) => {
+    const q = [(env.FIREBASE_NS || '').replace('?', ''), query].filter(Boolean).join('&');
+    const r = await fetch((env.FIREBASE_DB || DB) + '/' + path + '.json' + (q && '?' + q), {
       method, headers: { authorization: 'Bearer ' + token }, body: value === undefined ? undefined : JSON.stringify(value) });
     if (!r.ok) throw new Error('Database ' + method + ' ' + r.status);
     return r.json();

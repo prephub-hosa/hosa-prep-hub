@@ -45,6 +45,12 @@ uploaded. In test mode nothing is limited. They live in `premium-link.js`.
 Turn on live payments in Stripe, make a live webhook with the same three events,
 and replace the two Stripe secrets with the live ones.
 
+## Home page numbers
+`/api/stats` counts visitors, accounts, chapters and page views at most every six
+hours and rounds them down. "Practice questions answered" comes from the last
+time you opened the Impact section of `/admin.html`, so open it now and then.
+`site-stats.js` sets the smallest total worth showing.
+
 ## 6. Moving again later
 `NEW_HOME` near the top of `pwa.js` is where the old Vercel site forwards
 visitors, with their saved progress. For another address (your own domain,
