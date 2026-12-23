@@ -3,7 +3,7 @@
    · 16 achievements with unlock toasts
    · Session complete: animated XP, streak pill, level bar
    · Level-up full-screen celebration with particles
-   · Homepage: due-today queue widget + achievement gallery
+   · Your Library: achievement gallery
    ═══════════════════════════════════════════════════════════════ */
 (function () {
   if (window.__hosaEngage) return;
@@ -254,25 +254,7 @@
 .lu-p{position:absolute;border-radius:50%;animation:lu-fly 1.4s ease-out forwards;}
 @keyframes lu-fly{from{transform:translate(0,0) scale(1);opacity:1;}to{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0;}}
 
-/* Homepage: due-today widget */
-#due-today-section{margin-bottom:56px;}
-.due-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;}
-.due-eyebrow{font-family:'Geist Mono',monospace,sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent,#ef4444);margin-bottom:6px;}
-.due-headline{font-family:'Inter',sans-serif;font-size:clamp(22px,3.5vw,30px);font-weight:700;letter-spacing:-0.03em;color:var(--ink,#fff);}
-.due-streak-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.22);border-radius:100px;padding:7px 16px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--ink,#fff);flex-shrink:0;}
-#due-today-list{display:flex;flex-direction:column;gap:8px;}
-.due-item{display:flex;align-items:center;justify-content:space-between;background:var(--bg-card,#121212);border:1px solid var(--rule,rgba(255,255,255,0.08));border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink,#fff);transition:transform 0.2s ease,box-shadow 0.25s ease,border-color 0.2s ease;position:relative;overflow:hidden;}
-.due-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent,#ef4444);border-radius:14px 0 0 14px;}
-.due-item:hover{transform:translateY(-2px);box-shadow:0 12px 32px -12px rgba(0,0,0,0.4),0 0 40px -16px var(--accent-glow,rgba(239,68,68,0.3));border-color:rgba(239,68,68,0.3);}
-.due-name{font-family:'Inter',sans-serif;font-size:15px;font-weight:600;letter-spacing:-0.01em;}
-.due-right{display:flex;align-items:center;gap:12px;}
-.due-count{font-family:'Geist Mono',monospace,sans-serif;font-size:12px;letter-spacing:0.04em;color:var(--accent,#ef4444);font-weight:600;}
-.due-arrow{color:var(--ink-faint,#6b6b6b);font-size:16px;transition:transform 0.2s;}
-.due-item:hover .due-arrow{transform:translateX(4px);color:var(--accent,#ef4444);}
-.due-item-streak{font-size:12px;color:var(--ink-faint);}
-
-/* Homepage: achievement gallery */
-#achievements-section{margin-bottom:56px;}
+/* Your Library: achievement gallery */
 .ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:12px;margin-top:24px;}
 .ach-badge{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;background:var(--bg-card,#121212);border:1px solid var(--rule,rgba(255,255,255,0.08));border-radius:14px;text-align:center;transition:transform 0.2s,box-shadow 0.25s,border-color 0.2s;}
 .ach-badge.earned{border-color:rgba(239,68,68,0.3);}
@@ -546,52 +528,9 @@
     obs.observe(sc, { attributes: true, attributeFilter: ['style'] });
   }
 
-  /* ─── Homepage: due-today widget ──────────────────────────── */
-  function renderDueToday() {
-    const section = document.getElementById('due-today-section');
-    // Retired on the home page. It was the fourth place on one screen
-    // telling a student how many cards were due; the hero button already
-    // takes them to the right event. Kept hidden rather than deleted so a
-    // cached older index.html that still has the section stays tidy.
-    if (section) { section.style.display = 'none'; return; }
-    if (!section) return;
-    const due    = getDueToday();
-    const stats  = globalStats();
-    const total  = due.reduce((s, e) => s + e.due, 0);
-
-    if (total === 0) { section.style.display = 'none'; return; }
-    section.style.display = '';
-
-    const hEl = document.getElementById('due-headline');
-    if (hEl) hEl.textContent = total + ' card' + (total !== 1 ? 's' : '') + ' due today';
-
-    // Streak pill
-    const sp = document.getElementById('due-streak-pill');
-    if (sp) {
-      if (stats.streak >= 2) {
-        sp.style.display = 'inline-flex';
-        const sn = document.getElementById('due-streak-n');
-        if (sn) sn.textContent = stats.streak;
-      } else {
-        sp.style.display = 'none';
-      }
-    }
-
-    const list = document.getElementById('due-today-list');
-    if (!list) return;
-    list.innerHTML = '';
-    due.slice(0, 6).forEach(ev => {
-      const a = document.createElement('a');
-      a.href = ev.slug + '.html';
-      a.className = 'due-item';
-      a.innerHTML = `<span class="due-name">${ev.name}</span><span class="due-right"><span class="due-count">${ev.due} due</span><span class="due-arrow">→</span></span>`;
-      list.appendChild(a);
-    });
-  }
-
-  /* ─── Homepage: achievement gallery ──────────────────────── */
+  /* ─── Your Library: achievement gallery ──────────────────────── */
   function renderAchievements() {
-    const section = document.getElementById('achievements-section');
+    const section = document.getElementById('lib-achievements');
     if (!section) return;
     const earned = getEarned();
     if (earned.size === 0) { section.style.display = 'none'; return; }
@@ -732,10 +671,9 @@
   function init() {
     setTimeout(patchAwardXP, 80);
     setTimeout(watchSC, 160);
-    const isHome = !!document.getElementById('due-today-section');
+    const isHome = !!document.getElementById('lib-achievements');
     const isEvent = !!document.getElementById('view-flashcards');
     if (isHome) {
-      setTimeout(renderDueToday, 250);
       setTimeout(renderAchievements, 260);
     }
     if (isEvent) {

@@ -8160,3 +8160,54 @@ nav.tabs button.active:hover { background: var(--grad-cta) !important; }
   outline-offset: -4px;
 }
 
+
+/* ══════════════════════════════════════════════════════════════
+   Light theme: soft lines. Each page's own <style> sets --rule to near
+   black after this file loads, which boxed every card in black and filled
+   the empty part of every progress bar and calendar with it.
+   ══════════════════════════════════════════════════════════════ */
+html[data-theme="light"] { --rule: rgba(17,17,17,0.16); --rule-strong: rgba(17,17,17,0.28); }
+
+/* The same page styles set the dark colours on :root, which beat the sepia
+   palette above: sepia came out half dark, half cream, with names nobody
+   could read. In dark they also dimmed the small labels too far. */
+html[data-theme="sepia"] {
+  --bg: #ede2c5; --bg-elev: #f4ecd4; --bg-card: #f4ecd4; --bg-glass: #f4ecd4;
+  --ink: #2b1f12; --ink-soft: #3a2b18; --ink-faint: #57442d;
+  --rule: #c9b694; --rule-strong: #a8926b;
+  --accent: #9c3b1e; --accent-2: #9c3b1e; --accent-3: #9c3b1e;
+  --accent-soft: #d4b59a; --accent-glow: rgba(156,59,30,0.25); --accent-deep: #6f2712;
+  --highlight: #e0cea3; --brand-red: #9c3b1e; --grad-cta: #9c3b1e;
+  --success: #4a6b3a; --error: #a83f2f;
+}
+html:not([data-theme="light"]):not([data-theme="sepia"]) { --ink-faint: #a89f93; }
+html:not([data-theme="light"]):not([data-theme="sepia"]) .qr-eyebrow { color: #f0807a; }
+/* Parts with a dark background or white text written in. */
+[data-theme="sepia"] #topbar { background: rgba(244,236,212,0.94) !important; border-bottom-color: var(--rule) !important; }
+[data-theme="sepia"] #bottom-nav { background: rgba(244,236,212,0.97) !important; border-top-color: var(--rule) !important; }
+[data-theme="sepia"] #event-search { background: rgba(43,31,18,0.05) !important; border-color: var(--rule) !important; color: var(--ink) !important; }
+[data-theme="sepia"] #event-search::placeholder { color: var(--ink-faint) !important; }
+[data-theme="sepia"] #topbar-level { background: rgba(156,59,30,0.12) !important; border-color: rgba(156,59,30,0.35) !important; color: var(--accent) !important; }
+[data-theme="sepia"] .home-hero-name { background: none !important; -webkit-text-fill-color: var(--ink) !important; color: var(--ink) !important; }
+[data-theme="sepia"] .home-hero-stat, [data-theme="sepia"] .home-hero-cta-sec, [data-theme="sepia"] .sb-profile-card { background: rgba(43,31,18,0.05) !important; border-color: var(--rule) !important; }
+[data-theme="sepia"] .sb-profile-xp-bar, [data-theme="sepia"] .lb-you-bar { background: rgba(43,31,18,0.12); }
+[data-theme="sepia"] .lb-podium-slot { background: rgba(43,31,18,0.05); border-color: var(--rule); }
+[data-theme="sepia"] .lb-row { background: var(--bg-card); border-color: var(--rule); }
+[data-theme="sepia"] .lb-row-xp { color: var(--ink-soft); }
+[data-theme="sepia"] .how-num-4 { color: #7a4a1e; }
+
+/* Phones: the theme button is in the menu too, and there is no room for
+   both. The timer and Feedback used to sit on top of each other. */
+@media (max-width: 640px) { #topbar #theme-btn { display: none !important; } }
+@media (max-width: 768px) {
+  body:has(#pomo-fab) #fb-fab { bottom: calc(134px + env(safe-area-inset-bottom, 0px)) !important; right: 16px !important; }
+}
+
+/* The event number is a small tag; the card's grid stretched it into a box. */
+.category-card .card-number { justify-self: start; align-self: flex-start; width: fit-content; }
+[data-theme="light"] .lib-pill-mastered, [data-theme="sepia"] .lib-pill-mastered { color: var(--success); }
+[data-theme="sepia"] .lb-podium-xp, [data-theme="sepia"] .lb-you-sub, [data-theme="sepia"] .lb-you-progress { color: var(--ink-soft); }
+[data-theme="light"] .lb-podium-xp { color: #555; }
+[data-theme="sepia"] header:not(#topbar) { background: rgba(244,236,212,0.94) !important; }
+/* Event pages: a 34px square button; the sidebar's padding squashed its icon. */
+header #theme-toggle { padding: 0 !important; }

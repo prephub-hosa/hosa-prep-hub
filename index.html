@@ -9,7 +9,7 @@
      throttled connection it queued behind fourteen of them, did not arrive
      for 4.9 s, and the page stayed blank for exactly that long. Asking for
      it first takes a quarter off first paint. -->
-<link rel="stylesheet" href="aura.css?v=40">
+<link rel="stylesheet" href="aura.css?v=41">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S4BPXCT41X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -1228,127 +1228,53 @@
    a table+bar ladder for level cost (>7 meaningful classes), and a
    hero figure + meter for the reader's own standing. Single series
    throughout, so one hue and no legend; values wear text tokens. */
-[data-theme="light"] #chapter-cta { --cc-rgb: 185, 28, 28; }
-/* Home: chapter call-to-action. A white card lit from behind by the
-   brand red — the one thing on the page that glows — rather than a
-   flat crimson slab. */
-#chapter-cta {
-  /* Glow channel, so the bloom tracks whichever crimson the theme uses. */
-  --cc-rgb: 239, 68, 68;
-  position: relative;
-  display: block; text-decoration: none;
-  /* White card, lit from within by two soft crimson blooms and from
-     behind by the halo in box-shadow. Painted as background layers
-     rather than a z-index:-1 pseudo, which the opaque card colour
-     would simply cover. */
-  background:
-    radial-gradient(52% 78% at 2% -8%,    rgba(var(--cc-rgb), 0.13), transparent 60%),
-    radial-gradient(48% 82% at 102% 108%, rgba(var(--cc-rgb), 0.10), transparent 58%),
-    var(--bg-card);
-  border: 1px solid rgba(var(--cc-rgb), 0.26);
-  border-radius: 18px;
-  padding: 28px 30px; margin-bottom: 34px;
-  overflow: hidden;
-  box-shadow:
-    0 1px 2px rgba(17,17,17,0.04),
-    0 14px 44px -16px rgba(var(--cc-rgb), 0.45),
-    0 0 0 7px rgba(var(--cc-rgb), 0.06);
-  transition: transform .18s cubic-bezier(.2,0,0,1), box-shadow .28s ease, border-color .28s ease, background .28s ease;
-}
-/* A crimson hairline down the leading edge anchors it to the brand. */
-#chapter-cta::after {
-  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
-  background: linear-gradient(180deg, var(--accent), rgba(var(--cc-rgb), 0.25));
-}
-#chapter-cta:hover {
-  transform: translateY(-3px);
-  border-color: rgba(var(--cc-rgb), 0.5);
-  background:
-    radial-gradient(56% 84% at 2% -8%,    rgba(var(--cc-rgb), 0.19), transparent 62%),
-    radial-gradient(52% 88% at 102% 108%, rgba(var(--cc-rgb), 0.15), transparent 60%),
-    var(--bg-card);
-  box-shadow:
-    0 2px 4px rgba(17,17,17,0.05),
-    0 26px 64px -18px rgba(var(--cc-rgb), 0.6),
-    0 0 0 7px rgba(var(--cc-rgb), 0.10);
-}
-#chapter-cta .cc-inner { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
-#chapter-cta .cc-copy { flex: 1 1 320px; min-width: 0; }
-#chapter-cta .cc-kicker {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px;
-  letter-spacing: 0.15em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 11px;
-}
-/* Small pulsing dot — the only motion on the card. */
-#chapter-cta .cc-kicker::before {
-  content: ''; width: 6px; height: 6px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 0 0 rgba(var(--cc-rgb), 0.5);
-  animation: cc-pulse 2.6s ease-out infinite;
-}
-@keyframes cc-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(var(--cc-rgb), 0.45); }
-  70%  { box-shadow: 0 0 0 7px rgba(var(--cc-rgb), 0); }
-  100% { box-shadow: 0 0 0 0 rgba(var(--cc-rgb), 0); }
-}
-#chapter-cta .cc-title {
-  font-family: 'Inter', -apple-system, sans-serif; font-size: 25px; font-weight: 700;
-  color: var(--ink); line-height: 1.2; letter-spacing: -0.032em; margin-bottom: 9px;
-}
-#chapter-cta .cc-sub {
-  font-family: 'Inter', -apple-system, sans-serif; font-size: 14px;
-  color: var(--ink-soft); line-height: 1.6; max-width: 560px;
-}
-#chapter-cta .cc-btn {
-  flex: 0 0 auto; background: var(--accent); color: #fff;
-  border-radius: 11px; padding: 14px 24px;
-  font-family: 'Inter', -apple-system, sans-serif; font-size: 14.5px;
-  font-weight: 650; letter-spacing: -0.01em; white-space: nowrap;
-  box-shadow: 0 2px 6px -1px rgba(var(--cc-rgb), 0.35), 0 10px 26px -10px rgba(var(--cc-rgb), 0.55);
-  transition: box-shadow .2s ease, transform .18s ease;
-}
-#chapter-cta:hover .cc-btn {
-  transform: translateY(-1px);
-  box-shadow: 0 3px 8px -1px rgba(var(--cc-rgb), 0.42), 0 16px 34px -10px rgba(var(--cc-rgb), 0.68);
-}
-@media (max-width: 620px) {
-  #chapter-cta { padding: 22px 20px; border-radius: 16px; margin-bottom: 26px; }
-  #chapter-cta .cc-inner { gap: 18px; }
-  #chapter-cta .cc-title { font-size: 21px; }
-  #chapter-cta .cc-sub { font-size: 13.5px; }
-  #chapter-cta .cc-btn { width: 100%; text-align: center; padding: 13px 20px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #chapter-cta .cc-kicker::before { animation: none; }
-}
-
-#site-stats:not([hidden]) {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 14px 24px; margin-bottom: 30px;
+/* Home: the live numbers and a thank-you. */
+#live-stats:not([hidden]) { display: block; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 30px 0 26px; margin-bottom: 40px; font-family: 'Inter', -apple-system, sans-serif; }
+.ls-kicker { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink-soft); margin-bottom: 8px; }
+.ls-kicker::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
+.ls-title { font: 700 25px/1.2 'Inter', -apple-system, sans-serif; letter-spacing: -0.03em; color: var(--ink); margin: 0 0 8px; }
+.ls-text { font: 400 15px/1.6 'Inter', -apple-system, sans-serif; color: var(--ink-soft); max-width: 620px; margin: 0 0 24px; }
+.ls-note { font: 400 13px/1.5 'Inter', -apple-system, sans-serif; color: var(--ink-soft); margin: 20px 0 0; }
+#site-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 24px; }
+#site-stats b { display: block; font-size: 32px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; color: var(--accent); font-variant-numeric: tabular-nums; }
+#site-stats span { display: block; font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
+.home-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.home-link { font: 500 14px 'Inter', -apple-system, sans-serif; color: var(--accent); background: none; border: 0; padding: 10px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+body:not(.has-studied) .home-hero-right { display: none; }
+#tab-home #exam-countdown-section { margin-bottom: 44px; }
+.dc-section-sub, #dc-section .dc-sub { font-size: 15px; }
+#fresh-finds .jbi-row { grid-template-columns: repeat(4, 1fr); }
+/* Premium and chapters side by side; one alone takes the full width. */
+.home-duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; margin-bottom: 44px; }
+.home-duo > [hidden] { display: none; }
+#premium-promo:not([hidden]), #chapter-cta:not([hidden]) {
+  position: relative; display: flex; flex-direction: column; text-decoration: none;
+  background: var(--bg-card); border: 1px solid var(--rule); border-radius: 16px; padding: 24px 26px;
   font-family: 'Inter', -apple-system, sans-serif;
 }
-#site-stats b { display: block; font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); }
-#site-stats span { display: block; font-size: 13px; line-height: 1.4; color: var(--ink-soft); }
-#premium-promo:not([hidden]) {
-  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px;
-  background: var(--bg-card); border: 1px solid var(--rule-strong, var(--rule)); border-radius: 18px;
-  padding: 24px 52px 24px 30px; margin-bottom: 26px;
-  font-family: 'Inter', -apple-system, sans-serif;
-}
-#premium-promo .pp-copy { flex: 1 1 320px; min-width: 0; }
-#premium-promo .pp-kicker { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
-#premium-promo .pp-title { font: 700 22px/1.25 'Inter', -apple-system, sans-serif; letter-spacing: -0.028em; color: var(--ink); margin: 0 0 7px; }
-#premium-promo .pp-sub { font: 400 14px/1.6 'Inter', -apple-system, sans-serif; color: var(--ink-soft); margin: 0; max-width: 560px; }
-#premium-promo .pp-acts { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-#premium-promo .pp-btn { background: var(--accent); color: #fff; border-radius: 11px; padding: 13px 24px; font-size: 14.5px; font-weight: 650; text-decoration: none; white-space: nowrap; }
-#premium-promo .pp-alt { color: var(--ink-soft); font-size: 13.5px; padding: 10px 6px; text-decoration: underline; text-underline-offset: 3px; }
+#premium-promo .pp-kicker, #chapter-cta .cc-kicker { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 6px; padding-right: 30px; }
+#premium-promo .pp-title, #chapter-cta .cc-title { font: 700 20px/1.25 'Inter', -apple-system, sans-serif; letter-spacing: -0.026em; color: var(--ink); margin: 0 0 7px; }
+#premium-promo .pp-sub, #chapter-cta .cc-sub { font: 400 14px/1.6 'Inter', -apple-system, sans-serif; color: var(--ink-soft); margin: 0 0 18px; }
+#premium-promo .pp-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: auto; }
+#premium-promo .pp-btn, #chapter-cta .cc-btn { display: inline-block; border-radius: 10px; padding: 12px 20px; font-size: 14.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+#premium-promo .pp-btn { background: var(--accent); color: #fff; }
+#chapter-cta .cc-inner { display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
+#chapter-cta .cc-btn { margin-top: auto; color: var(--ink); border: 1px solid var(--rule-strong, var(--rule)); }
+#chapter-cta:hover .cc-btn { border-color: var(--accent); color: var(--accent); }
+#premium-promo .pp-alt { color: var(--ink-soft); font-size: 14px; padding: 11px 0; text-decoration: underline; text-underline-offset: 3px; }
 #premium-promo .pp-x { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; color: var(--ink-soft); font-size: 22px; line-height: 1; cursor: pointer; }
+/* The mock exam is one row until it starts. */
+.mfe-intro:not([style*="none"]) { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; text-align: left; padding: 22px 24px; }
+.mfe-intro-copy { flex: 1 1 260px; }
+.mfe-intro-title { font: 700 17px/1.3 'Inter', -apple-system, sans-serif; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 3px; }
+.mfe-intro .mfe-intro-text { font: 400 14px/1.55 'Inter', -apple-system, sans-serif; margin: 0; max-width: none; color: var(--ink-soft); }
+@media (max-width: 900px) { #fresh-finds .jbi-row { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 620px) {
-  #site-stats:not([hidden]) { grid-template-columns: 1fr 1fr; margin-bottom: 24px; }
-  #site-stats b { font-size: 23px; }
-  #premium-promo:not([hidden]) { padding: 20px; border-radius: 16px; }
-  #premium-promo .pp-kicker { padding-right: 28px; }
-  #premium-promo .pp-acts { flex: 1 1 100%; align-items: stretch; text-align: center; }
+  #site-stats { grid-template-columns: 1fr 1fr; }
+  #site-stats b { font-size: 27px; }
+  #live-stats:not([hidden]) { padding: 26px 0 22px; margin-bottom: 30px; }
+  #premium-promo:not([hidden]), #chapter-cta:not([hidden]) { padding: 20px; }
+  .home-duo { gap: 14px; margin-bottom: 34px; }
 }
 .sb-price:not(:empty) { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--accent); }
 
@@ -2139,8 +2065,7 @@ body { display: flex; min-height: 100vh; overflow-x: hidden; }
 
 /* Fresh finds (shown when no history) */
 #fresh-finds { display: none; }
-body:not(.user-active) #fresh-finds { display: block; }
-body.user-active #fresh-finds { display: none; }
+body:not(.has-studied) #fresh-finds { display: block; }
 
 /* Achievements compact in library */
 #lib-achievements { margin-top: 48px; }
@@ -2257,7 +2182,7 @@ footer { display: none; }
     </div>
     <p class="is-sub">The study tool built for HOSA competitors.<br>91 events. Smart review. Real results.</p>
     <div class="is-pills">
-      <span>70 Events</span>
+      <span>91 Events</span>
       <span class="is-dot">·</span>
       <span>Spaced Repetition</span>
       <span class="is-dot">·</span>
@@ -2706,20 +2631,19 @@ footer { display: none; }
     <!-- ══ HOME TAB ══ -->
     <div class="tab-pane active" id="tab-home">
 
-      <!-- v29: Full-width hero banner -->
       <section class="home-hero" id="home-hero">
         <div class="home-hero-mesh" aria-hidden="true"></div>
         <div class="home-hero-inner">
           <div class="home-hero-left">
-            <div class="home-hero-tagline" id="home-hero-tagline">Every card is a step toward State.</div>
-            <h2 class="home-hero-title">
-              <span class="home-hero-greeting" id="home-hero-greeting">Hello,</span>
-              <span class="home-hero-name" id="home-hero-name">Future Champion</span>
-            </h2>
-            <div class="home-hero-sub" id="home-hero-sub">Ready to study? Your next review is waiting.</div>
+            <div class="home-hero-tagline" id="home-hero-tagline">Free HOSA prep</div>
+            <h1 class="home-hero-title">
+              <span class="home-hero-greeting" id="home-hero-greeting">91 HOSA events.</span>
+              <span class="home-hero-name" id="home-hero-name">One focused system.</span>
+            </h1>
+            <div class="home-hero-sub" id="home-hero-sub">Flashcards, quizzes and timed tests for every written event. No account needed.</div>
             <div class="home-hero-cta-row">
               <button class="home-hero-cta" id="home-hero-cta-btn" data-action="due" type="button">
-                Continue Studying <span class="home-hero-cta-arrow">→</span>
+                <span id="home-hero-cta-text">Pick your event</span> <span class="home-hero-cta-arrow">→</span>
               </button>
               <button class="home-hero-cta-sec" data-action="surprise" type="button">
                 🎲 Surprise me
@@ -2752,154 +2676,44 @@ footer { display: none; }
           </div>
         </div>
       </section>
+      <script>
+      /* Someone who has studied before gets their own greeting, not the pitch
+         for newcomers. Runs here so the right one is there from the start. */
+      (function () {
+        var back = false;
+        try {
+          for (var i = 0; i < localStorage.length && !back; i++) {
+            var k = localStorage.key(i);
+            if (k.indexOf('hosa::') !== 0) continue;
+            var v = localStorage.getItem(k);
+            if (v.charAt(0) === '{') { var d = JSON.parse(v); back = !!(d && ((d.studied || []).length || (d.mastered || []).length)); }
+          }
+        } catch (e) {}
+        window.__hosaHeroBack = function () {
+          if (document.body.classList.contains('has-studied')) return;
+          document.body.classList.add('has-studied');
+          var set = function (id, t) { var el = document.getElementById(id); if (el) el.textContent = t; }, h = new Date().getHours(), name = '';
+          try { name = localStorage.getItem('hosa-username') || ''; } catch (e) {}
+          set('home-hero-tagline', 'Every card is a step toward State.');
+          set('home-hero-greeting', h < 12 ? 'Good morning,' : h < 17 ? 'Good afternoon,' : 'Good evening,');
+          set('home-hero-name', name || 'Future Champion');
+          set('home-hero-sub', 'Pick up where you left off.');
+          set('home-hero-cta-text', 'Continue studying');
+        };
+        if (back) window.__hosaHeroBack();
+      })();
+      </script>
 
     <div class="tab-inner">
 
-      <!-- Real totals, filled by site-stats.js. Hidden until there are some. -->
-      <div id="site-stats" aria-label="HOSA Prep Hub so far" role="group" hidden></div>
-
-      <!-- Premium card. premium-link.js shows it to students who can buy
-           Premium and haven't. -->
-      <section id="premium-promo" aria-labelledby="pp-title" hidden>
-        <div class="pp-copy">
-          <div class="pp-kicker">Premium &middot; <span id="pp-price"></span> once, no subscription</div>
-          <h2 class="pp-title" id="pp-title">See how you’d score before competition day</h2>
-          <p class="pp-sub">Full mock exams with explanations, a plan built around your competition date, drills on every question you miss, and unlimited timed tests.</p>
-        </div>
-        <div class="pp-acts">
-          <a class="pp-btn" href="premium.html">See Premium</a>
-          <a class="pp-alt" href="premium.html#sample">Try a free sample exam</a>
-        </div>
-        <button type="button" class="pp-x" id="pp-x" aria-label="Hide for two weeks">&times;</button>
+      <!-- Kept short on purpose: what to study, today's practice, the two
+           offers and the live numbers. Records, reminders, bookmarks and
+           suggestions live in Your Library; study tips are in the Guide. -->
+      <!-- For students who have studied something -->
+      <section id="jbi-section" style="display:none;margin-bottom:48px;">
+        <h2 class="section-title">Jump back in</h2>
+        <div id="jbi-row" class="jbi-row"></div>
       </section>
-
-      <!-- Start-a-chapter card. It used to lead with "Find out if you're
-           actually ready" and a paragraph about readiness reports, so nobody
-           could tell it was about starting a chapter. -->
-      <a href="chapters.html" id="chapter-cta">
-        <div class="cc-inner">
-          <div class="cc-copy">
-            <div class="cc-kicker">For HOSA chapters &middot; Free</div>
-            <div class="cc-title">Start your chapter on HOSA Prep Hub</div>
-            <div class="cc-sub">One link for your whole chapter, a chapter leaderboard, and printable practice exams.</div>
-          </div>
-          <div class="cc-btn">Start a chapter &rarr;</div>
-        </div>
-      </a>
-
-      <!-- Featured chapter — filled by the leaderboard module once a chapter
-           reaches 15 active members. Hidden until then. -->
-      <section id="featured-chapter-slot" style="display:none;margin-bottom:28px;"></section>
-
-      <section id="resume-cta-section" style="display:none;margin-bottom:32px;"></section>
-
-      <!-- Next-up recommendation — shown when user has studied some events but not others -->
-      <section id="next-up-section" style="display:none;margin-bottom:24px;"></section>
-
-      <!-- Stats hero — shown when user has XP -->
-      <div id="home-stats-bar">
-        <div class="hs-stat">
-          <div>
-            <div class="hs-stat-num" id="hs-level">1</div>
-            <div class="hs-stat-label">Level</div>
-          </div>
-        </div>
-        <div class="hs-stat">
-          <div>
-            <div class="hs-stat-num" id="hs-mastered">0</div>
-            <div class="hs-stat-label">Cards mastered</div>
-          </div>
-        </div>
-        <div class="hs-stat" id="hs-streak-stat" style="display:none">
-          <div>
-            <div class="hs-stat-num hs-streak" id="hs-streak">0</div>
-            <div class="hs-stat-label">Day streak 🔥</div>
-          </div>
-        </div>
-        <div class="hs-xp-bar-wrap">
-          <div class="hs-xp-label" id="hs-xp-label">XP to next level</div>
-          <div class="hs-xp-track"><div class="hs-xp-fill" id="hs-xp-fill" style="width:0%"></div></div>
-        </div>
-      </div>
-
-      <!-- Weekly improvement card — shown for users with 2+ weeks of data -->
-      <section id="weekly-improve-section" style="display:none;margin-bottom:24px;"></section>
-
-      <!-- Quick actions strip -->
-      <!-- v29: Mastery Overview by category — shown for users with progress -->
-      <section class="mastery-overview-section" id="mastery-overview-section" style="display:none;margin-bottom:36px;">
-        <h2 class="section-title">Mastery Overview</h2>
-        <div class="mastery-overview-grid" id="mastery-overview-grid">
-          <div class="mastery-cat-row">
-            <div class="mastery-cat-header">
-              <span class="mastery-cat-name" style="color:var(--cat-basic)">Basic Sciences</span>
-              <span class="mastery-cat-pct" id="mo-pct-basic" style="color:var(--cat-basic)">0%</span>
-            </div>
-            <div class="mastery-cat-track"><div class="mastery-cat-fill" data-cat="basic" id="mo-fill-basic" style="width:0%"></div></div>
-          </div>
-          <div class="mastery-cat-row">
-            <div class="mastery-cat-header">
-              <span class="mastery-cat-name" style="color:var(--cat-clinical)">Clinical Medicine</span>
-              <span class="mastery-cat-pct" id="mo-pct-clinical" style="color:var(--cat-clinical)">0%</span>
-            </div>
-            <div class="mastery-cat-track"><div class="mastery-cat-fill" data-cat="clinical" id="mo-fill-clinical" style="width:0%"></div></div>
-          </div>
-          <div class="mastery-cat-row">
-            <div class="mastery-cat-header">
-              <span class="mastery-cat-name" style="color:var(--cat-allied)">Allied Health</span>
-              <span class="mastery-cat-pct" id="mo-pct-allied" style="color:var(--cat-allied)">0%</span>
-            </div>
-            <div class="mastery-cat-track"><div class="mastery-cat-fill" data-cat="allied" id="mo-fill-allied" style="width:0%"></div></div>
-          </div>
-          <div class="mastery-cat-row">
-            <div class="mastery-cat-header">
-              <span class="mastery-cat-name" style="color:var(--cat-systems)">Health Systems</span>
-              <span class="mastery-cat-pct" id="mo-pct-systems" style="color:var(--cat-systems)">0%</span>
-            </div>
-            <div class="mastery-cat-track"><div class="mastery-cat-fill" data-cat="systems" id="mo-fill-systems" style="width:0%"></div></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Daily study path — shown for active users with due cards -->
-      <section id="daily-path-section" style="margin-bottom:24px;display:none;"></section>
-      <section id="pwa-install-slot" style="margin-bottom:24px;display:none;"></section>
-      <section id="reminder-slot" style="margin-bottom:24px;display:none;"></section>
-      <!-- Daily Challenge — five questions a day at double XP. The script and
-           stylesheet for this shipped long ago; only these host elements were
-           missing, so it had never once rendered. -->
-      <section class="stip-wrap" id="stip-section">
-        <div class="stip-card">
-          <div class="stip-icon" id="stip-icon">💡</div>
-          <div class="stip-body">
-            <div class="stip-tag" id="stip-tag"></div>
-            <div class="stip-text" id="stip-text"></div>
-          </div>
-          <button class="stip-next" id="stip-next" type="button" aria-label="Next tip">Next</button>
-        </div>
-        <div class="stip-dots" id="stip-dots" aria-hidden="true"></div>
-      </section>
-
-      <section id="dc-section" class="dc-wrap">
-        <div class="dc-header">
-          <div>
-            <div class="dc-eyebrow">Daily Challenge</div>
-            <h2 class="section-title" style="margin:0">Five questions. Double XP.</h2>
-            <p class="section-sub" style="margin:4px 0 0">A new set every day, the same five for everyone.</p>
-          </div>
-          <div class="dc-timer-wrap" id="dc-timer-wrap" style="display:none">
-            <div class="dc-timer-label">Next challenge in</div>
-            <div class="dc-timer-val" id="dc-timer-val">00:00:00</div>
-          </div>
-        </div>
-        <div class="dc-card" id="dc-card"></div>
-      </section>
-
-
-      <!-- Exam countdown — shown for active users who set a date -->
-      <section id="exam-countdown-section" style="display:none;margin-bottom:24px;"></section>
-
-      <!-- Daily goal widget — shown for active users -->
       <section id="daily-goal-section" style="display:none">
         <svg width="0" height="0" aria-hidden="true" style="position:absolute">
           <defs>
@@ -2928,168 +2742,103 @@ footer { display: none; }
           <div id="dg-action"></div>
         </div>
       </section>
-
-      <!-- Study tip widget — always shown -->
-      <!-- Jump back in — shown only when user has progress -->
-      <section id="jbi-section" style="display:none;margin-bottom:48px;">
-        <h2 class="section-title">Jump back in</h2>
-        <div id="jbi-row" class="jbi-row"></div>
-      </section>
-
-      <!-- Due today from engage.js -->
-      <section id="due-today-section" style="display:none;margin-bottom:48px;">
-        <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap;">
-          <h2 class="section-title" id="due-headline" style="margin:0;">Cards due today</h2>
-          <div id="due-streak-pill" style="display:none;background:linear-gradient(135deg,var(--accent),#f97316);color:#fff;font-family:'Source Serif 4',serif;font-size:12px;font-weight:600;padding:5px 14px;border-radius:100px;letter-spacing:0.02em;"></div>
-        </div>
-        <div id="due-today-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;"></div>
-      </section>
-
-      <!-- Recents — shown when user has more than 4 events -->
-      <section id="recents-section" style="display:none;margin-bottom:48px;">
-        <h2 class="section-title">Recents</h2>
-        <div id="recents-grid" class="recents-grid"></div>
-      </section>
-
-      <!-- Smart Study Suggestions — dynamically populated by JS -->
-      <section id="sss-section" class="sss-section" style="display:none">
-        <h2 class="section-title">Suggested for you</h2>
-        <div class="sss-grid" id="sss-grid"></div>
-      </section>
-
-      <!-- ⚡ Daily Challenge -->
-      <!-- 🏆 Mock Final Exam -->
-      <section class="mfe-wrap" id="mfe-section">
-        <div class="mfe-header">
-          <div>
-            <div class="mfe-eyebrow">🏆 Mock Final Exam</div>
-            <h2 class="section-title" style="margin:0">Cross-event timed test</h2>
-          </div>
-          <div class="mfe-meta">
-            <span class="mfe-meta-pill">15 questions</span>
-            <span class="mfe-meta-pill">7 minutes</span>
-            <span class="mfe-meta-pill">Up to 200 XP</span>
-          </div>
-        </div>
-        <div class="mfe-card" id="mfe-card">
-          <div class="mfe-intro" id="mfe-intro">
-            <p class="mfe-intro-text">A simulated HOSA-style exam pulling 15 random questions from across every event. Beat the timer, beat your last score.</p>
-            <div class="mfe-best" id="mfe-best" style="display:none"></div>
-            <button class="mfe-btn-start" id="mfe-start" type="button">Start exam →</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Bookmarked Terms — shown when user has bookmarks -->
-      <section class="bmk-section" id="bmk-section">
-        <h2 class="section-title">⭐ Bookmarked terms<button class="bmk-export-btn" id="bmk-export" type="button" title="Open printable cheat sheet">📄 Cheat Sheet</button></h2>
-        <div class="bmk-grid" id="bmk-grid"></div>
-      </section>
-
-      <!-- 🏆 Hall of Fame -->
-      <section class="hof-section" id="hof-section" style="display:none">
-        <h2 class="section-title">🏆 Hall of Fame</h2>
-        <div class="hof-grid" id="hof-grid"></div>
-      </section>
-
-      <!-- Term of the Day -->
-      <!-- Activity Heatmap — shown for users with study history -->
-      <section class="heatmap-outer" id="heatmap-section" style="display:none">
-        <h2 class="section-title">Study activity</h2>
-        <div class="hm-container">
-          <div class="hm-months" id="hm-months"></div>
-          <div class="hm-body">
-            <div class="hm-days" id="hm-days"></div>
-            <div class="hm-cols" id="hm-cols"></div>
-          </div>
-          <div class="hm-legend">
-            <span class="hm-legend-label">Less</span>
-            <div class="hm-legend-swatch hm-sw0"></div>
-            <div class="hm-legend-swatch hm-sw1"></div>
-            <div class="hm-legend-swatch hm-sw2"></div>
-            <div class="hm-legend-swatch hm-sw3"></div>
-            <div class="hm-legend-swatch hm-sw4"></div>
-            <span class="hm-legend-label">More</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Fresh finds — shown for new users (no progress) -->
+      <section id="exam-countdown-section" style="display:none;margin-bottom:24px;"></section>
+      <!-- For students who have not -->
       <section id="fresh-finds">
-        <div class="site-hero">
-          <div class="site-hero-eyebrow">Built for serious competitors</div>
-          <h1 class="site-hero-title">91 HOSA events.<br><em>One focused system.</em></h1>
-          <p class="site-hero-sub">Spaced-repetition flashcards, timed practice exams, and daily review queues built specifically for HOSA written knowledge events. Pick your event and start — no account required.</p>
-          <div class="site-hero-pills">
-            <span class="site-hero-pill">✓ 91 events covered</span>
-            <span class="site-hero-pill">✓ SM-2 spaced repetition</span>
-            <span class="site-hero-pill">✓ Mirrors HOSA exam format</span>
-            <span class="site-hero-pill">✓ Free, no sign-up needed</span>
-          </div>
+        <div class="home-row-head">
+          <h2 class="section-title">Good first events</h2>
+          <button type="button" class="home-link" data-tab="events">Browse all 91 events</button>
         </div>
-        <h2 class="section-title">Recommended for new competitors</h2>
-        <div class="jbi-row" style="margin-bottom:48px;">
+        <div class="jbi-row">
           <a href="medical-terminology.html" class="jbi-card">
-            <div class="jbi-card-eyebrow">Best first event · Basic Sciences</div>
+            <div class="jbi-card-eyebrow">Best first event</div>
             <div class="jbi-card-title">Medical Terminology</div>
             <p style="font-size:14px;color:var(--ink-soft);line-height:1.6;flex:1">The vocabulary foundation every healthcare field depends on — prefixes, suffixes, and roots used across all other events.</p>
             <div class="jbi-cta">Start studying →</div>
           </a>
           <a href="anatomy-physiology.html" class="jbi-card">
-            <div class="jbi-card-eyebrow">Build your foundation · Basic Sciences</div>
+            <div class="jbi-card-eyebrow">Build your foundation</div>
             <div class="jbi-card-title">Anatomy &amp; Physiology</div>
             <p style="font-size:14px;color:var(--ink-soft);line-height:1.6;flex:1">Systems, organs, and how the body works — essential background for clinical events from emergency medicine to surgery.</p>
             <div class="jbi-cta">Start studying →</div>
           </a>
           <a href="pathophysiology.html" class="jbi-card">
-            <div class="jbi-card-eyebrow">Bridge to clinical · Basic Sciences</div>
+            <div class="jbi-card-eyebrow">Bridge to clinical</div>
             <div class="jbi-card-title">Pathophysiology</div>
             <p style="font-size:14px;color:var(--ink-soft);line-height:1.6;flex:1">Disease mechanisms across every major body system — the reasoning layer that links anatomy to clinical diagnosis.</p>
             <div class="jbi-cta">Start studying →</div>
           </a>
           <a href="pharmacology.html" class="jbi-card">
-            <div class="jbi-card-eyebrow">High-yield event · Clinical Medicine</div>
+            <div class="jbi-card-eyebrow">High-yield event</div>
             <div class="jbi-card-title">Pharmacology</div>
             <p style="font-size:14px;color:var(--ink-soft);line-height:1.6;flex:1">Drug classes, mechanisms, and clinical use — tested directly on the HOSA Pharmacology written exam.</p>
             <div class="jbi-cta">Start studying →</div>
           </a>
         </div>
+      </section>
 
-        <!-- Quick-start banner for new users -->
-        <div style="background:var(--bg-card);border:1px solid var(--rule);border-radius:12px;padding:32px 36px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-bottom:48px;">
-          <div>
-            <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">Get started</div>
-            <h3 style="font-family:'Fraunces',serif;font-size:22px;font-weight:400;letter-spacing:-0.02em;margin-bottom:8px;">All 91 HOSA events, free to study.</h3>
-            <p style="font-size:14px;color:var(--ink-soft);line-height:1.6;max-width:480px;">Flashcards with spaced repetition, 10-question quizzes, and timed 25-question tests that mirror the actual HOSA exam format. Pick your event and start.</p>
-          </div>
-          <button data-tab="events" class="sb-item" style="background:var(--accent);color:#fff;border-radius:8px;padding:12px 24px;font-size:14px;font-weight:600;white-space:nowrap;width:auto;margin:0;">Browse all events →</button>
+      <!-- Real totals, filled by site-stats.js. Hidden until there are some. -->
+      <section id="live-stats" aria-labelledby="ls-title" hidden>
+        <div class="ls-kicker">Live data and statistics</div>
+        <h2 class="ls-title" id="ls-title">Thank you for the support</h2>
+        <p class="ls-text">These are the real numbers behind HOSA Prep Hub. I want to thank every student and chapter who has studied here, shared it or told a friend.</p>
+        <div id="site-stats"></div>
+        <p class="ls-note">Visitors, accounts and chapters are recounted about every hour, questions answered less often.</p>
+      </section>
+
+      <!-- The Premium card is shown by premium-link.js to students who can buy
+           Premium and haven't. The chapter card goes once they are in one. -->
+      <div class="home-duo">
+      <section id="premium-promo" aria-labelledby="pp-title" hidden>
+        <div class="pp-copy">
+          <div class="pp-kicker">Premium &middot; <span id="pp-price"></span> once, no subscription</div>
+          <h2 class="pp-title" id="pp-title">See how you’d score before competition day</h2>
+          <p class="pp-sub">Full mock exams with explanations, a plan built around your competition date, drills on every question you miss, and unlimited timed tests.</p>
         </div>
+        <div class="pp-acts">
+          <a class="pp-btn" href="premium.html">See Premium</a>
+          <a class="pp-alt" href="premium.html#sample">Try a free sample exam</a>
+        </div>
+        <button type="button" class="pp-x" id="pp-x" aria-label="Hide for two weeks">&times;</button>
+      </section>
+      <a href="chapters.html" id="chapter-cta">
+        <div class="cc-inner">
+          <div class="cc-copy">
+            <div class="cc-kicker">Chapters &middot; Free</div>
+            <div class="cc-title">Bring your whole chapter</div>
+            <div class="cc-sub">One link for your whole chapter, a chapter leaderboard, and printable practice exams.</div>
+          </div>
+          <div class="cc-btn">Start a chapter &rarr;</div>
+        </div>
+      </a>
+      </div>
+      <script>try { if ((localStorage.getItem('hosa::chapter') || '').trim()) document.getElementById('chapter-cta').hidden = true; } catch (e) {}</script>
+      <section id="featured-chapter-slot" style="display:none;margin-bottom:28px;"></section>
 
-        <!-- How it works strip -->
-        <h2 class="section-title">How it works</h2>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;">
-          <div style="background:var(--bg-card);border:1px solid var(--rule);border-radius:10px;padding:20px;">
-            <div class="hiw-icon" data-ic="cards" aria-hidden="true"></div>
-            <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:400;margin-bottom:6px;">Flashcards</div>
-            <div style="font-size:13px;color:var(--ink-soft);line-height:1.6">SM-2 spaced repetition. Rate each card Know it or Don't know it — the algorithm automatically schedules when to review each term again.</div>
+      <section id="dc-section" class="dc-wrap">
+        <div class="dc-header">
+          <div>
+            <h2 class="section-title" style="margin:0">Daily Challenge</h2>
+            <p class="section-sub" style="margin:4px 0 0">Five questions for double XP. New every day.</p>
           </div>
-          <div style="background:var(--bg-card);border:1px solid var(--rule);border-radius:10px;padding:20px;">
-            <div class="hiw-icon" data-ic="quiz" aria-hidden="true"></div>
-            <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:400;margin-bottom:6px;">Practice Quiz</div>
-            <div style="font-size:13px;color:var(--ink-soft);line-height:1.6">10-question multiple-choice sets with instant feedback. Jump straight into reviewing your misses when you're done.</div>
+          <div class="dc-timer-wrap" id="dc-timer-wrap" style="display:none">
+            <div class="dc-timer-label">Next challenge in</div>
+            <div class="dc-timer-val" id="dc-timer-val">00:00:00</div>
           </div>
-          <div style="background:var(--bg-card);border:1px solid var(--rule);border-radius:10px;padding:20px;">
-            <div class="hiw-icon" data-ic="test" aria-hidden="true"></div>
-            <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:400;margin-bottom:6px;">Timed Test</div>
-            <div style="font-size:13px;color:var(--ink-soft);line-height:1.6">25 questions in 12 minutes — mirrors the actual HOSA exam pressure. Full category breakdown at the end.</div>
-          </div>
-          <div style="background:var(--bg-card);border:1px solid var(--rule);border-radius:10px;padding:20px;">
-            <div class="hiw-icon" data-ic="prog" aria-hidden="true"></div>
-            <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:400;margin-bottom:6px;">Progress Tracking</div>
-            <div style="font-size:13px;color:var(--ink-soft);line-height:1.6">XP, levels, streaks, and mastery by term. See exactly which cards are due for review today.</div>
+        </div>
+        <div class="dc-card" id="dc-card"></div>
+      </section>
+      <section class="mfe-wrap" id="mfe-section">
+        <div class="mfe-card" id="mfe-card">
+          <div class="mfe-intro" id="mfe-intro">
+            <div class="mfe-intro-copy"><h2 class="mfe-intro-title">Mock Final Exam</h2>
+            <p class="mfe-intro-text">15 random questions from across every event, 7 minutes, up to 200 XP.</p></div>
+            <div class="mfe-best" id="mfe-best" style="display:none"></div>
+            <button class="mfe-btn-start" id="mfe-start" type="button">Start exam →</button>
           </div>
         </div>
       </section>
+      <section id="pwa-install-slot" style="margin-bottom:24px;display:none;"></section>
 
     </div><!-- /tab-inner -->
     </div><!-- /tab-home -->
@@ -4840,6 +4589,8 @@ footer { display: none; }
         </div>
       </div>
 
+      <section id="daily-path-section" style="margin-bottom:24px;display:none;"></section>
+      <section id="weekly-improve-section" style="display:none;margin-bottom:24px;"></section>
       <div id="library-empty" style="display:none;">
         <div class="lib-empty-state">
           <div class="lib-empty-icon">📚</div>
@@ -4849,6 +4600,51 @@ footer { display: none; }
         </div>
       </div>
       <div id="library-grid" class="library-grid"></div>
+      <section id="recents-section" style="display:none;margin-bottom:48px;">
+        <h2 class="section-title">Recents</h2>
+        <div id="recents-grid" class="recents-grid"></div>
+      </section>
+      <section class="bmk-section" id="bmk-section">
+        <h2 class="section-title">⭐ Bookmarked terms<button class="bmk-export-btn" id="bmk-export" type="button" title="Open printable cheat sheet">📄 Cheat Sheet</button></h2>
+        <div class="bmk-grid" id="bmk-grid"></div>
+      </section>
+      <section class="mastery-overview-section" id="mastery-overview-section" style="display:none;margin-bottom:36px;">
+        <h2 class="section-title">Mastery Overview</h2>
+        <div class="mastery-overview-grid" id="mastery-overview-grid">
+          <div class="mastery-cat-row">
+            <div class="mastery-cat-header">
+              <span class="mastery-cat-name" style="color:var(--cat-basic)">Basic Sciences</span>
+              <span class="mastery-cat-pct" id="mo-pct-basic" style="color:var(--cat-basic)">0%</span>
+            </div>
+            <div class="mastery-cat-track"><div class="mastery-cat-fill" data-cat="basic" id="mo-fill-basic" style="width:0%"></div></div>
+          </div>
+          <div class="mastery-cat-row">
+            <div class="mastery-cat-header">
+              <span class="mastery-cat-name" style="color:var(--cat-clinical)">Clinical Medicine</span>
+              <span class="mastery-cat-pct" id="mo-pct-clinical" style="color:var(--cat-clinical)">0%</span>
+            </div>
+            <div class="mastery-cat-track"><div class="mastery-cat-fill" data-cat="clinical" id="mo-fill-clinical" style="width:0%"></div></div>
+          </div>
+          <div class="mastery-cat-row">
+            <div class="mastery-cat-header">
+              <span class="mastery-cat-name" style="color:var(--cat-allied)">Allied Health</span>
+              <span class="mastery-cat-pct" id="mo-pct-allied" style="color:var(--cat-allied)">0%</span>
+            </div>
+            <div class="mastery-cat-track"><div class="mastery-cat-fill" data-cat="allied" id="mo-fill-allied" style="width:0%"></div></div>
+          </div>
+          <div class="mastery-cat-row">
+            <div class="mastery-cat-header">
+              <span class="mastery-cat-name" style="color:var(--cat-systems)">Health Systems</span>
+              <span class="mastery-cat-pct" id="mo-pct-systems" style="color:var(--cat-systems)">0%</span>
+            </div>
+            <div class="mastery-cat-track"><div class="mastery-cat-fill" data-cat="systems" id="mo-fill-systems" style="width:0%"></div></div>
+          </div>
+        </div>
+      </section>
+      <section id="sss-section" class="sss-section" style="display:none">
+        <h2 class="section-title">Suggested for you</h2>
+        <div class="sss-grid" id="sss-grid"></div>
+      </section>
 
       <!-- Personal records — best-ever stats -->
       <section id="personal-records-section" style="display:none;margin-top:48px;">
@@ -4877,9 +4673,14 @@ footer { display: none; }
         </div>
       </section>
 
-      <div id="lib-achievements">
+      <section class="hof-section" id="hof-section" style="display:none;margin-top:48px;">
+        <h2 class="section-title">Best scores</h2>
+        <div class="hof-grid" id="hof-grid"></div>
+      </section>
+
+      <div id="lib-achievements" style="display:none">
         <h2 class="section-title" style="margin-top:48px;">Achievements</h2>
-        <div id="ach-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;"></div>
+        <div id="ach-grid" class="ach-grid"></div>
       </div>
 
       <!-- Achievement progress — closest-to-unlock -->
@@ -4910,6 +4711,7 @@ footer { display: none; }
           <span class="heatmap-legend-label">More</span>
         </div>
       </div>
+      <section id="reminder-slot" style="margin:48px 0 24px;display:none;"></section>
     </div><!-- /tab-inner -->
     </div><!-- /tab-library -->
 
@@ -4973,6 +4775,18 @@ footer { display: none; }
           <div class="how-detail">Study heatmap · Quiz history · Due-today queue</div>
         </div>
       </div>
+
+      <section class="stip-wrap" id="stip-section">
+        <div class="stip-card">
+          <div class="stip-icon" id="stip-icon">💡</div>
+          <div class="stip-body">
+            <div class="stip-tag" id="stip-tag"></div>
+            <div class="stip-text" id="stip-text"></div>
+          </div>
+          <button class="stip-next" id="stip-next" type="button" aria-label="Next tip">Next</button>
+        </div>
+        <div class="stip-dots" id="stip-dots" aria-hidden="true"></div>
+      </section>
 
       <!-- ── Competition Strategy Guide ── -->
       <h2 class="section-title" style="margin-bottom:24px;">Competition <em style="color:var(--accent);font-style:italic">Strategy.</em></h2>
@@ -6265,16 +6079,21 @@ function friendlyError(code) {
 (function(){
   // Tab switching — syncs sidebar, bottom nav, panes, and entrance animation
   function switchTab(id) {
+    var was = document.querySelector('.tab-pane.active');
     document.querySelectorAll('.tab-pane').forEach(function(p){ p.classList.remove('active', 'tab-entering'); });
     document.querySelectorAll('[data-tab]').forEach(function(b){ b.classList.remove('active'); });
     var pane = document.getElementById('tab-' + id);
     if (pane) {
+      if (!was || was !== pane) window.scrollTo(0, 0);
       pane.classList.add('active');
       requestAnimationFrame(function(){ pane.classList.add('tab-entering'); });
     }
     document.querySelectorAll('[data-tab="' + id + '"]').forEach(function(b){ b.classList.add('active'); });
     try { localStorage.setItem('hosa-tab', id); } catch(e) {}
   }
+  // The hero buttons, onboarding, keyboard shortcuts and command palette live
+  // in other scripts and call this by name.
+  window.switchTab = switchTab;
 
   // Delegated handler — works even for elements parsed after this script
   // (e.g. #bottom-nav, which appears later in the DOM).
@@ -6581,44 +6400,6 @@ function friendlyError(code) {
       }
     })();
 
-    // ── Home stats bar ──
-    var statsBar = document.getElementById('home-stats-bar');
-    if (statsBar && xp > 0) {
-      statsBar.classList.add('visible');
-      var hsLevel = document.getElementById('hs-level');
-      var hsMastered = document.getElementById('hs-mastered');
-      var hsStreak = document.getElementById('hs-streak');
-      var hsStreakStat = document.getElementById('hs-streak-stat');
-      var hsXpFill = document.getElementById('hs-xp-fill');
-      var hsXpLabel = document.getElementById('hs-xp-label');
-
-      // Number counter animation
-      function animateNumber(el, to, dur) {
-        if (!el) return;
-        var start = performance.now();
-        var from = 0;
-        function tick(now) {
-          var p = Math.min((now - start) / dur, 1);
-          var eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.round(from + (to - from) * eased).toLocaleString();
-          if (p < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      }
-      animateNumber(hsLevel, lvl, 900);
-      animateNumber(hsMastered, totalMastered, 1100);
-      if (streak > 0 && hsStreak && hsStreakStat) {
-        hsStreakStat.style.display = 'flex';
-        animateNumber(hsStreak, streak, 800);
-        hsStreak.classList.add('has-streak');
-      }
-      var xpThis = xp - xpForLevel(lvl);
-      var xpNext = xpForLevel(lvl + 1) - xpForLevel(lvl);
-      var pctXp = Math.min(100, Math.round(xpThis / xpNext * 100));
-      if (hsXpFill) setTimeout(function(){ hsXpFill.style.width = pctXp + '%'; }, 200);
-      if (hsXpLabel) hsXpLabel.textContent = xp.toLocaleString() + ' XP · ' + (xpForLevel(lvl + 1) - xp) + ' to Level ' + (lvl + 1);
-    }
-
     // ── v29: Home hero stats + sidebar profile card ──
     (function(){
       // Hero stats
@@ -6641,6 +6422,7 @@ function friendlyError(code) {
         }
       } catch(e){}
       // Hero greeting
+      if (window.__hosaHeroBack) window.__hosaHeroBack();
       var greetingEl = document.getElementById('home-hero-greeting');
       var nameEl = document.getElementById('home-hero-name');
       var tagEl = document.getElementById('home-hero-tagline');
@@ -7282,10 +7064,10 @@ function friendlyError(code) {
   function render() {
     var examDate = localStorage.getItem('hosa::exam-date');
     var today = new Date(); today.setHours(0,0,0,0);
-    var todayStr = today.toISOString().slice(0,10);
+    var todayStr = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
 
     if (examDate) {
-      var exam = new Date(examDate); exam.setHours(0,0,0,0);
+      var exam = new Date(examDate + 'T00:00:00');
       var days = Math.round((exam - today) / 86400000);
       if (days < 0) { localStorage.removeItem('hosa::exam-date'); examDate = null; }
       else {
@@ -7356,163 +7138,8 @@ function friendlyError(code) {
   });
 })();
 
-// ── This Week bar chart ───────────────────────────────────────
-(function() {
-  var statsBar = document.getElementById('home-stats-bar');
-  if (!statsBar) return;
-
-  function renderWeekChart() {
-    if (!statsBar.classList.contains('visible')) return;
-    if (document.getElementById('hs-week-wrap')) return;
-
-    var today = new Date();
-    var dow = today.getDay(); // 0=Sun
-    var monday = new Date(today);
-    monday.setDate(today.getDate() - (dow === 0 ? 6 : dow - 1));
-
-    var DAY_LABELS = ['M','T','W','T','F','S','S'];
-    var counts = [];
-    var max = 0;
-    for (var i = 0; i < 7; i++) {
-      var d = new Date(monday);
-      d.setDate(monday.getDate() + i);
-      var ds = d.toISOString().slice(0,10);
-      var c = parseInt(localStorage.getItem('hosa::daily::' + ds) || '0', 10);
-      counts.push(c);
-      if (c > max) max = c;
-    }
-
-    if (max === 0) return;
-
-    var todayIdx = dow === 0 ? 6 : dow - 1;
-    var BAR_MAX_PX = 30;
-
-    var wrap = document.createElement('div');
-    wrap.id = 'hs-week-wrap';
-    wrap.className = 'hs-week-wrap';
-    wrap.innerHTML = '<div class="hs-week-label">This week</div><div class="hs-week-bars" id="hs-week-bars"></div>';
-    statsBar.appendChild(wrap);
-
-    var barsEl = document.getElementById('hs-week-bars');
-    counts.forEach(function(c, i) {
-      var isFuture = i > todayIdx;
-      var isToday = i === todayIdx;
-      var barH = isFuture ? 0 : (max > 0 ? Math.max(3, Math.round(c / max * BAR_MAX_PX)) : 3);
-      var col = document.createElement('div');
-      col.className = 'hs-week-col';
-      var bar = document.createElement('div');
-      bar.className = 'hs-week-bar' + (isToday ? ' today' : '') + (c > 0 ? ' has-data' : '') + (isFuture ? ' future' : '');
-      bar.style.height = '0px';
-      bar.title = isFuture ? '' : (c + ' card' + (c === 1 ? '' : 's'));
-      var day = document.createElement('div');
-      day.className = 'hs-week-day' + (isToday ? ' today' : '');
-      day.textContent = DAY_LABELS[i];
-      var bw = document.createElement('div');
-      bw.className = 'hs-week-bar-wrap';
-      bw.appendChild(bar);
-      col.appendChild(bw);
-      col.appendChild(day);
-      barsEl.appendChild(col);
-      (function(b, h, delay) {
-        setTimeout(function() { b.style.height = h + 'px'; }, delay);
-      })(bar, barH, 500 + i * 55);
-    });
-  }
-
-  var tries = 0;
-  function poll() {
-    if (statsBar.classList.contains('visible')) { renderWeekChart(); return; }
-    if (++tries < 35) setTimeout(poll, 150);
-  }
-  poll();
-})();
-
-// ── "Next Up" event recommendation ────────────────────────────
-(function() {
-  var section = document.getElementById('next-up-section');
-  if (!section) return;
-
-  var BEGINNER_PATH = [
-    { slug:'medical-terminology', name:'Medical Terminology', desc:'The vocabulary foundation for every other HOSA event. Best first event for any competitor.' },
-    { slug:'nutrition', name:'Nutrition', desc:'Macronutrients, micronutrients, dietary guidelines, and clinical nutrition. Accessible and high-yield.' },
-    { slug:'medical-law-ethics', name:'Medical Law & Ethics', desc:'HIPAA, patient rights, consent, and healthcare ethics. Fundamental knowledge for all health careers.' },
-    { slug:'human-growth-development', name:'Human Growth & Development', desc:'Erikson stages, Piaget, developmental milestones, and the lifespan. Widely applicable content.' },
-    { slug:'public-health', name:'Public Health', desc:'Epidemiology basics, health promotion, disease prevention, and community health.' },
-    { slug:'cpr-first-aid', name:'CPR & First Aid', desc:'Compressions, AED, choking and bleeding control. The most universally useful event on the site.' },
-    { slug:'disaster-preparedness', name:'Disaster Preparedness', desc:'Incident command, mass-casualty triage and community response. Pairs with CPR & First Aid.' },
-    { slug:'parliamentary-procedure', name:'Parliamentary Procedure', desc:'Motions, precedence and voting from Robert\'s Rules. A leadership event with a real written test.' },
-    { slug:'job-seeking-skills', name:'Job Seeking Skills', desc:'Résumés, the STAR method and interview technique. Useful well beyond the competition.' },
-    { slug:'medical-coding-billing', name:'Medical Coding & Billing', desc:'ICD-10, CPT, modifiers and the revenue cycle. The business side of healthcare.' },
-    { slug:'biostatistics-research', name:'Biostatistics & Research', desc:'Study design, p-values, sensitivity and specificity. The event that makes every other one easier to read.' },
-    { slug:'addiction-medicine', name:'Addiction Medicine', desc:'Withdrawal, screening and treatment of substance use disorders. Pairs with Behavioral Health.' },
-    { slug:'cell-biology-histology', name:'Cell Biology & Histology', desc:'Organelles, transport, mitosis and the four tissue types. The foundation under Anatomy and Lab Science.' },
-    { slug:'exercise-physiology', name:'Exercise Physiology', desc:'Energy systems, VO2 max and training principles. The physiology behind Sports Medicine.' },
-    { slug:'occupational-health-safety', name:'Occupational Health & Safety', desc:'OSHA, bloodborne pathogens, PPE and ergonomics. What every clinical workplace expects you to know.' },
-    { slug:'anatomy-physiology', name:'Anatomy & Physiology', desc:'Body systems from cells to organs. Pairs perfectly with Medical Terminology.' },
-    { slug:'pathophysiology', name:'Pathophysiology', desc:'How diseases develop and progress across all body systems. A top-tier competitive event.' },
-    { slug:'pharmacology', name:'Pharmacology', desc:'Drug classes, mechanisms, and clinical applications. One of the most demanded events.' },
-    { slug:'sports-medicine', name:'Sports Medicine', desc:'Musculoskeletal injuries, assessment, and rehabilitation. Great for student athletes.' },
-    { slug:'clinical-nursing', name:'Clinical Nursing', desc:'Nursing process, patient care, procedures, and clinical reasoning.' },
-    { slug:'behavioral-health', name:'Behavioral Health', desc:'Mental health disorders, DSM criteria, treatment modalities, and psychiatric nursing.' },
-    { slug:'emergency-medical-science', name:'Emergency Medical Science', desc:'EMS systems, trauma care, airway management, and emergency protocols.' },
-    { slug:'biochemistry', name:'Biochemistry', desc:'Metabolic pathways, enzyme kinetics, and molecular biology. Challenging but very rewarding.' },
-    { slug:'cardiovascular-science', name:'Cardiovascular Science', desc:'Cardiac anatomy, EKG basics, heart conditions, and cardiovascular pharmacology.' },
-  ];
-
-  function render() {
-    var studiedSlugs = new Set();
-    try {
-      var SKIP = new Set(['xp','achievements','theme','onboard-v1','intro-v1']);
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (!k || !k.startsWith('hosa::')) continue;
-        var slug = k.slice(6);
-        if (!slug || SKIP.has(slug) || slug.startsWith('daily')) continue;
-        studiedSlugs.add(slug);
-      }
-    } catch(e) {}
-
-    if (studiedSlugs.size === 0) return; // brand new user — show fresh-finds instead
-
-    var suggestion = null;
-    for (var j = 0; j < BEGINNER_PATH.length; j++) {
-      if (!studiedSlugs.has(BEGINNER_PATH[j].slug)) {
-        suggestion = BEGINNER_PATH[j];
-        break;
-      }
-    }
-    if (!suggestion) return; // studied everything — no suggestion needed
-
-    section.innerHTML =
-      '<a href="' + suggestion.slug + '.html" class="next-up-card">' +
-        '<div class="next-up-eyebrow">✦ New event to explore</div>' +
-        '<div class="next-up-row">' +
-          '<div class="next-up-body">' +
-            '<div class="next-up-title">' + suggestion.name + '</div>' +
-            '<div class="next-up-desc">' + suggestion.desc + '</div>' +
-          '</div>' +
-          '<div class="next-up-action">Start<span class="next-up-arrow">→</span></div>' +
-        '</div>' +
-      '</a>';
-    section.style.display = '';
-  }
-
-  var obs = new MutationObserver(function() {
-    if (document.body.classList.contains('user-active')) { obs.disconnect(); render(); }
-  });
-  obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  if (document.body.classList.contains('user-active')) render();
-})();
-
 // ── Resume CTA + sidebar/bottom-nav due-cards badge ──────────
 (function() {
-  function renderResumeCta() {
-    // Retired: a third copy of "N cards due" on one screen, styled like a
-    // popup. The hero button already takes you to the same place.
-    var section = document.getElementById('resume-cta-section');
-    if (section) { section.style.display = 'none'; section.innerHTML = ''; }
-  }
-
   function updateDueBadge() {
     // Your Library never carries a badge. A count on a nav item reads as
     // unread notifications, and a review queue is not that. Clear any a
@@ -7522,7 +7149,6 @@ function friendlyError(code) {
 
   function run() {
     if (typeof window.hosaDueToday === 'function') {
-      renderResumeCta();
       updateDueBadge();
     }
   }
@@ -7813,8 +7439,8 @@ function friendlyError(code) {
         if (!k || k.indexOf('hosa::') !== 0 || k.indexOf('::', 6) !== -1) continue;
         var d = null;
         try { d = JSON.parse(localStorage.getItem(k)); } catch (e) { continue; }
-        if (!d || !d.lastStudyDate) continue;
-        if (d.lastStudyDate > bestDate) { bestDate = d.lastStudyDate; best = k.slice(6); }
+        if (!d || !(d.lastStudyDate || (d.studied || []).length)) continue;
+        if (best === null || (d.lastStudyDate || '') > bestDate) { bestDate = d.lastStudyDate || ''; best = k.slice(6); }
       }
     } catch (e) {}
     return best;
