@@ -56,7 +56,7 @@
       "owners": {
         ".read": "auth != null",
         "$uid": {
-          ".write": "(auth != null && auth.token.email === 'tylerkim1215@gmail.com') || (auth != null && auth.uid === $uid && !data.parent().exists() && newData.val() === true && ((auth.token.email != null && root.child('chapters/' + $slug + '/contactEmail').isString() && auth.token.email.toLowerCase() === root.child('chapters/' + $slug + '/contactEmail').val().toLowerCase()) || (auth.token.email != null && root.child('analytics/chapters/' + $slug + '/contactEmail').isString() && auth.token.email.toLowerCase() === root.child('analytics/chapters/' + $slug + '/contactEmail').val().toLowerCase())))",
+          ".write": "(auth != null && auth.token.email === 'tylerkim1215@gmail.com') || (auth != null && auth.uid === $uid && !data.parent().exists() && newData.val() === true && ((auth.token.email != null && auth.token.email_verified === true && root.child('chapters/' + $slug + '/contactEmail').isString() && auth.token.email.toLowerCase() === root.child('chapters/' + $slug + '/contactEmail').val().toLowerCase()) || (auth.token.email != null && auth.token.email_verified === true && root.child('analytics/chapters/' + $slug + '/contactEmail').isString() && auth.token.email.toLowerCase() === root.child('analytics/chapters/' + $slug + '/contactEmail').val().toLowerCase())))",
           ".validate": "newData.isBoolean()"
         }
       },

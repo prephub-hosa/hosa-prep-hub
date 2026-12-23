@@ -44,7 +44,11 @@ await env.withSecurityRulesDisabled(async ctx => {
 
 /* ── Reviews ──────────────────────────────────────────────────── */
 await allow('a signed-in student writes their own review', set(ref(who.alice(), 'proof/reviews/alice'), review()));
-await allow('anyone, even signed out, can read reviews (it is the Wall of Wins)', get(ref(who.guest(), 'proof/reviews')));
+await allow('the author reads their own review', get(ref(who.alice(), 'proof/reviews/alice')));
+await allow('the admin reads every review', get(ref(who.admin(), 'proof/reviews')));
+await deny ('a visitor cannot list reviews', get(ref(who.guest(), 'proof/reviews')));
+await deny ('another student cannot read it', get(ref(who.bob(), 'proof/reviews/alice')));
+await allow('the signed-out "are the rules live?" check still works', get(ref(who.guest(), 'proof/reviews/_')));
 await deny ('signed out cannot write one', set(ref(who.guest(), 'proof/reviews/alice'), review()));
 await deny ('nobody writes a review as someone else', set(ref(who.bob(), 'proof/reviews/alice'), review()));
 await deny ('a student cannot approve their own review', set(ref(who.alice(), 'proof/reviews/alice'), review({ approved: true })));
@@ -75,7 +79,10 @@ await deny ('a sensible year', set(ref(who.alice(), 'proof/results/alice/r6'), r
 await deny ('no self-approval', set(ref(who.alice(), 'proof/results/alice/r7'), result({ approved: true })));
 await deny ('a sane id', set(ref(who.alice(), 'proof/results/alice/' + 'x'.repeat(41)), result()));
 await allow('the admin approves one', set(ref(who.admin(), 'proof/results/alice/r1/approved'), true));
-await allow('anyone reads results', get(ref(who.guest(), 'proof/results')));
+await allow('the author reads their own results', get(ref(who.alice(), 'proof/results/alice')));
+await allow('the admin reads every result', get(ref(who.admin(), 'proof/results')));
+await deny ('a visitor cannot list results', get(ref(who.guest(), 'proof/results')));
+await deny ('another student cannot read them', get(ref(who.bob(), 'proof/results/alice')));
 
 /* ── Chapter shout-outs ───────────────────────────────────────── */
 await allow('the chapter\'s founder posts a shout-out', set(ref(who.fran(), 'proof/chapters/haas'), shout()));

@@ -23,7 +23,9 @@ is_owner  = "(auth != null && root.child('chat/' + $slug + '/owners/' + auth.uid
 def email_matches(path):
     # Guarded: calling toLowerCase() on a missing value is an evaluation
     # error, and an error anywhere in a rule denies the whole write.
-    return ("(auth.token.email != null && root.child('%s/' + $slug + '/contactEmail').isString() && "
+    # email_verified: anyone can sign up with somebody else's address, so
+    # the address alone proves nothing until its owner clicks the link.
+    return ("(auth.token.email != null && auth.token.email_verified === true && root.child('%s/' + $slug + '/contactEmail').isString() && "
             "auth.token.email.toLowerCase() === root.child('%s/' + $slug + '/contactEmail').val().toLowerCase())"
             % (path, path))
 
@@ -90,7 +92,7 @@ rules = {
                     ".write": " || ".join([
                         is_admin,
                         # A founder claims an unclaimed chapter by signing in with
-                        # the email the chapter was registered under.
+                        # the (verified) email the chapter was registered under.
                         "(auth != null && auth.uid === $uid && !data.parent().exists() && newData.val() === true && (%s || %s))"
                         % (email_matches('chapters'), email_matches('analytics/chapters')),
                     ]),

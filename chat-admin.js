@@ -173,10 +173,17 @@
           h += '<div class="cd-owner"><strong>' + esc((byUid[id] || {}).name || (id === entry.founderUid && entry.founderName) || rec.contactName || id) + '</strong>'
              + '<button type="button" data-remove="' + esc(id) + '">Remove</button></div>';
         });
+      } else if (entry.founderUid) {
+        // Never linked automatically: the match rests on an email or a name
+        // the account typed in, and anyone can type someone else's.
+        h += '<div class="cd-muted">The account <strong>' + esc(entry.founderName || entry.founderUid) + '</strong> matches who registered this chapter'
+           + (rec.contactEmail ? ' (<code>' + esc(rec.contactEmail) + '</code>)' : '')
+           + '. The match is not proof, so check it is really them first. They can also link themselves by verifying their email from the chapter chat.'
+           + '<div style="margin-top:6px"><button type="button" class="primary" data-link>Make them founder</button></div></div>';
       } else {
         h += '<div class="cd-muted">' + (rec.contactName ? esc(rec.contactName) + ' registered this chapter but has' : 'The founder has')
            + ' no account on the site yet'
-           + (rec.contactEmail ? ' under <code>' + esc(rec.contactEmail) + '</code>. They are linked automatically the moment they sign up with it' : '')
+           + (rec.contactEmail ? ' under <code>' + esc(rec.contactEmail) + '</code>. They are linked once they sign up with it and verify it' : '')
            + '. You can also make a member founder below.</div>';
       }
       var others = entry.members.filter(function (m) { return ids.indexOf(m.uid) === -1; });
@@ -201,6 +208,10 @@
           // so the automatic founder link below does not hand it straight back.
           ownersRef.child(id).set(false).catch(function (e) { alert('Could not remove: ' + (e && e.message)); });
         });
+      });
+      var link = founder.querySelector('[data-link]');
+      if (link) link.addEventListener('click', function () {
+        ownersRef.child(entry.founderUid).set(true).catch(function (e) { alert('Could not assign: ' + (e && e.message)); });
       });
       var assign = founder.querySelector('[data-assign]');
       if (assign) assign.addEventListener('click', function () {
@@ -256,23 +267,6 @@
       return n;
     }
 
-    // Every chapter should have a founder. Where the registrant has an account
-    // and nobody holds the role yet, give it to them. Only the admin can make
-    // this write, so it happens whenever this page is open.
-    var tried = {};
-    function linkFounders() {
-      Object.keys(dir).forEach(function (slug) {
-        var d = dir[slug], owners = ((chat[slug] || {}).owners) || {};
-        if (!d.founderUid || tried[slug]) return;
-        if (Object.keys(owners).some(function (k) { return owners[k] === true; })) return;
-        if (owners[d.founderUid] === false) return;   // you removed them on purpose
-        tried[slug] = true;
-        db().ref('chat/' + slug + '/owners/' + d.founderUid).set(true).catch(function (e) {
-          console.warn('[chat-admin] could not link founder for ' + slug + ':', e && e.message);
-        });
-      });
-    }
-
     function render() {
       if (denied) {
         host.innerHTML = '<div class="ci-banner"><strong>Chat is built but switched off.</strong> '
@@ -299,8 +293,10 @@
         var owners = ((chat[slug] || {}).owners) || {};
         var hasFounder = Object.keys(owners).some(function (k) { return owners[k] === true; });
         var tag = hasFounder ? '<span class="ci-tag ok">Founder linked</span>'
+          : d.founderUid
+            ? '<span class="ci-tag none">Founder to confirm</span>'
           : (d.record && d.record.contactName)
-            ? '<span class="ci-tag none" title="Linked automatically once they sign up">' + esc(d.record.contactName) + ' hasn\u2019t signed up</span>'
+            ? '<span class="ci-tag none" title="Linked once they sign up and verify their email">' + esc(d.record.contactName) + ' hasn\u2019t signed up</span>'
             : '<span class="ci-tag none">No founder yet</span>';
         h += '<button type="button" class="ci-row" data-slug="' + esc(slug) + '" data-thread="' + (l ? l.thread : 'team') + '">'
            + '<div class="ci-main"><div class="ci-name">' + (unread(slug) ? '<span class="ci-dot" aria-label="' + unread(slug) + ' unread">' + (unread(slug) > 99 ? '99+' : unread(slug)) + '</span>' : '')
@@ -323,7 +319,7 @@
 
     loadDirectory().then(function (d) {
       dir = d;
-      db().ref('chat').on('value', function (s) { chat = s.val() || {}; denied = false; linkFounders(); render(); },
+      db().ref('chat').on('value', function (s) { chat = s.val() || {}; denied = false; render(); },
         function () { denied = true; render(); });
     }, function () { host.innerHTML = '<p class="empty">Could not load chapters.</p>'; });
   }

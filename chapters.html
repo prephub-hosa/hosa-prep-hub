@@ -360,11 +360,11 @@
   <div class="card" id="form-card">
     <div class="fg">
       <label class="lbl" for="ch-school">School<span class="req">*</span></label>
-      <input id="ch-school" class="inp" type="text" placeholder="Diamond Bar High School" autocomplete="organization">
+      <input id="ch-school" class="inp" type="text" placeholder="Diamond Bar High School" maxlength="120" autocomplete="organization">
     </div>
     <div class="fg">
       <label class="lbl" for="ch-name">Chapter name <span style="font-variant:normal;letter-spacing:0;opacity:.6;">(if different)</span></label>
-      <input id="ch-name" class="inp" type="text" placeholder="Diamond Bar HOSA">
+      <input id="ch-name" class="inp" type="text" placeholder="Diamond Bar HOSA" maxlength="120">
     </div>
     <div class="fg">
       <label class="lbl" for="ch-state">State<span class="req">*</span></label>
@@ -372,7 +372,7 @@
     </div>
     <div class="fg">
       <label class="lbl" for="ch-contact">Your name<span class="req">*</span></label>
-      <input id="ch-contact" class="inp" type="text" placeholder="Jordan Ramirez" autocomplete="name">
+      <input id="ch-contact" class="inp" type="text" placeholder="Jordan Ramirez" maxlength="120" autocomplete="name">
     </div>
     <div class="fg">
       <label class="lbl" for="ch-role">Your role<span class="req">*</span></label>
@@ -770,6 +770,13 @@
             .then(done)
             .catch(function(e2){
               console.warn('[chapters] fallback failed:', e2 && e2.message);
+              // The rules refuse a second registration, so nobody can replace
+              // a founder's details. Show the links, but claim nothing.
+              if (/permission/i.test(String(e2 && (e2.code || e2.message)))) {
+                btn.disabled = false; btn.textContent = 'Create our chapter link \u2192';
+                showChapter(slug, name, true);
+                return;
+              }
               done();   // still hand them the link; it works regardless
             });
         });

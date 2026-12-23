@@ -1,7 +1,8 @@
   "proof": {
     "reviews": {
-      ".read": true,
+      ".read": "(auth != null && auth.token.email === 'tylerkim1215@gmail.com')",
       "$uid": {
+        ".read": "$uid === '_' || (auth != null && auth.uid === $uid) || (auth != null && auth.token.email === 'tylerkim1215@gmail.com')",
         ".write": "(auth != null && auth.uid === $uid) || (auth != null && auth.token.email === 'tylerkim1215@gmail.com')",
         ".validate": "(!newData.exists() || newData.hasChildren(['stars', 'text', 'name', 'ts'])) && (!newData.exists() || (auth != null && auth.token.email === 'tylerkim1215@gmail.com') || (newData.child('ts').val() === now && !newData.child('approved').exists()))",
         "name": {
@@ -34,8 +35,9 @@
       }
     },
     "results": {
-      ".read": true,
+      ".read": "(auth != null && auth.token.email === 'tylerkim1215@gmail.com')",
       "$uid": {
+        ".read": "$uid === '_' || (auth != null && auth.uid === $uid) || (auth != null && auth.token.email === 'tylerkim1215@gmail.com')",
         "$rid": {
           ".write": "(auth != null && auth.uid === $uid) || (auth != null && auth.token.email === 'tylerkim1215@gmail.com')",
           ".validate": "(!newData.exists() || newData.hasChildren(['level', 'event', 'place', 'year', 'name', 'ts'])) && (!newData.exists() || (auth != null && auth.token.email === 'tylerkim1215@gmail.com') || (newData.child('ts').val() === now && !newData.child('approved').exists())) && $rid.matches(/^[A-Za-z0-9_-]{1,40}$/)",

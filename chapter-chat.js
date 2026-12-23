@@ -120,17 +120,26 @@
 
   /**
    * A founder claims an unclaimed chapter by signing in with the email it
-   * was registered under. The database rules make that comparison — this
+   * was registered under, once that email is verified — anyone can sign up
+   * with somebody else's address, so an unverified one proves nothing. The database rules make that comparison — this
    * page never reads anyone's contact email to check it. So we simply ask,
    * once per chapter per session, and the rules say yes or no.
    */
   function tryClaim(u, slug, known) {
     if (!u.email) return Promise.resolve(false);
     if (known && Object.keys(known).length) return Promise.resolve(known[u.uid] === true);
-    var flag = 'hosa-chat-claimed-' + slug;
-    try { if (sessionStorage.getItem(flag)) return Promise.resolve(false); sessionStorage.setItem(flag, '1'); } catch (e) {}
-    return db().ref('chat/' + slug + '/owners/' + u.uid).set(true)
-      .then(function () { return true; }, function () { return false; });
+    // The link in the email is opened in another tab, so ask Firebase again
+    // rather than trusting what this page knew when it loaded.
+    var fresh = u.emailVerified ? Promise.resolve() : u.reload();
+    return fresh.then(function () {
+      if (!u.emailVerified) return false;
+      var flag = 'hosa-chat-claimed-' + slug;
+      try { if (sessionStorage.getItem(flag)) return false; sessionStorage.setItem(flag, '1'); } catch (e) {}
+      // The rules read the token, and an old token still says "unverified".
+      return u.getIdToken(true).then(function () {
+        return db().ref('chat/' + slug + '/owners/' + u.uid).set(true);
+      }).then(function () { return true; });
+    }).catch(function () { return false; });
   }
 
   /* ── A thread ───────────────────────────────────────────────────── */
@@ -197,6 +206,7 @@
     '.hc-del{border:0;background:none;color:var(--ink-faint,#999);cursor:pointer;font-size:11px;padding:0 2px}',
     '.hc-del:hover{color:var(--error,#dc2626)}',
     '.hc-note{padding:6px 12px 0;font-size:11.5px;color:var(--ink-soft,#666)}',
+    '.hc-note:empty{display:none}',
     '.hc-form{display:flex;gap:8px;align-items:flex-end;padding:8px 12px 12px}',
     '.hc-input{flex:1;resize:none;border:1px solid var(--rule-strong,rgba(0,0,0,.15));border-radius:12px;padding:9px 11px;font:14px Inter,system-ui,sans-serif;background:var(--bg,#fff);color:var(--ink,#1a1a1a);max-height:120px;min-height:40px}',
     '.hc-input:focus{outline:none;border-color:var(--accent,#c2182b);box-shadow:0 0 0 3px var(--accent-soft,rgba(239,68,68,.12))}',
@@ -348,6 +358,7 @@
     list.setAttribute('role', 'log');
     list.setAttribute('aria-live', 'polite');
     var note = el('div', 'hc-note');
+    var verify = el('div', 'hc-note');
     var err = el('div', 'hc-err');
     var count = el('div', 'hc-count');
     var form = el('form', 'hc-form');
@@ -363,6 +374,7 @@
     panel.appendChild(tabs);
     panel.appendChild(list);
     panel.appendChild(note);
+    panel.appendChild(verify);
     panel.appendChild(count);
     panel.appendChild(err);
     panel.appendChild(form);
@@ -380,6 +392,24 @@
         g.appendChild(b);
       }
       list.appendChild(g);
+    }
+
+    /** Under the chat of a chapter nobody runs yet: how its founder, signed
+        in with an unverified email, gets the role. */
+    function offerVerify(u) {
+      var b = el('button', null, 'Did you register this chapter? Verify your email to become its founder.');
+      b.type = 'button';
+      b.style.cssText = 'display:block;margin:4px 0 0;padding:0;border:0;background:none;font:inherit;text-align:left;text-decoration:underline;color:inherit;cursor:pointer';
+      b.addEventListener('click', function () {
+        b.disabled = true;
+        u.sendEmailVerification().then(function () {
+          b.textContent = 'Sent to ' + u.email + '. Open the link in it, then reload this page.';
+        }, function () {
+          b.disabled = false;
+          b.textContent = 'Could not send the email. Wait a minute, then click to try again.';
+        });
+      });
+      verify.appendChild(b);
     }
 
     function canDelete(m) {
@@ -525,6 +555,7 @@
     function start(u) {
       if (state.thread) { state.thread.stop(); state.thread = null; }
       state.user = u;
+      verify.innerHTML = '';
       if (!u) {
         if (opts.onSignIn) gate('Sign in to chat with ' + chapterName + '.', 'Sign in', opts.onSignIn);
         else gate('Sign in to chat with ' + chapterName + '.');
@@ -546,6 +577,9 @@
           state.owner = !!isOwner || !!(known && known[u.uid] === true);
           tabs.style.display = '';
           form.style.display = '';
+          // Same test as the rules: any entry, even a removed founder, ends self-claiming.
+          var claimed = Object.keys(known || {}).length > 0;
+          if (!state.admin && !state.owner && !claimed && u.email && !u.emailVerified) offerVerify(u);
           buildTabs();
           open(state.threads[opts.startThread === 'team' && state.threads[1] ? 1 : 0]);
         });

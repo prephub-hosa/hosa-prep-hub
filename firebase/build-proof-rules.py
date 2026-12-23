@@ -49,6 +49,11 @@ common = {
     "$other":      {".validate": False},
 }
 
+# Reviews and results are read back only by their author and the admin, so
+# "not public" means it. "_" is an empty slot the Rewards tab reads while
+# signed out, to find out whether these rules are live.
+own_read = "$uid === '_' || (auth != null && auth.uid === $uid) || " + is_admin
+
 review = authored(['stars', 'text', 'name', 'ts'], "auth != null && auth.uid === $uid")
 review.update(common)
 review.update({
@@ -76,12 +81,13 @@ shout.update({
 rules = {
     "proof": {
         "reviews": {
-            ".read": True,
-            "$uid": review,
+            ".read": is_admin,
+            "$uid": dict({".read": own_read}, **review),
         },
         "results": {
-            ".read": True,
+            ".read": is_admin,
             "$uid": {
+                ".read": own_read,
                 "$rid": dict(result, **{".validate": result[".validate"] + " && $rid.matches(/^[A-Za-z0-9_-]{1,40}$/)"}),
             },
         },
