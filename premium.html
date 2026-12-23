@@ -11,7 +11,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Premium — HOSA Prep Hub</title>
-<meta name="description" content="Timed mock exams, a daily plan to your competition date, and drills built from your mistakes. The rest of the site stays free.">
+<meta name="description" content="Timed mock exams, a daily plan to your competition date, and drills built from your mistakes. Studying all 91 events stays free.">
 <script>try{var t=localStorage.getItem('hosa-theme');if(t!=='dark')document.documentElement.setAttribute('data-theme',t||'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -97,6 +97,11 @@
   .price small { font-size: 15px; color: var(--ink-soft); }
   .agree { display: flex; gap: 10px; font-size: 14px; color: var(--ink-soft); margin: 16px 0; align-items: flex-start; }
   .agree input { width: 19px; height: 19px; margin: 2px 0 0; flex: none; accent-color: var(--accent); }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .cmp th, .cmp td { text-align: left; padding: 11px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .cmp thead th { font-size: 14px; color: var(--ink-soft); }
+  .cmp tbody th { font-weight: 400; }
+  .cmp td:last-child { font-weight: 600; }
   .free { font-size: 14.5px; color: var(--ink-soft); padding-left: 19px; }
   .note { background: var(--bg-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 8px; padding: 13px 16px; font-size: 14.5px; margin: 18px 0; }
   .nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 26px; }
@@ -139,12 +144,12 @@
   <section class="hero" id="hero">
     <div class="kicker">Premium</div>
     <h1>Practice like it&rsquo;s <em>competition day</em>.</h1>
-    <p class="lede">Timed mock exams, a daily plan to your competition date, and drills built from what you got wrong. Everything that&rsquo;s free on HOSA Prep Hub stays free.</p>
+    <p class="lede">Timed mock exams, a daily plan to your competition date, and drills built from what you got wrong. You can still study all 91 events for free.</p>
   </section>
   <div id="app" aria-live="polite"><p class="sub">Loading&hellip;</p></div>
   <div class="foot">
     HOSA Prep Hub is a student-built study tool. It is not affiliated with or endorsed by HOSA&ndash;Future Health Professionals. Practice questions are original and are not real HOSA test questions.
-    &nbsp;<a href="legal.html#terms">Terms</a> &middot; <a href="legal.html#refunds">Refunds</a> &middot; <a href="legal.html#privacy">Privacy</a>
+    &nbsp;<a href="legal.html#terms">Terms</a> &middot; <a href="legal.html#refunds">Refunds</a> &middot; <a href="legal.html#privacy">Privacy</a> &middot; <a href="legal.html#contact">Contact</a>
   </div>
 </main>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
