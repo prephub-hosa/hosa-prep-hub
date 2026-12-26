@@ -139,11 +139,6 @@
   <h1>✢ Admin Dashboard <button class="signout" id="signout-btn">Sign out</button></h1>
   <p class="subtitle" id="admin-email-label"></p>
 
-  <section id="section-premium">
-    <h2>Premium <span class="badge" id="premium-count">0</span></h2>
-    <div id="premium-body"><p class="empty">Loading…</p></div>
-  </section>
-
   <section id="section-impact">
     <h2>Impact <span class="badge">proof</span></h2>
     <p style="font-size:13px;color:#666;margin:0 0 4px;">Retention, learning gains, chapters and student voices — the numbers that show the site works. Ready to copy into an application.</p>
@@ -255,7 +250,6 @@
 <script src="chapter-chat.js"></script>
 <script src="chat-admin.js"></script>
 <script src="impact-admin.js"></script>
-<script src="premium-admin.js"></script>
 <script>try{window.HosaChapterLink.rescueMisdirectedJoin();}catch(e){}</script>
 <script src="pwa.js" defer></script>
 <script>
@@ -1071,7 +1065,6 @@ auth.onAuthStateChanged(function(user) {
   loadFeedback();
   loadSignups();
   loadChapters();
-  if (window.HosaPremiumAdmin) window.HosaPremiumAdmin.mount(document.getElementById('premium-body'), document.getElementById('premium-count'));
   if (window.HosaImpact) window.HosaImpact.mount(document.getElementById('impact-root'));
   if (window.HosaChatAdmin) {
     window.HosaChatAdmin.mountInbox(document.getElementById('chat-inbox'), document.getElementById('chat-count'));

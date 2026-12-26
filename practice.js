@@ -1,31 +1,31 @@
 /* ═════════════════════════════════════════════════════════════════
-   Premium: dashboard, mock exams, weak spots, mistakes, plan. Listen and
-   the study guide are in premium-tools.js.
+   Mock exams: dashboard, exams, weak spots, mistakes, plan. Listen and
+   the study guide are in practice-tools.js. Free for everyone, with or
+   without an account.
 
-   Whether someone has Premium is decided by the database, not here: the
-   paid questions only come back for an account that has paid. Editing
-   this file in a browser shows the screens, not the questions.
+   Exam-style questions are in questions/<event>.json, and how many each
+   event has in questions/index.json. Every other question is built from
+   the event's own terms.
 
-   The price comes from /api/config. Where that does not answer (the old
-   host, or before payments are set up) nothing is offered for sale, and
-   the free sample exams still work.
-
-   Kept under users/<uid>/premium: results, missed, seen, plan, done, focus.
+   What a student does here (results, missed, seen, plan, done, focus) is
+   kept under users/<uid>/premium, a name left from when this was a paid
+   feature, so nobody lost their results. Without an account it stays in
+   this browser and moves to the account when they sign in.
    ═════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
-  var app = document.getElementById('app'), hero = document.getElementById('hero');
+  var app = document.getElementById('app');
   var EVENTS = window.HOSA_EVENTS || {}, TOTAL = window.TOTAL_TERMS || {};
   var SECONDS_EACH = 72;                     // 50 questions in 60 minutes
   var FROM_BANK = { 10: 8, 25: 15, 50: 20 }; // exam-style questions in a mixed paper of each length
-  var FULL = 50, DAY = 86400000;
-  var S = { user: null, until: 0, cfg: null, index: {}, samples: {}, mine: {}, known: {}, view: 'home', loaded: false };
-  var stopWatch = null, timer = null, hush = null, keys = null;
+  var FULL = 50, DAY = 86400000, LOCAL = 'hosa-practice';
+  var S = { user: null, index: {}, mine: {}, known: {}, view: 'home' };
+  var timer = null, hush = null, keys = null;
 
+  function json(p) { return fetch(p).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function db(p) { return firebase.database().ref(p); }
   function mine(p) { return 'users/' + S.user.uid + '/premium' + (p ? '/' + p : ''); }
-  function paid() { return S.until > Date.now(); }
   function nameOf(slug) { return EVENTS[slug] || slug.replace(/-/g, ' '); }
   function param(k) { return new URLSearchParams(location.search).get(k); }
   function count(n, one) { return n + ' ' + one + (n === 1 ? '' : 's'); }
@@ -40,7 +40,6 @@
     for (var i = 0; i < s.length; i++) { h = (h * 33 ^ s.charCodeAt(i)) >>> 0; g = (g * 31 + s.charCodeAt(i)) >>> 0; }
     return h.toString(36) + g.toString(36);
   }
-  function money(c) { return '$' + (c / 100).toFixed(2); }
   function dayKey(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function on(sel, ev, fn) { app.querySelectorAll(sel).forEach(function (el) { el.addEventListener(ev, fn); }); }
   function options(slugs, picked) {
@@ -123,7 +122,10 @@
   }
   /** kind: 'mix', 'bank' (exam-style only) or 'weak' (your lowest topics). */
   function buildMock(slug, n, kind) {
-    var bank = S.index[slug] ? db('bank/' + slug).get().then(function (s) { return s.val() || {}; }) : Promise.resolve({});
+    var bank = !S.index[slug] ? Promise.resolve({}) : json('questions/' + slug + '.json').catch(function (e) {
+      if (kind === 'bank') throw e;
+      return {};          // the rest of the paper can still be built from terms
+    });
     return Promise.all([bank, deck(slug)]).then(function (r) {
       var seen = ((S.mine.seen || {})[slug]) || {}, topic = topicNamer(r[1], r[0]);
       // Questions you have not had yet come first, so papers differ.
@@ -162,6 +164,11 @@
   function missedCount(slug) { return Object.keys((S.mine.missed || {})[slug] || {}).length; }
   function mastered(slug) {
     if (S.known[slug]) return Promise.resolve(S.known[slug]);
+    if (!S.user) {
+      var here = {};
+      try { (JSON.parse(localStorage.getItem('hosa::' + slug)).mastered || []).forEach(function (t) { here[t] = true; }); } catch (e) {}
+      return Promise.resolve(here);
+    }
     return db('users/' + S.user.uid + '/progress/' + slug + '/mastered').get().then(function (s) {
       // Saved as a list of terms.
       var v = s.val() || {}, known = {};
@@ -182,8 +189,8 @@
   }
   function setFocus(slug) {
     S.mine.focus = slug;
-    if (param('event')) history.replaceState(null, '', 'premium.html');
-    db(mine('focus')).set(slug).catch(function () {});
+    if (param('event')) history.replaceState(null, '', 'practice.html');
+    save({ focus: slug }).catch(function () {});
   }
 
   /* ── Pieces ─────────────────────────────────────────────────────── */
@@ -232,7 +239,6 @@
     var qs = opts.questions.map(function (q) { return { q: q, order: shuffle([0, 1, 2, 3]), pick: null, out: {}, flag: false, ms: 0 }; });
     var at = 0, begun = Date.now(), shown = begun, ends = opts.timed ? begun + qs.length * SECONDS_EACH * 1000 : 0, over = false;
     clean();
-    hero.hidden = true;
     document.body.classList.add('in-exam');
     leaving = function () { return !over && qs.some(function (x) { return x.pick !== null; }); };
     function blank() { return qs.filter(function (y) { return y.pick === null; }).length; }
@@ -302,8 +308,8 @@
         + (right < qs.length && list.length > 1 ? 'Weakest topic: <strong style="color:#fff">' + esc(list[0].name) + '</strong>.' : '') + '</p></div></div>'
         + '<div class="minis"><div class="pane"><b>' + Math.round(secs / qs.length) + ' sec</b><p>average per question</p></div><div class="pane"><b>' + Math.round(slow.ms / 1000) + ' sec</b><p>slowest: question ' + (qs.indexOf(slow) + 1) + '</p></div><div class="pane"><b>' + (qs.length - right) + '</b><p>to review</p></div></div></div></section>'
         + '<div class="wrap" id="body"><div id="extra">' + extra + '</div>'
-        + '<div class="row noprint" style="margin:22px 0"><button class="btn small" id="back">Back to Premium</button>'
-        + (paid() && right < qs.length && !opts.drill ? '<button class="btn ghost small" id="again">Drill my mistakes</button>' : '') + '<button class="btn ghost small" id="print">Print this report</button></div>'
+        + '<div class="row noprint" style="margin:22px 0"><button class="btn small" id="back">Back to dashboard</button>'
+        + (right < qs.length && !opts.drill ? '<button class="btn ghost small" id="again">Drill my mistakes</button>' : '') + '<button class="btn ghost small" id="print">Print this report</button></div>'
         + '<div class="card"><h3>By topic, weakest first</h3>' + bars(list) + '</div>'
         + '<h2>Every answer, explained</h2><div class="seg noprint" role="radiogroup" aria-label="Show">'
         + [['', 'All'], ['miss', 'Missed'], ['flag', 'Flagged']].map(function (f, i) { return '<label><input type="radio" name="rf" value="' + f[0] + '"' + (i ? '' : ' checked') + '><span>' + f[1] + '</span></label>'; }).join('') + '</div><p class="hint" id="none" hidden>Nothing here.</p><div style="margin-top:18px">'
@@ -315,7 +321,6 @@
           }).join('') + '</div></div>';
       on('#back', 'click', function () { go('home'); });
       on('#again', 'click', function () { go('mistakes'); });
-      on('#up', 'click', function (e) { e.preventDefault(); history.replaceState(null, '', '#buy-box'); render(); });
       on('#print', 'click', function () { window.print(); });
       on('input[name=rf]', 'change', function () {
         var f = this.value, n = 0;
@@ -333,16 +338,6 @@
     if (keys && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(SELECT|TEXTAREA)$/.test(e.target.tagName) && !(e.target.tagName === 'INPUT' && e.target.type !== 'radio')) keys(e);
   });
 
-  function startSample(slug) {
-    run({ slug: slug, title: nameOf(slug) + ' sample', questions: shuffle(S.samples[slug]), timed: true,
-          onDone: function (qs, right, list) {
-            if (paid()) return '';
-            return '<div class="note"><strong>' + (right < qs.length ? 'Your weakest topic here was ' + esc(list[0].name) + '.' : 'Perfect score.') + '</strong> Premium '
-              + (S.index[slug] ? 'has ' + S.index[slug] + ' more questions like these for ' + esc(nameOf(slug)) + ', ' : 'runs exams of up to ' + FULL + ' questions, ')
-              + 'remembers what you miss, and drills it with you. <a href="premium.html#buy-box" id="up">See Premium</a></div>';
-          } });
-  }
-
   /** Remember results, and keep every miss for review until it is right twice. */
   function saveMock(slug, kind) {
     return function (qs, right, list, secs) {
@@ -351,120 +346,58 @@
         if (x.q.id) up['seen/' + slug + '/' + x.q.id] = (seen[x.q.id] || 0) + 1;
         if (x.pick !== 0) up['missed/' + slug + '/' + hash(x.q.q)] = { q: x.q.q, o: x.q.o, c: x.q.c, w: x.q.w || '', ok: 0 };
       });
-      up['results/' + db(mine('results')).push().key] = { slug: slug, right: right, total: qs.length, ts: Date.now(), secs: secs, kind: kind, cats: list.map(function (c) { return [c.name, c.right, c.total]; }) };
+      up['results/' + db('results').push().key] = { slug: slug, right: right, total: qs.length, ts: Date.now(), secs: secs, kind: kind, cats: list.map(function (c) { return [c.name, c.right, c.total]; }) };
       up.focus = slug;
       write(up);
       return right < qs.length ? '<div class="note">Your misses are saved in <strong>Mistakes</strong>. Get one right twice there and it drops off.</div>' : '';
     };
   }
+  /** Changes by path, null to remove, to the account or to this browser. */
+  function save(up) {
+    if (S.user) return db(mine()).update(up).then(function () { return loadMine().catch(function () {}); });
+    Object.keys(up).forEach(function (p) { put(S.mine, p.split('/'), up[p]); });
+    try { localStorage.setItem(LOCAL, JSON.stringify(S.mine)); } catch (e) { return Promise.reject(e); }
+    return Promise.resolve();
+  }
+  /** Like the database, leaves no empty branch behind. */
+  function put(o, path, v) {
+    if (path.length > 1) {
+      var next = o[path[0]] || (o[path[0]] = {});
+      put(next, path.slice(1), v);
+      if (!Object.keys(next).length) delete o[path[0]];
+    } else if (v === null) delete o[path[0]];
+    else o[path[0]] = v;
+  }
   function write(up) {
-    return db(mine()).update(up).then(loadMine).catch(function () {
+    return save(up).catch(function () {
       var el = document.getElementById('extra');
-      if (el) el.innerHTML = '<div class="note">Couldn’t save this result. Check your connection.</div>';
+      if (el) el.innerHTML = '<div class="note">Couldn’t save this result. ' + (S.user ? 'Check your connection.' : 'Your browser’s storage is full or turned off.') + '</div>';
     });
   }
+  function local() { try { return JSON.parse(localStorage.getItem(LOCAL)) || {}; } catch (e) { return {}; } }
   function loadMine() {
-    if (!S.user) { S.mine = {}; return Promise.resolve(); }
-    return db(mine()).get().then(function (s) { S.mine = s.val() || {}; }, function () {});
+    if (!S.user) { S.mine = local(); return Promise.resolve(); }
+    var u = S.user;
+    return db(mine()).get().then(function (s) { if (S.user === u) S.mine = s.val() || {}; });
+  }
+  /** What they did before signing in joins their account. */
+  function bringOver() {
+    var old = local(), up = {};
+    ['results', 'done'].forEach(function (k) { Object.keys(old[k] || {}).forEach(function (id) { up[k + '/' + id] = old[k][id]; }); });
+    ['missed', 'seen'].forEach(function (k) {
+      Object.keys(old[k] || {}).forEach(function (slug) { Object.keys(old[k][slug]).forEach(function (id) { up[k + '/' + slug + '/' + id] = old[k][slug][id]; }); });
+    });
+    ['plan', 'focus'].forEach(function (k) { if (old[k] && !S.mine[k]) up[k] = old[k]; });
+    if (!Object.keys(up).length) return Promise.resolve();
+    return save(up).then(function () { localStorage.removeItem(LOCAL); });
   }
 
   /* ── Screens ────────────────────────────────────────────────────── */
 
-  function sampleCard() {
-    var slugs = Object.keys(S.samples);
-    if (!slugs.length) return '';
-    return '<h2 id="sample">Try a sample exam</h2><p class="sub">Free, no account needed. It’s the same exam screen and score report that Premium uses.</p>'
-      + '<div class="card row" style="align-items:flex-end"><div class="fg" style="margin:0"><label class="lbl" for="s-ev">Event</label><select class="inp" id="s-ev">' + options(slugs, param('event')) + '</select></div>'
-      + '<button class="btn" id="s-go">Start sample</button></div>';
-  }
-  function wireSample() {
-    // The heading is drawn after the page loads, so the browser can't jump to it.
-    var to = /^#(sample|buy-box)$/.test(location.hash) && document.querySelector(location.hash);
-    if (to) to.scrollIntoView({ behavior: 'instant' });
-    on('#s-go', 'click', function () { startSample(document.getElementById('s-ev').value); });
-  }
-
-  function tile(wide, show, title, text) { return '<div class="tile' + (wide ? ' wide' : '') + '"><div class="show" aria-hidden="true">' + show + '</div><h3>' + title + '</h3><p>' + text + '</p></div>'; }
-  function sales() {
-    hero.hidden = false;
-    var banked = Object.keys(S.index), n = banked.reduce(function (a, s) { return a + (+S.index[s] || 0); }, 0), all = Object.keys(EVENTS).length;
-    var onSale = S.cfg && S.cfg.payments && n > 0, map = '';
-    document.getElementById('hero-buy').hidden = !S.cfg;
-    document.querySelector('[data-price]').textContent = S.cfg ? ', ' + money(S.cfg.priceCents) : '';
-    for (var i = 0; i < 20; i++) map += '<i class="' + (i < 11 ? 'd' : i === 13 ? 'f' : '') + '"></i>';
-    var h = '<section class="facts"><div class="fact"><b>' + all + '</b><span>events with mock exams</span></div>'
-      + (n ? '<div class="fact"><b>' + n + '</b><span>exam-style questions</span></div>' : '<div class="fact"><b>' + FULL + '</b><span>questions in a full exam</span></div>')
-      + '<div class="fact"><b>100%</b><span>of answers explained</span></div><div class="fact"><b>' + (S.cfg ? money(S.cfg.priceCents) : 'Once') + '</b><span>' + (S.cfg ? 'once, plus tax' : 'not a subscription') + '</span></div></section><div class="wrap">';
-    if (param('cancelled')) h += '<div class="note">Checkout was cancelled. You weren’t charged.</div>';
-    h += '<h2>What you get</h2><p class="sub">Free is for learning the terms. Premium is for finding out if you’re ready, and fixing what isn’t.</p><div class="tiles">'
-      + tile(1, '<div class="dots">' + map + '</div>', 'Mock exams for all ' + all + ' events', 'Up to ' + FULL + ' questions against the clock. Flag questions, rule out answers and jump around, then see your pace and your score by topic. Events with fewer terms get shorter exams.')
-      + tile(1, '<div class="line"><span>Suffixes</span><b class="n">45%</b></div><div class="line"><span>Suffixes, after two drills</span><b>80%</b></div>', 'Weak spot drills', 'One tap builds a drill from your lowest topics and the questions you missed. This is an example.')
-      + tile(0, '<div class="line"><span>Which suffix means softening?</span></div><div class="line"><span>-malacia</span><b>Correct</b></div>', n ? n + ' exam-style questions' : 'Exam-style questions', (n ? 'Written for ' + esc(banked.map(nameOf).join(', ')) + '. ' : '') + 'Every answer says why.')
-      + tile(0, '<div class="line"><span>Missed</span><b class="n">Try again</b></div><div class="line"><span>Right twice</span><b>Fixed</b></div>', 'Mistakes list', 'Everything you get wrong is saved until you get it right twice.')
-      + tile(0, '<div class="line"><span>Learn 6 new terms</span><b>Done</b></div><div class="line"><span>Take a mock exam</span></div>', 'Competition plan', 'Enter your date and get a daily to-do list that adjusts as you go.')
-      + tile(0, '<div class="wave">' + [40, 75, 100, 55, 85, 35, 65, 95, 50, 80, 45, 70, 30, 60, 90, 40].map(function (v) { return '<i style="height:' + v + '%"></i>'; }).join('') + '</div>', 'Listen mode', 'Hear each term, say the answer, then hear if you were right. Good for the bus.')
-      + tile(0, '<div class="line"><span>Study guide</span><b>PDF</b></div><div class="line"><span>Only what I haven’t mastered</span></div>', 'Printable study guides', 'Any event on paper, sorted by topic. Leave out what you already know.')
-      + tile(0, '<div class="line"><span>Timed tests</span><b>Unlimited</b></div><div class="line"><span>Study sets</span><b>Unlimited</b></div>', 'No limits on the site', 'Unlimited timed tests and study sets, plus cram mode and bookmark cheat sheets.')
-      + '</div>';
-    if (S.cfg) {
-      h += '<section class="band buybox" id="buy-box"><div><h2>Everything above, for one payment.</h2><ul class="ticks"><li>Works through ' + esc(S.cfg.untilLabel) + ', the whole season</li><li>Full refund within ' + S.cfg.refundDays + ' days if it isn’t for you</li><li>Works on any device you sign in on</li><li>It never renews</li></ul></div><div class="till">'
-        + (S.cfg.test ? '<div class="note" style="margin-top:0">Test mode: no real money is taken.</div>' : '')
-        + '<div class="price">' + money(S.cfg.priceCents) + ' <small>once, plus tax. No subscription.</small></div>'
-        + (!onSale ? '<p><strong>Opening soon.</strong> Until then, nothing on the site is limited.</p>' : S.user
-          ? '<label class="agree"><input type="checkbox" id="agree"><span>I agree to the <a href="legal.html#terms" target="_blank" rel="noopener">terms</a>, and I’m 18 or older or have a parent or guardian’s permission to pay.</span></label>'
-            + '<button class="btn gold" id="buy" disabled>Get Premium</button><p>You’ll see any tax on Stripe’s secure page before you pay. It says “Sold through Link”, which is Stripe’s own checkout. Premium goes to ' + esc(S.user.email) + '.</p>'
-          : '<button class="btn gold" id="signin" style="margin-top:20px">Sign in to get Premium</button><p>Premium is tied to your free account, so it works on any device.</p>')
-        + '<div class="err" id="buy-err" role="alert"></div></div></section>';
-    } else h += '<div class="note" id="buy-box">Premium isn’t on sale yet. You can try the sample exams now.</div>';
-    h += '<h2>Free and Premium</h2><table class="cmp"><thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead><tbody>'
-      + [['Flashcards and quizzes for all ' + all + ' events', 'Yes', 'Yes'],
-         ['XP, streaks, leaderboard and chapters', 'Yes', 'Yes'],
-         ['Timed tests', '1 a week', 'Unlimited'],
-         ['Your own study sets', '1', 'Unlimited'],
-         ['Full mock exams, explained', 'Samples', 'All ' + all + ' events'],
-         ['Score by topic, trend and readiness', 'No', 'Yes'],
-         ['Weak spot drills and mistakes list', 'No', 'Yes'],
-         ['Daily plan to your competition', 'No', 'Yes'],
-         ['Listen mode and printable study guides', 'No', 'Yes'],
-         ['Cram mode and bookmark cheat sheets', 'No', 'Yes']]
-        .map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('')
-      + '</tbody></table>' + sampleCard()
-      + '<h2>Questions</h2>'
-      + [['Are these real HOSA questions?', 'No. They’re original questions written to practice the same skills. We’re not affiliated with HOSA and can’t promise a score or a placement.'],
-         ['My event isn’t in the exam-style list. Is it still worth it?', 'You still get everything else. Your mock exams are built from your event’s own terms, with short explanations. Try the exam-style sample first, then decide.'],
-         ['Will I be charged again?', 'No. It’s one payment and there’s nothing to cancel.'],
-         ['Can I share my account?', 'Please don’t. Your readiness, mistakes and plan are built from your own answers, so sharing mixes them up.']]
-        .map(function (q) { return '<details class="qa"><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('') + '</div>';
-    app.innerHTML = h;
-    wireSample();
-    on('#agree', 'change', function () { document.getElementById('buy').disabled = !this.checked; });
-    on('#signin', 'click', function () {
-      try { sessionStorage.setItem('hosa-after-signin', '/premium.html'); } catch (e) {}
-      location.href = 'index.html#signin';
-    });
-    on('#buy', 'click', buy);
-  }
-
-  function buy() {
-    var b = document.getElementById('buy'), err = document.getElementById('buy-err');
-    b.disabled = true; b.textContent = 'Opening checkout…'; err.textContent = '';
-    try { gtag('event', 'begin_checkout', { value: S.cfg.priceCents / 100, currency: 'USD' }); } catch (e) {}
-    S.user.getIdToken().then(function (t) {
-      return fetch('/api/checkout', { method: 'POST', headers: { authorization: 'Bearer ' + t } });
-    }).then(function (r) { return r.json(); }).then(function (r) {
-      if (!r.url) throw new Error(r.error);
-      location.href = r.url;
-    }).catch(function (e) {
-      b.disabled = false; b.textContent = 'Get Premium';
-      err.textContent = (e && e.message && !/fetch|JSON/i.test(e.message) && e.message) || 'Couldn’t open checkout. Check your connection and try again.';
-    });
-  }
-
   var TABS = [['home', 'Dashboard'], ['exam', 'Mock exams'], ['mistakes', 'Mistakes'], ['plan', 'Plan'], ['listen', 'Listen'], ['guide', 'Study guide']];
   /** head goes in the dark band, under the tabs. body goes below it. */
   function shell(head, body) {
-    hero.hidden = true;
-    app.innerHTML = '<section class="band dash"><div class="wrap"><div class="nav" role="navigation" aria-label="Premium">'
+    app.innerHTML = '<section class="band dash"><div class="wrap"><div class="nav" role="navigation" aria-label="Mock exams">'
       + TABS.map(function (t) { return '<button data-v="' + t[0] + '"' + (S.view === t[0] ? ' aria-current="page"' : '') + '>' + t[1] + '</button>'; }).join('') + '</div>' + head + '</div></section><div class="wrap" id="body">' + (body || '') + '</div>';
     on('[data-v]', 'click', function () { go(this.getAttribute('data-v')); });
   }
@@ -474,22 +407,21 @@
 
   function home() {
     var slug = focus(), taken = exams(slug), weak = topics(slug), miss = missedCount(slug), p = S.mine.plan;
-    var until = new Date(S.until - 1).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Los_Angeles' });
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var days = p && p.slug === slug ? Math.round((new Date(p.date + 'T00:00:00') - today) / DAY) : -1;
     mastered(slug).then(function (known) {
-      if (S.view !== 'home' || !paid()) return;
+      if (S.view !== 'home') return;
       var ready = readiness(slug, known), low = weak[0] && weak[0].right / weak[0].total < 0.75 ? weak[0] : null;
       var next = !taken.length ? ['Take your first mock exam', 'It sets your starting point and finds your weakest topics.', 'exam', 'Start']
         : low ? ['Drill ' + esc(low.name), 'Your lowest topic, at ' + Math.round(100 * low.right / low.total) + '%. Ten questions, answers as you go.', 'weak', 'Start the drill']
         : miss >= 5 ? ['Clear your mistakes', count(miss, 'question') + ' waiting. Get each one right twice.', 'mistakes', 'Open mistakes']
         : ['Take another mock exam', 'No topic is under 75%. See if it holds against the clock.', 'exam', 'Set one up'];
-      shell((param('paid') ? '<div class="note" style="margin-top:0"><strong>You’re in.</strong> Premium is on through ' + esc(until) + '. Your receipt is in your email, from Link, Stripe’s checkout.</div>' : '')
-        + '<h1>' + esc(nameOf(slug)) + '</h1>' + picker(slug)
+      shell('<h1>' + esc(nameOf(slug)) + '</h1>' + (results().length ? '' : '<p class="sub">Take a timed mock exam, see which topics cost you points, then drill those until they stick. It’s all free.</p>') + picker(slug)
         + '<div class="top3"><div class="pane"><div class="score" style="gap:20px;flex-wrap:nowrap">' + ring(ready) + '<div><strong style="font-size:18px">Readiness</strong><p style="margin-top:4px">' + (ready === null ? 'Take a mock exam to get your score.' : '60% your last ' + (Math.min(3, taken.length) === 1 ? 'mock exam' : Math.min(3, taken.length) + ' mock exams') + ', 40% terms mastered. A guide, not a prediction.') + '</p></div></div></div>'
         + '<div class="pane">' + (days >= 0 ? '<span class="lbl">Competition</span><div class="huge">' + (days || 'Today') + '</div><p>' + (days ? 'day' + (days === 1 ? '' : 's') + ' to go' : 'You’ve done the work.') + '</p>' : '<span class="lbl">Competition</span><p style="margin-bottom:14px">Set your date to get a countdown and a daily plan.</p><button class="btn glass small" data-v="plan">Set my date</button>') + '</div>'
         + '<div class="pane go"><span class="lbl">Do this next</span><strong>' + next[0] + '</strong><p>' + next[1] + '</p><button class="btn gold small" id="next-up">' + next[3] + '</button></div></div>',
-        (taken.length ? '<div class="two"><div class="card"><h3>Mock exam scores</h3>' + trend(taken) + '</div><div class="card"><h3>Topics, weakest first</h3>' + (weak.length ? bars(weak.slice(0, 6)) + '<button class="btn small" data-weak style="margin-top:12px">Drill my weak spots</button>' : '<p>Your next exam will show your score by topic.</p>') + '</div></div>' : '')
+        (S.user ? '' : '<div class="note" style="margin-top:0">Your results are saved in this browser. <button class="link" id="signin">Sign in or make a free account</button> to keep them on every device.</div>')
+        + (taken.length ? '<div class="two"><div class="card"><h3>Mock exam scores</h3>' + trend(taken) + '</div><div class="card"><h3>Topics, weakest first</h3>' + (weak.length ? bars(weak.slice(0, 6)) + '<button class="btn small" data-weak style="margin-top:12px">Drill my weak spots</button>' : '<p>Your next exam will show your score by topic.</p>') + '</div></div>' : '')
         + '<h2' + (taken.length ? '' : ' style="margin-top:0"') + '>Study tools</h2><div class="tools">'
         + [['exam', '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>', 'Mock exam', 'Timed, up to ' + FULL + ' questions'],
            ['mistakes', '<path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5"/><path d="M4 4v4.5h4.5"/>', 'Mistakes', miss ? count(miss, 'question') + ' to fix' : 'Nothing to fix yet'],
@@ -500,6 +432,10 @@
             return '<div class="cat"><span>' + (r.kind === 'weak' ? 'Weak spot drill' : 'Mock exam') + '<br><small>' + new Date(r.ts).toLocaleDateString() + '</small></span><div class="meter"><i style="width:' + pct(r) + '%"></i></div><span>' + pct(r) + '%</span></div>';
           }).join('') : ''));
       wirePicker(home); wireTrend(taken);
+      on('#signin', 'click', function () {
+        try { sessionStorage.setItem('hosa-after-signin', '/practice.html'); } catch (e) {}
+        location.href = 'index.html#signin';
+      });
       on('#next-up', 'click', function () { if (next[2] === 'weak') weakDrill(slug, this); else go(next[2]); });
       on('[data-weak]', 'click', function () { weakDrill(slug, this); });
     });
@@ -548,14 +484,14 @@
   function listen() {
     var slug = focus();
     shell('<h1>Listen</h1><p class="sub">Study on the bus, on a walk or with your eyes closed.</p>' + picker(slug)); wirePicker(listen);
-    HosaPremiumTools.listen(kit('listen'), slug);
+    HosaPracticeTools.listen(kit('listen'), slug);
   }
   function guide() {
     var slug = focus();
     shell('<div class="noprint"><h1>Study guide</h1><p class="sub">Your event on paper, sorted by topic.</p>' + picker(slug) + '</div>'); wirePicker(guide);
-    HosaPremiumTools.guide(kit('guide'), slug);
+    HosaPracticeTools.guide(kit('guide'), slug);
   }
-  /** What premium-tools.js needs. A slow load must not draw over a newer screen. */
+  /** What practice-tools.js needs. A slow load must not draw over a newer screen. */
   function kit(view) {
     var spot = document.getElementById('body');
     return { esc: esc, on: on, deck: deck, nameOf: nameOf, mastered: mastered,
@@ -613,7 +549,8 @@
         var err = document.getElementById('p-err');
         if (!d || !(days >= 1)) { err.textContent = 'Pick a date after today.'; return; }
         if (days > 400) { err.textContent = 'Pick a date within the next year.'; return; }
-        db(mine('plan')).set({ slug: document.getElementById('p-ev').value, date: d }).then(function () { S.mine.focus = document.getElementById('p-ev').value; return db(mine('focus')).set(S.mine.focus); }).then(loadMine).then(plan, function () { err.textContent = 'Couldn’t save your plan. Check your connection.'; });
+        var ev = document.getElementById('p-ev').value;
+        save({ plan: { slug: ev, date: d }, focus: ev }).then(plan, function () { err.textContent = 'Couldn’t save your plan. Check your connection.'; });
       });
     }
     var days = p ? Math.round((new Date(p.date + 'T00:00:00') - today) / DAY) : -1;
@@ -633,55 +570,29 @@
             var d = new Date(today); d.setDate(d.getDate() + i + 1);
             return '<div class="day"><time>' + d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }) + '</time><ul>' + t.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'; }).join('')
         + '<h2>Change event or date</h2>' + form);
-      on('[data-t]', 'change', function () { db(mine('done/' + key + '/' + this.getAttribute('data-t'))).set(this.checked || null).then(loadMine, function () {}); });
+      on('[data-t]', 'change', function () { var up = {}; up['done/' + key + '/' + this.getAttribute('data-t')] = this.checked || null; save(up).catch(function () {}); });
       wire();
     });
   }
 
   function go(v) { S.view = v; clean(); render(); top(); }
   function render() {
-    if (!S.loaded) return;
-    if (!paid()) {
-      if (S.user && param('paid')) {
-        hero.hidden = true;
-        app.innerHTML = '<div class="wrap"><div class="note" style="margin-top:40px">Payment received. Unlocking Premium…</div></div>';
-        clearTimeout(S.wait);
-        S.wait = setTimeout(function () {
-          if (paid()) return;
-          app.innerHTML = '<div class="wrap"><div class="note" style="margin-top:40px">This is taking longer than usual. Your payment is safe. Refresh in a few minutes, and if Premium still isn’t on, send us a note with the feedback button.</div></div>';
-        }, 30000);
-        return;
-      }
-      sales(); return;
-    }
     ({ home: home, exam: exam, mistakes: mistakes, plan: plan, listen: listen, guide: guide })[S.view]();
   }
 
-  // premium.html?event=pharmacology&v=exam, from the event pages.
+  // practice.html?event=pharmacology&v=exam, from the event pages.
   if (TABS.some(function (t) { return t[0] === param('v'); })) S.view = param('v');
 
   /* ── Start ──────────────────────────────────────────────────────── */
 
-  var basics = Promise.all([
-    fetch('/api/config').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-    fetch('premium-samples.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
-    db('bank-index').get().then(function (s) { return s.val() || {}; }).catch(function () { return {}; })
-  ]).then(function (r) { S.cfg = r[0]; S.samples = r[1]; S.index = r[2]; });
+  var index = json('questions/index.json').then(function (i) { S.index = i; }, function () {});
 
   firebase.auth().onAuthStateChanged(function (u) {
-    if (stopWatch) { stopWatch(); stopWatch = null; }
-    S.user = u; S.until = 0; S.mine = {}; S.known = {};
-    if (!u) { basics.then(function () { S.loaded = true; render(); }); return; }
-    var ref = db('premium/' + u.uid + '/until');
-    // Live, so the page opens by itself the moment Stripe confirms.
-    var h = ref.on('value', function (s) { var was = paid(); S.until = +s.val() || 0; settle(was); }, function () { S.until = 0; settle(false); });
-    stopWatch = function () { ref.off('value', h); };
-    function settle(was) {
-      Promise.all([basics, loadMine()]).then(function () {
-        if (S.user !== u) return;
-        if (S.loaded && was === paid() && was) return;      // do not redraw over an exam
-        S.loaded = true; render();
-      });
-    }
+    S.user = u; S.mine = {}; S.known = {};
+    // If their saved work can't be read, the page still works; saves only ever add to it.
+    var saved = loadMine().then(function () { if (u && S.user === u) return bringOver(); }).catch(function () {});
+    Promise.all([index, saved]).then(function () {
+      if (S.user === u && !document.body.classList.contains('in-exam')) render();   // never draw over an exam
+    });
   });
 })();

@@ -25,7 +25,7 @@
    Bump CACHE to invalidate everything.
    ═════════════════════════════════════════════════════════════════ */
 // Bumped to v2 to evict the stale css/js the old strategy left behind.
-const CACHE = 'hosa-v5';
+const CACHE = 'hosa-v6';
 
 // The shell needed to render any page. Event pages are cached on visit.
 // These must match the URLs the pages actually request, query string and
@@ -48,6 +48,7 @@ const SHELL = [
   'learn.js',
   'sets-ui.js',
   'chapter-link.js',
+  'practice-link.js',
   'manifest.json',
   'icon-192.png',
   'icon-512.png',

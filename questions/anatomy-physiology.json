@@ -1,0 +1,387 @@
+{
+ "anat-00": {
+  "q": "Which chamber pumps oxygen-rich blood to the body?",
+  "o": [
+   "Left ventricle",
+   "Right ventricle",
+   "Left atrium",
+   "Right atrium"
+  ],
+  "c": "Heart and blood",
+  "w": "The left ventricle pumps into the aorta and has the thickest wall. The right ventricle only pumps to the lungs."
+ },
+ "anat-01": {
+  "q": "Which cells build new bone?",
+  "o": [
+   "Osteoblasts",
+   "Osteoclasts",
+   "Osteocytes",
+   "Chondrocytes"
+  ],
+  "c": "Skeleton and muscle",
+  "w": "Osteoblasts build. Osteoclasts break bone down, osteocytes maintain it, and chondrocytes make cartilage."
+ },
+ "anat-02": {
+  "q": "A person loses balance and coordination after a head injury. Which part of the brain is most likely affected?",
+  "o": [
+   "Cerebellum",
+   "Hypothalamus",
+   "Occipital lobe",
+   "Medulla oblongata"
+  ],
+  "c": "Nervous system",
+  "w": "The cerebellum coordinates movement and balance. The occipital lobe handles vision and the medulla controls breathing and heart rate."
+ },
+ "anat-03": {
+  "q": "Which hormone lowers blood glucose?",
+  "o": [
+   "Insulin",
+   "Glucagon",
+   "Cortisol",
+   "Epinephrine"
+  ],
+  "c": "Endocrine",
+  "w": "Insulin moves glucose into cells. The other three all raise blood glucose."
+ },
+ "anat-04": {
+  "q": "Where does gas exchange take place in the lungs?",
+  "o": [
+   "Alveoli",
+   "Bronchi",
+   "Trachea",
+   "Bronchioles"
+  ],
+  "c": "Lungs",
+  "w": "Alveoli have walls one cell thick, wrapped in capillaries. The other structures only carry air."
+ },
+ "anat-05": {
+  "q": "The wrist is ______ to the elbow.",
+  "o": [
+   "distal",
+   "proximal",
+   "medial",
+   "superior"
+  ],
+  "c": "Body plan",
+  "w": "Distal means farther from where the limb attaches to the trunk. The elbow is proximal to the wrist."
+ },
+ "anat-06": {
+  "q": "Which plane divides the body into upper and lower parts?",
+  "o": [
+   "Transverse",
+   "Sagittal",
+   "Frontal",
+   "Midsagittal"
+  ],
+  "c": "Body plan",
+  "w": "A transverse cut is horizontal. Sagittal divides left from right, and frontal divides front from back."
+ },
+ "anat-07": {
+  "q": "Sweating when you are hot brings body temperature back to normal. This is an example of:",
+  "o": [
+   "Negative feedback",
+   "Positive feedback",
+   "Active transport",
+   "Diffusion"
+  ],
+  "c": "Body plan",
+  "w": "Negative feedback reverses a change. Positive feedback increases it, as in labor contractions."
+ },
+ "anat-08": {
+  "q": "Which body cavity holds the heart and lungs?",
+  "o": [
+   "Thoracic",
+   "Abdominal",
+   "Pelvic",
+   "Cranial"
+  ],
+  "c": "Body plan",
+  "w": "The thoracic cavity sits above the diaphragm. The abdominal cavity is below it."
+ },
+ "anat-09": {
+  "q": "Which bone belongs to the axial skeleton?",
+  "o": [
+   "Sternum",
+   "Femur",
+   "Scapula",
+   "Humerus"
+  ],
+  "c": "Skeleton and muscle",
+  "w": "The axial skeleton is the skull, spine, ribs and sternum. Limbs and girdles are appendicular."
+ },
+ "anat-10": {
+  "q": "When you bend your elbow, the biceps is the agonist. What is the triceps?",
+  "o": [
+   "The antagonist",
+   "The synergist",
+   "The fixator",
+   "The origin"
+  ],
+  "c": "Skeleton and muscle",
+  "w": "The antagonist opposes the movement. The triceps relaxes so that the elbow can bend."
+ },
+ "anat-11": {
+  "q": "Which tissue connects bone to bone?",
+  "o": [
+   "Ligament",
+   "Tendon",
+   "Cartilage",
+   "Fascia"
+  ],
+  "c": "Skeleton and muscle",
+  "w": "Ligaments join bone to bone. Tendons join muscle to bone."
+ },
+ "anat-12": {
+  "q": "Which ion is released inside a muscle fiber to start a contraction?",
+  "o": [
+   "Calcium",
+   "Iron",
+   "Chloride",
+   "Iodine"
+  ],
+  "c": "Skeleton and muscle",
+  "w": "Calcium from the sarcoplasmic reticulum binds troponin and lets actin and myosin connect."
+ },
+ "anat-13": {
+  "q": "The hip is which type of synovial joint?",
+  "o": [
+   "Ball-and-socket",
+   "Hinge",
+   "Pivot",
+   "Gliding"
+  ],
+  "c": "Skeleton and muscle",
+  "w": "Ball-and-socket joints move in all directions. The knee and elbow are mainly hinge joints."
+ },
+ "anat-14": {
+  "q": "Which muscle type is striated and involuntary?",
+  "o": [
+   "Cardiac",
+   "Skeletal",
+   "Smooth",
+   "Voluntary"
+  ],
+  "c": "Skeleton and muscle",
+  "w": "Cardiac muscle is striped but works without conscious control. Skeletal is striped and voluntary, and smooth has no stripes."
+ },
+ "anat-15": {
+  "q": "Which structure is the heart's natural pacemaker?",
+  "o": [
+   "SA node",
+   "AV node",
+   "Bundle of His",
+   "Purkinje fibers"
+  ],
+  "c": "Heart and blood",
+  "w": "The SA node in the right atrium normally sets the rhythm. The AV node delays the signal so the atria can empty."
+ },
+ "anat-16": {
+  "q": "Which valve lies between the left atrium and left ventricle?",
+  "o": [
+   "Mitral",
+   "Tricuspid",
+   "Aortic",
+   "Pulmonary"
+  ],
+  "c": "Heart and blood",
+  "w": "The mitral (bicuspid) valve is on the left. The tricuspid is in the same position on the right."
+ },
+ "anat-17": {
+  "q": "Which vessel carries oxygen-poor blood away from the heart?",
+  "o": [
+   "Pulmonary artery",
+   "Pulmonary vein",
+   "Aorta",
+   "Superior vena cava"
+  ],
+  "c": "Heart and blood",
+  "w": "Arteries carry blood away from the heart. The pulmonary artery is the exception that carries oxygen-poor blood."
+ },
+ "anat-18": {
+  "q": "A person with type O negative blood needs a red cell transfusion. Which type can they receive?",
+  "o": [
+   "O negative only",
+   "Any type",
+   "A negative or B negative",
+   "O positive or O negative"
+  ],
+  "c": "Heart and blood",
+  "w": "Type O negative people have anti-A and anti-B antibodies and can react to the Rh factor, so only O negative is safe."
+ },
+ "anat-19": {
+  "q": "Which cell fragments start blood clotting?",
+  "o": [
+   "Platelets",
+   "Erythrocytes",
+   "Lymphocytes",
+   "Neutrophils"
+  ],
+  "c": "Heart and blood",
+  "w": "Platelets form a plug at the injury. Erythrocytes carry oxygen, and the others are white blood cells."
+ },
+ "anat-20": {
+  "q": "What happens to the diaphragm when you breathe in?",
+  "o": [
+   "It contracts and flattens",
+   "It relaxes and rises",
+   "It contracts and rises",
+   "It does not move"
+  ],
+  "c": "Lungs",
+  "w": "Flattening makes the chest larger, pressure drops, and air flows in."
+ },
+ "anat-21": {
+  "q": "Which substance keeps alveoli from collapsing?",
+  "o": [
+   "Surfactant",
+   "Mucus",
+   "Hemoglobin",
+   "Histamine"
+  ],
+  "c": "Lungs",
+  "w": "Surfactant lowers surface tension. Premature babies may not make enough, which causes breathing trouble."
+ },
+ "anat-22": {
+  "q": "The air that stays in the lungs after you breathe out as hard as you can is the:",
+  "o": [
+   "Residual volume",
+   "Tidal volume",
+   "Vital capacity",
+   "Expiratory reserve volume"
+  ],
+  "c": "Lungs",
+  "w": "Residual volume keeps the alveoli open. Tidal volume is a normal breath."
+ },
+ "anat-23": {
+  "q": "Which part of a neuron carries the signal away from the cell body?",
+  "o": [
+   "Axon",
+   "Dendrite",
+   "Nucleus",
+   "Synapse"
+  ],
+  "c": "Nervous system",
+  "w": "Axons carry signals away and dendrites bring them in. The synapse is the gap between neurons."
+ },
+ "anat-24": {
+  "q": "Which response comes from the parasympathetic nervous system?",
+  "o": [
+   "Slower heart rate",
+   "Wider pupils",
+   "Faster breathing",
+   "Less digestion"
+  ],
+  "c": "Nervous system",
+  "w": "Parasympathetic means rest and digest. The other three are sympathetic, or fight or flight."
+ },
+ "anat-25": {
+  "q": "Which lobe of the brain processes vision?",
+  "o": [
+   "Occipital",
+   "Frontal",
+   "Temporal",
+   "Parietal"
+  ],
+  "c": "Nervous system",
+  "w": "The occipital lobe is at the back. Temporal handles hearing, parietal handles touch and frontal handles planning."
+ },
+ "anat-26": {
+  "q": "Where are most nutrients absorbed?",
+  "o": [
+   "Small intestine",
+   "Stomach",
+   "Large intestine",
+   "Esophagus"
+  ],
+  "c": "Digestive",
+  "w": "Villi and microvilli give the small intestine a huge surface area. The large intestine mostly absorbs water."
+ },
+ "anat-27": {
+  "q": "Which organ makes bile?",
+  "o": [
+   "Liver",
+   "Gallbladder",
+   "Pancreas",
+   "Stomach"
+  ],
+  "c": "Digestive",
+  "w": "The liver makes bile and the gallbladder stores it. This is one of the most common mix-ups."
+ },
+ "anat-28": {
+  "q": "The wave-like muscle movement that pushes food along is called:",
+  "o": [
+   "Peristalsis",
+   "Segmentation",
+   "Emulsification",
+   "Mastication"
+  ],
+  "c": "Digestive",
+  "w": "Peristalsis moves food forward. Segmentation mixes it, and mastication is chewing."
+ },
+ "anat-29": {
+  "q": "Which gland is often called the master gland?",
+  "o": [
+   "Pituitary",
+   "Thyroid",
+   "Adrenal",
+   "Pineal"
+  ],
+  "c": "Endocrine",
+  "w": "The pituitary releases hormones that control the thyroid, adrenals and reproductive organs."
+ },
+ "anat-30": {
+  "q": "A low blood calcium level triggers which gland?",
+  "o": [
+   "Parathyroid",
+   "Adrenal medulla",
+   "Pancreas",
+   "Pineal"
+  ],
+  "c": "Endocrine",
+  "w": "Parathyroid hormone raises blood calcium by drawing it from bone and saving it in the kidneys."
+ },
+ "anat-31": {
+  "q": "Which hormone tells the kidneys to hold on to water?",
+  "o": [
+   "ADH",
+   "Oxytocin",
+   "Glucagon",
+   "Thyroxine"
+  ],
+  "c": "Endocrine",
+  "w": "Antidiuretic hormone (vasopressin) makes less, more concentrated urine."
+ },
+ "anat-32": {
+  "q": "What is the filtering unit of the kidney?",
+  "o": [
+   "Nephron",
+   "Neuron",
+   "Ureter",
+   "Renal pelvis"
+  ],
+  "c": "Urinary",
+  "w": "Each kidney has about a million nephrons. The ureter only carries urine to the bladder."
+ },
+ "anat-33": {
+  "q": "Which finding in urine suggests damage to the glomerulus?",
+  "o": [
+   "Protein",
+   "Urea",
+   "Water",
+   "Creatinine"
+  ],
+  "c": "Urinary",
+  "w": "Protein is normally too large to pass through the filter. The other three belong in urine."
+ },
+ "anat-34": {
+  "q": "Which skin layer has no blood vessels of its own?",
+  "o": [
+   "Epidermis",
+   "Dermis",
+   "Hypodermis",
+   "Subcutaneous layer"
+  ],
+  "c": "Skin",
+  "w": "The epidermis is fed from the dermis below it. That is why a very shallow scrape may not bleed."
+ }
+}

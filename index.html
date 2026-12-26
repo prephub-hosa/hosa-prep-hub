@@ -1265,7 +1265,6 @@ body:not(.has-studied) .home-hero-right { display: none; }
   #chapter-cta:not([hidden]) { padding: 20px; }
   .home-duo { gap: 14px; margin-bottom: 34px; }
 }
-.sb-price:not(:empty) { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--accent); }
 
 /* Sidebar: the chapter entry is the one thing we want every member to find. */
 .sb-item-chapter {
@@ -1460,7 +1459,7 @@ body:not(.has-studied) .home-hero-right { display: none; }
 <script src="sets-ui.js" defer></script>
 <script>try{window.HosaChapterLink.rescueMisdirectedJoin();}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="premium-link.js" defer></script>
+<script src="practice-link.js" defer></script>
 <script src="site-stats.js" defer></script>
 <script src="reminder.js" defer></script>
 <script src="feedback-widget.js" defer></script>
@@ -2507,10 +2506,10 @@ footer { display: none; }
       Rewards
     </button>
   </div>
-  <div class="sb-section" data-premium-link hidden>
-    <a class="sb-item" href="premium.html" style="text-decoration:none;">
+  <div class="sb-section">
+    <a class="sb-item" href="practice.html" style="text-decoration:none;">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.2 7 22l5-3 5 3-1.2-8.8"/></svg>
-      Premium<span class="sb-price" id="sb-price"></span>
+      Mock Exams
     </a>
   </div>
   <div class="sb-label">Events</div>
@@ -2774,9 +2773,8 @@ footer { display: none; }
       </section>
 
       <!-- Real totals, filled by site-stats.js. Hidden until there are some. -->
-      <!-- Filled in by premium-link.js: the pitch for students who can buy
-           Premium, shortcuts for those who have it. -->
-      <section id="premium-promo" class="pm-card" aria-label="Premium" hidden></section>
+      <!-- Filled in by practice-link.js. -->
+      <section id="practice-card" class="pm-card" aria-label="Mock exams" hidden></section>
 
       <section id="live-stats" aria-labelledby="ls-title" hidden>
         <div class="ls-kicker">Live data and statistics</div>
@@ -4843,7 +4841,7 @@ footer { display: none; }
         </div>
         <div class="faq-item">
           <div class="faq-q"><span>Is this site free? Do I need an account?</span><span class="faq-icon">+</span></div>
-          <div class="faq-a"><div class="faq-a-inner">Yes, studying is free. You can study all 91 events without creating an account — your progress saves to your browser's local storage automatically. Creating an account (also free) lets you sync your progress across devices through Firebase. An optional Premium adds mock exams, a competition plan and unlimited timed tests. It is a one-time payment, not a subscription.</div></div>
+          <div class="faq-a"><div class="faq-a-inner">Yes, all of it is free, and there is nothing to buy. You can study all 91 events and take mock exams without creating an account — your progress saves to your browser's local storage automatically. Creating an account (also free) lets you sync your progress across devices through Firebase.</div></div>
         </div>
       </div>
     </div><!-- /tab-inner -->

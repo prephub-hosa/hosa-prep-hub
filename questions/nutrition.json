@@ -1,0 +1,387 @@
+{
+ "nutr-00": {
+  "q": "A food has 10 g of fat, 20 g of carbohydrate and 5 g of protein. How many calories does it have?",
+  "o": [
+   "190",
+   "140",
+   "315",
+   "235"
+  ],
+  "c": "Macronutrients",
+  "w": "Fat has 9 kcal per gram; carbohydrate and protein have 4. 90 + 80 + 20 = 190."
+ },
+ "nutr-01": {
+  "q": "A patient has bleeding gums and slow wound healing. Which vitamin is most likely low?",
+  "o": [
+   "Vitamin C",
+   "Vitamin D",
+   "Vitamin K",
+   "Vitamin A"
+  ],
+  "c": "Vitamins and minerals",
+  "w": "Vitamin C is needed to make collagen. Severe lack of it is scurvy."
+ },
+ "nutr-02": {
+  "q": "A patient with celiac disease should avoid bread made from:",
+  "o": [
+   "Barley",
+   "Rice",
+   "Corn",
+   "Potato flour"
+  ],
+  "c": "Medical diets",
+  "w": "Celiac disease means avoiding gluten, found in wheat, barley and rye. The others are gluten-free."
+ },
+ "nutr-03": {
+  "q": "Leftover chili should be reheated to at least which internal temperature?",
+  "o": [
+   "165°F",
+   "145°F",
+   "125°F",
+   "100°F"
+  ],
+  "c": "Food safety",
+  "w": "Reheat leftovers to 165°F. Bacteria grow fastest between 40°F and 140°F."
+ },
+ "nutr-04": {
+  "q": "Which nutrient taken before and early in pregnancy lowers the risk of neural tube defects?",
+  "o": [
+   "Folic acid",
+   "Vitamin C",
+   "Calcium",
+   "Zinc"
+  ],
+  "c": "Life stages",
+  "w": "The neural tube closes in the first month, often before a person knows they are pregnant."
+ },
+ "nutr-05": {
+  "q": "Which nutrient gives the most energy per gram?",
+  "o": [
+   "Fat",
+   "Protein",
+   "Starch",
+   "Sugar"
+  ],
+  "c": "Macronutrients",
+  "w": "Fat gives 9 kcal per gram. Protein, starch and sugar each give 4."
+ },
+ "nutr-06": {
+  "q": "Which food is a complete protein?",
+  "o": [
+   "Eggs",
+   "Black beans",
+   "White rice",
+   "Peanut butter"
+  ],
+  "c": "Macronutrients",
+  "w": "A complete protein has all nine essential amino acids. Most plant foods are short of at least one."
+ },
+ "nutr-07": {
+  "q": "Rice and beans are often eaten together because they:",
+  "o": [
+   "Supply each other's missing amino acids",
+   "Cancel out the starch",
+   "Contain no fat when mixed",
+   "Lower the calories of the meal"
+  ],
+  "c": "Macronutrients",
+  "w": "This is protein complementation. Beans are low in methionine and grains are low in lysine."
+ },
+ "nutr-08": {
+  "q": "Which type of fat is usually solid at room temperature?",
+  "o": [
+   "Saturated",
+   "Monounsaturated",
+   "Polyunsaturated",
+   "Omega-3"
+  ],
+  "c": "Macronutrients",
+  "w": "Butter and lard are high in saturated fat. Unsaturated fats, such as olive oil, are usually liquid."
+ },
+ "nutr-09": {
+  "q": "Extra glucose is stored in the liver and muscles as:",
+  "o": [
+   "Glycogen",
+   "Glucagon",
+   "Cellulose",
+   "Glycerol"
+  ],
+  "c": "Macronutrients",
+  "w": "Glycogen is the storage form of glucose. Glucagon is the hormone that releases it."
+ },
+ "nutr-10": {
+  "q": "Which kind of cholesterol is often called good cholesterol?",
+  "o": [
+   "HDL",
+   "LDL",
+   "VLDL",
+   "Triglycerides"
+  ],
+  "c": "Macronutrients",
+  "w": "HDL carries cholesterol back to the liver. LDL can build up in artery walls."
+ },
+ "nutr-11": {
+  "q": "Which type of fiber helps lower blood cholesterol?",
+  "o": [
+   "Soluble fiber, as in oats",
+   "Insoluble fiber, as in wheat bran",
+   "Starch, as in white bread",
+   "Lactose, as in milk"
+  ],
+  "c": "Macronutrients",
+  "w": "Soluble fiber forms a gel that traps bile acids. Insoluble fiber mainly adds bulk."
+ },
+ "nutr-12": {
+  "q": "Which vitamin does the skin make in sunlight?",
+  "o": [
+   "Vitamin D",
+   "Vitamin E",
+   "Vitamin B12",
+   "Vitamin C"
+  ],
+  "c": "Vitamins and minerals",
+  "w": "Sunlight on skin starts vitamin D production. Vitamin D then helps the gut absorb calcium."
+ },
+ "nutr-13": {
+  "q": "A strict vegan is most at risk of lacking which vitamin?",
+  "o": [
+   "Vitamin B12",
+   "Vitamin C",
+   "Folate",
+   "Vitamin K"
+  ],
+  "c": "Vitamins and minerals",
+  "w": "B12 comes naturally from animal foods, so vegans need fortified foods or a supplement."
+ },
+ "nutr-14": {
+  "q": "A patient on warfarin should keep their intake of which vitamin steady?",
+  "o": [
+   "Vitamin K",
+   "Vitamin C",
+   "Vitamin A",
+   "Vitamin B6"
+  ],
+  "c": "Vitamins and minerals",
+  "w": "Vitamin K helps blood clot and works against warfarin. Sudden changes in leafy greens change the drug's effect."
+ },
+ "nutr-15": {
+  "q": "Which mineral is part of hemoglobin?",
+  "o": [
+   "Iron",
+   "Calcium",
+   "Iodine",
+   "Zinc"
+  ],
+  "c": "Vitamins and minerals",
+  "w": "Iron holds oxygen in hemoglobin. Too little causes a common type of anemia."
+ },
+ "nutr-16": {
+  "q": "Which drink helps the body absorb iron from beans?",
+  "o": [
+   "Orange juice",
+   "Tea",
+   "Coffee",
+   "Milk"
+  ],
+  "c": "Vitamins and minerals",
+  "w": "Vitamin C improves absorption of plant iron. Tea, coffee and calcium reduce it."
+ },
+ "nutr-17": {
+  "q": "A swollen thyroid (goiter) can come from too little:",
+  "o": [
+   "Iodine",
+   "Sodium",
+   "Potassium",
+   "Magnesium"
+  ],
+  "c": "Vitamins and minerals",
+  "w": "The thyroid needs iodine to make its hormones. This is why many table salts are iodized."
+ },
+ "nutr-18": {
+  "q": "Which set of vitamins is stored in body fat and can build up to toxic levels?",
+  "o": [
+   "A, D, E and K",
+   "B and C",
+   "B12 and folate",
+   "C and D only"
+  ],
+  "c": "Vitamins and minerals",
+  "w": "A, D, E and K are fat-soluble. Extra vitamin C and most B vitamins leave in the urine."
+ },
+ "nutr-19": {
+  "q": "A child has bowed legs and soft bones. Which condition fits best?",
+  "o": [
+   "Rickets",
+   "Scurvy",
+   "Pellagra",
+   "Beriberi"
+  ],
+  "c": "Vitamins and minerals",
+  "w": "Rickets comes from a lack of vitamin D. Pellagra is niacin, beriberi is thiamine and scurvy is vitamin C."
+ },
+ "nutr-20": {
+  "q": "A patient taking a potassium-wasting diuretic is told to eat more:",
+  "o": [
+   "Bananas",
+   "White bread",
+   "Butter",
+   "Hard candy"
+  ],
+  "c": "Water and electrolytes",
+  "w": "Bananas, potatoes and oranges are good sources of potassium."
+ },
+ "nutr-21": {
+  "q": "Which is an early sign of dehydration?",
+  "o": [
+   "Dark yellow urine",
+   "Swollen ankles",
+   "Slow pulse",
+   "Clear, frequent urine"
+  ],
+  "c": "Water and electrolytes",
+  "w": "The kidneys save water, so urine becomes dark and concentrated. Swollen ankles suggest too much fluid."
+ },
+ "nutr-22": {
+  "q": "Which diet was designed to lower blood pressure?",
+  "o": [
+   "DASH",
+   "Ketogenic",
+   "Low-FODMAP",
+   "Clear liquid"
+  ],
+  "c": "Medical diets",
+  "w": "DASH stands for Dietary Approaches to Stop Hypertension. It is rich in fruit, vegetables and low-fat dairy."
+ },
+ "nutr-23": {
+  "q": "Which item is allowed on a clear liquid diet?",
+  "o": [
+   "Apple juice",
+   "Milk",
+   "Tomato soup",
+   "Orange juice with pulp"
+  ],
+  "c": "Medical diets",
+  "w": "You must be able to see through a clear liquid. Milk belongs on a full liquid diet."
+ },
+ "nutr-24": {
+  "q": "A patient with advanced kidney disease is often told to limit:",
+  "o": [
+   "Potassium and phosphorus",
+   "Vitamin C and fiber",
+   "Iron and folate",
+   "Water-soluble fiber"
+  ],
+  "c": "Medical diets",
+  "w": "Failing kidneys can't clear these minerals. High potassium can disturb the heart's rhythm."
+ },
+ "nutr-25": {
+  "q": "A patient has trouble swallowing after a stroke. Which change is most often made?",
+  "o": [
+   "Thickened liquids",
+   "Extra fiber",
+   "A clear liquid diet",
+   "Larger bites"
+  ],
+  "c": "Medical diets",
+  "w": "Thick liquids move more slowly and are less likely to enter the airway."
+ },
+ "nutr-26": {
+  "q": "A patient's gut works, but they can't swallow safely. Which feeding method is preferred?",
+  "o": [
+   "Enteral (tube) feeding",
+   "Parenteral (IV) feeding",
+   "A full liquid diet",
+   "No nutrition until they recover"
+  ],
+  "c": "Medical diets",
+  "w": "If the gut works, use it. Parenteral feeding goes into a vein and carries a higher infection risk."
+ },
+ "nutr-27": {
+  "q": "A person with diabetes feels shaky and sweaty. Their blood glucose is 58 mg/dL. What should they take first?",
+  "o": [
+   "Half a cup of fruit juice",
+   "A handful of nuts",
+   "A glass of water",
+   "A slice of cheese"
+  ],
+  "c": "Medical diets",
+  "w": "Low blood sugar needs about 15 g of fast carbohydrate. Fat and protein act too slowly."
+ },
+ "nutr-28": {
+  "q": "Lactose intolerance is a lack of which enzyme?",
+  "o": [
+   "Lactase",
+   "Lipase",
+   "Amylase",
+   "Pepsin"
+  ],
+  "c": "Digestion",
+  "w": "Lactase splits milk sugar. It is an intolerance, not an allergy, because the immune system isn't involved."
+ },
+ "nutr-29": {
+  "q": "Bile helps digest which nutrient?",
+  "o": [
+   "Fat",
+   "Protein",
+   "Starch",
+   "Vitamin C"
+  ],
+  "c": "Digestion",
+  "w": "Bile breaks fat into small droplets so that lipase can work on it."
+ },
+ "nutr-30": {
+  "q": "Which foodborne illness is linked to home-canned foods and can cause paralysis?",
+  "o": [
+   "Botulism",
+   "Salmonella",
+   "Norovirus",
+   "Listeria"
+  ],
+  "c": "Food safety",
+  "w": "The botulism toxin blocks nerve signals. Never taste food from a bulging or leaking can."
+ },
+ "nutr-31": {
+  "q": "Pregnant women are told to avoid unheated deli meats mainly because of:",
+  "o": [
+   "Listeria",
+   "Botulism",
+   "Norovirus",
+   "Trichinosis"
+  ],
+  "c": "Food safety",
+  "w": "Listeria can grow in the refrigerator and can cause miscarriage."
+ },
+ "nutr-32": {
+  "q": "Infants under 12 months should not be given:",
+  "o": [
+   "Honey",
+   "Iron-fortified cereal",
+   "Mashed banana",
+   "Breast milk"
+  ],
+  "c": "Life stages",
+  "w": "Honey can carry botulism spores that a young gut can't handle."
+ },
+ "nutr-33": {
+  "q": "What is the recommended only food for most babies for about the first 6 months?",
+  "o": [
+   "Breast milk",
+   "Cow's milk",
+   "Rice cereal",
+   "Fruit juice"
+  ],
+  "c": "Life stages",
+  "w": "Formula is used where breast milk isn't available. Cow's milk is not suitable as a main drink before 12 months."
+ },
+ "nutr-34": {
+  "q": "Which food does a kosher diet exclude?",
+  "o": [
+   "Shrimp",
+   "Beef",
+   "Salmon",
+   "Eggs"
+  ],
+  "c": "Culture and belief",
+  "w": "Kosher rules allow fish with fins and scales, so shellfish are out. Pork is excluded too."
+ }
+}

@@ -357,11 +357,11 @@
     }
   }
 
-  /** premium-link.js puts the Premium card under the study tabs. */
-  function loadPremium() {
-    if (document.querySelector('script[src^="premium-link.js"]')) return;
+  /** practice-link.js puts the mock exams card under the study tabs. */
+  function loadPractice() {
+    if (document.querySelector('script[src^="practice-link.js"]')) return;
     var s = document.createElement('script');
-    s.src = 'premium-link.js';
+    s.src = 'practice-link.js';
     document.head.appendChild(s);
   }
 
@@ -369,7 +369,7 @@
   // time the Guide tab is opened rather than only once on load.
   function boot() {
     var host = document.getElementById('member-tools');
-    loadPremium();
+    loadPractice();
     if (!host) return;
     mount(host);
     var tabs = document.getElementById('tabs');

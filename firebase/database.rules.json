@@ -425,25 +425,6 @@
         }
       }
     },
-    "premium": {
-      ".read": "(auth != null && auth.token.email === 'tylerkim1215@gmail.com')",
-      "$uid": {
-        ".read": "(auth != null && auth.uid === $uid)",
-        ".write": "(auth != null && auth.token.email === 'tylerkim1215@gmail.com')",
-        ".validate": "newData.child('until').isNumber()"
-      }
-    },
-    "bank": {
-      ".read": "(auth != null && auth.token.email === 'tylerkim1215@gmail.com')",
-      "$slug": {
-        ".write": "(auth != null && auth.token.email === 'tylerkim1215@gmail.com')",
-        ".read": "auth != null && root.child('premium/' + auth.uid + '/until').isNumber() && root.child('premium/' + auth.uid + '/until').val() > now"
-      }
-    },
-    "bank-index": {
-      ".read": true,
-      ".write": "(auth != null && auth.token.email === 'tylerkim1215@gmail.com')"
-    },
     "leaderboard": {
       ".read": true,
       "level": {

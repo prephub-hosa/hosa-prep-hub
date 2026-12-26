@@ -1,0 +1,387 @@
+{
+ "clin-00": {
+  "q": "Which adult resting pulse should be reported as tachycardia?",
+  "o": [
+   "112 beats per minute",
+   "64 beats per minute",
+   "78 beats per minute",
+   "96 beats per minute"
+  ],
+  "c": "Vital signs",
+  "w": "A normal adult resting pulse is 60 to 100. Over 100 is tachycardia and under 60 is bradycardia."
+ },
+ "clin-01": {
+  "q": "A patient has active tuberculosis. Which type of precautions is needed?",
+  "o": [
+   "Airborne",
+   "Droplet",
+   "Contact",
+   "Standard only"
+  ],
+  "c": "Infection control",
+  "w": "TB travels on tiny particles that stay in the air. Staff wear a fitted respirator, and the room has negative pressure."
+ },
+ "clin-02": {
+  "q": "You find a fire in a patient's room. What do you do first?",
+  "o": [
+   "Move the patient to safety",
+   "Pull the alarm",
+   "Close the doors",
+   "Use the extinguisher"
+  ],
+  "c": "Safety",
+  "w": "Remember RACE: rescue, alarm, contain, extinguish."
+ },
+ "clin-03": {
+  "q": "A nurse is about to give a drug. Which is the best way to check identity?",
+  "o": [
+   "Two identifiers, such as name and birth date",
+   "The room number",
+   "Asking \"Are you Mr. Lee?\"",
+   "The name on the door"
+  ],
+  "c": "Medications",
+  "w": "Rooms change, and a confused patient may say yes to any name."
+ },
+ "clin-04": {
+  "q": "A bed-bound patient should be turned at least how often to prevent pressure injuries?",
+  "o": [
+   "Every 2 hours",
+   "Every 4 hours",
+   "Every 8 hours",
+   "Once a day"
+  ],
+  "c": "Patient care",
+  "w": "Turning restores blood flow to skin under pressure."
+ },
+ "clin-05": {
+  "q": "Which adult respiratory rate is normal?",
+  "o": [
+   "16 breaths per minute",
+   "8 breaths per minute",
+   "26 breaths per minute",
+   "32 breaths per minute"
+  ],
+  "c": "Vital signs",
+  "w": "The normal adult range is 12 to 20 breaths per minute."
+ },
+ "clin-06": {
+  "q": "A blood pressure cuff is too small for the arm. What happens to the reading?",
+  "o": [
+   "It reads falsely high",
+   "It reads falsely low",
+   "It stays accurate",
+   "Only the pulse is affected"
+  ],
+  "c": "Vital signs",
+  "w": "A small cuff needs extra pressure to close the artery. A cuff that is too large reads falsely low."
+ },
+ "clin-07": {
+  "q": "Which site gives the reading closest to core body temperature?",
+  "o": [
+   "Rectal",
+   "Axillary",
+   "Oral",
+   "Forehead"
+  ],
+  "c": "Vital signs",
+  "w": "Rectal is closest to core temperature. Axillary readings are usually the lowest."
+ },
+ "clin-08": {
+  "q": "Where do you listen for the apical pulse?",
+  "o": [
+   "Fifth intercostal space, left midclavicular line",
+   "Second intercostal space, right of the sternum",
+   "Over the carotid artery",
+   "Fourth intercostal space, right midclavicular line"
+  ],
+  "c": "Vital signs",
+  "w": "This is over the apex of the heart. Count for a full minute."
+ },
+ "clin-09": {
+  "q": "A patient's blood pressure drops when they stand and they feel dizzy. This is:",
+  "o": [
+   "Orthostatic hypotension",
+   "Essential hypertension",
+   "Bradycardia",
+   "Pulse deficit"
+  ],
+  "c": "Vital signs",
+  "w": "Have the patient sit on the edge of the bed before standing."
+ },
+ "clin-10": {
+  "q": "A pulse oximeter reads 86% in a patient who is short of breath. What does this mean?",
+  "o": [
+   "Low blood oxygen",
+   "Normal blood oxygen",
+   "High carbon dioxide only",
+   "Low blood pressure"
+  ],
+  "c": "Vital signs",
+  "w": "Most healthy people read 95 to 100%. Report 86% right away."
+ },
+ "clin-11": {
+  "q": "The apical pulse is 92 and the radial pulse is 80. What is the pulse deficit?",
+  "o": [
+   "12",
+   "172",
+   "86",
+   "1.15"
+  ],
+  "c": "Vital signs",
+  "w": "Subtract the radial pulse from the apical: 92 − 80 = 12. It means some beats don't reach the wrist."
+ },
+ "clin-12": {
+  "q": "What is the most effective way to prevent the spread of infection?",
+  "o": [
+   "Hand hygiene",
+   "Wearing a gown",
+   "Wearing two pairs of gloves",
+   "Antibiotics for every patient"
+  ],
+  "c": "Infection control",
+  "w": "Clean hands before and after every contact, even if you wore gloves."
+ },
+ "clin-13": {
+  "q": "When must you use soap and water instead of alcohol hand rub?",
+  "o": [
+   "After caring for a patient with C. difficile",
+   "Before taking a pulse",
+   "After touching a clean chart",
+   "Before putting on clean gloves"
+  ],
+  "c": "Infection control",
+  "w": "Alcohol doesn't kill C. difficile spores. Washing removes them."
+ },
+ "clin-14": {
+  "q": "In the usual order, which item of protective equipment comes off first?",
+  "o": [
+   "Gloves",
+   "Mask",
+   "Goggles",
+   "Gown"
+  ],
+  "c": "Infection control",
+  "w": "Gloves are the most contaminated. The mask comes off last."
+ },
+ "clin-15": {
+  "q": "Which of these breaks sterile technique?",
+  "o": [
+   "Turning your back on the sterile field",
+   "Keeping your hands above your waist",
+   "Opening the first flap away from you",
+   "Holding sterile items inside the 1-inch border"
+  ],
+  "c": "Infection control",
+  "w": "Anything out of sight or below the waist counts as contaminated."
+ },
+ "clin-16": {
+  "q": "A patient with influenza needs which precautions?",
+  "o": [
+   "Droplet",
+   "Airborne",
+   "Contact",
+   "Protective isolation"
+  ],
+  "c": "Infection control",
+  "w": "Flu spreads by larger droplets that fall within about 6 feet, so staff wear a surgical mask."
+ },
+ "clin-17": {
+  "q": "Where should a gait belt be placed?",
+  "o": [
+   "Around the waist, over clothing",
+   "Around the chest, under clothing",
+   "Around the hips, on bare skin",
+   "Under the arms"
+  ],
+  "c": "Safety",
+  "w": "It should be snug with room for your fingers. Never lift a patient by the arms."
+ },
+ "clin-18": {
+  "q": "A patient starts to fall while you are walking with them. What do you do?",
+  "o": [
+   "Ease them to the floor against your body",
+   "Hold them upright by the arms",
+   "Step away and call for help",
+   "Pull them back to the bed"
+  ],
+  "c": "Safety",
+  "w": "Guiding the fall protects the head and your back."
+ },
+ "clin-19": {
+  "q": "To lift safely, you should:",
+  "o": [
+   "Bend your knees and keep the load close",
+   "Bend at the waist with straight legs",
+   "Twist as you lift",
+   "Hold the load at arm's length"
+  ],
+  "c": "Safety",
+  "w": "Strong leg muscles do the work, and your back stays straight."
+ },
+ "clin-20": {
+  "q": "A patient is having a seizure in bed. What should you do?",
+  "o": [
+   "Turn them on their side and time it",
+   "Put a spoon between their teeth",
+   "Hold their arms down",
+   "Give them water"
+  ],
+  "c": "Safety",
+  "w": "Turning keeps the airway clear. Nothing goes in the mouth."
+ },
+ "clin-21": {
+  "q": "Which abbreviation means \"by mouth\"?",
+  "o": [
+   "PO",
+   "PRN",
+   "NPO",
+   "IM"
+  ],
+  "c": "Medications",
+  "w": "PO is by mouth, PRN is as needed, NPO is nothing by mouth and IM is into the muscle."
+ },
+ "clin-22": {
+  "q": "A drug ordered \"b.i.d.\" is given:",
+  "o": [
+   "Twice a day",
+   "Once a day",
+   "Three times a day",
+   "Every other day"
+  ],
+  "c": "Medications",
+  "w": "b.i.d. is twice, t.i.d. is three times and q.i.d. is four times a day."
+ },
+ "clin-23": {
+  "q": "Which angle is used for an intramuscular injection?",
+  "o": [
+   "90 degrees",
+   "15 degrees",
+   "45 degrees",
+   "30 degrees"
+  ],
+  "c": "Medications",
+  "w": "IM goes in at 90 degrees. Intradermal is 5 to 15, and subcutaneous is 45 or 90."
+ },
+ "clin-24": {
+  "q": "A patient refuses a medicine. What should the nurse do?",
+  "o": [
+   "Respect it, record it and tell the provider",
+   "Hide it in food",
+   "Give it by injection",
+   "Leave it at the bedside"
+  ],
+  "c": "Medications",
+  "w": "Adults have the right to refuse. Hiding medicine is unethical."
+ },
+ "clin-25": {
+  "q": "Which check happens before the drug leaves the storage area?",
+  "o": [
+   "Compare the label with the order",
+   "Ask the patient if they feel better",
+   "Record the dose as given",
+   "Throw away the wrapper"
+  ],
+  "c": "Medications",
+  "w": "Labels are checked against the order three times. Never record a dose before it is given."
+ },
+ "clin-26": {
+  "q": "Which position is best for a patient who is short of breath?",
+  "o": [
+   "High Fowler's",
+   "Supine",
+   "Prone",
+   "Trendelenburg"
+  ],
+  "c": "Patient care",
+  "w": "Sitting up at 60 to 90 degrees lets the lungs expand."
+ },
+ "clin-27": {
+  "q": "A pressure injury shows red skin that doesn't turn white when pressed. The skin is not broken. Which stage is it?",
+  "o": [
+   "Stage 1",
+   "Stage 2",
+   "Stage 3",
+   "Stage 4"
+  ],
+  "c": "Patient care",
+  "w": "Stage 1 is intact skin that doesn't blanch. Stage 2 has a shallow open area."
+ },
+ "clin-28": {
+  "q": "Which patient statement is subjective data?",
+  "o": [
+   "\"My stomach hurts.\"",
+   "Temperature of 101°F",
+   "Vomited 200 mL",
+   "Rash on the left arm"
+  ],
+  "c": "Patient care",
+  "w": "Subjective data is what the patient tells you. The others can be seen or measured."
+ },
+ "clin-29": {
+  "q": "What is the correct order of the nursing process?",
+  "o": [
+   "Assess, diagnose, plan, implement, evaluate",
+   "Diagnose, assess, plan, evaluate, implement",
+   "Plan, assess, diagnose, implement, evaluate",
+   "Assess, plan, diagnose, evaluate, implement"
+  ],
+  "c": "Patient care",
+  "w": "Remember ADPIE. Always assess first."
+ },
+ "clin-30": {
+  "q": "When you help a patient with a weak left side put on a shirt, which arm goes in first?",
+  "o": [
+   "The left arm",
+   "The right arm",
+   "Both at once",
+   "It doesn't matter"
+  ],
+  "c": "Patient care",
+  "w": "Dress the weak side first and undress it last."
+ },
+ "clin-31": {
+  "q": "A urinary catheter bag should always hang:",
+  "o": [
+   "Below the level of the bladder",
+   "Level with the heart",
+   "On the bed rail",
+   "Above the bladder"
+  ],
+  "c": "Patient care",
+  "w": "Gravity keeps urine from flowing back and causing infection."
+ },
+ "clin-32": {
+  "q": "Which finding should be reported right away?",
+  "o": [
+   "New confusion in an older patient",
+   "A pulse of 72",
+   "Urine output of 60 mL an hour",
+   "A temperature of 98.4°F"
+  ],
+  "c": "Patient care",
+  "w": "Sudden confusion can be the first sign of infection, low oxygen or a stroke."
+ },
+ "clin-33": {
+  "q": "A nurse posts a patient's photo online without permission. Which law is broken?",
+  "o": [
+   "HIPAA",
+   "OSHA",
+   "EMTALA",
+   "ADA"
+  ],
+  "c": "Law and ethics",
+  "w": "HIPAA protects patient information. OSHA covers worker safety."
+ },
+ "clin-34": {
+  "q": "A nurse ignores a call light for an hour, and the patient falls trying to reach the bathroom. This is an example of:",
+  "o": [
+   "Negligence",
+   "Battery",
+   "Slander",
+   "False imprisonment"
+  ],
+  "c": "Law and ethics",
+  "w": "Negligence is failing to give reasonable care. Battery is touching without consent."
+ }
+}

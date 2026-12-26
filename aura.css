@@ -8216,7 +8216,7 @@ header #theme-toggle { padding: 0 !important; }
    Three had built up over time, often on the same card. */
 body:not(#_), body *:not(#_):not(svg):not(svg *) { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important; }
 
-/* ── Home hero: the same dark band as Premium, in every theme ───── */
+/* ── Home hero: the same dark band as the mock exams page, in every theme ───── */
 #home-hero { background: radial-gradient(640px 420px at 88% 0%, rgba(222,48,48,.42), transparent 70%), radial-gradient(520px 360px at 0% 110%, rgba(227,173,72,.2), transparent 70%), #0b0a0c !important; border: 0 !important; }
 #home-hero .home-hero-mesh, #home-hero::before, #home-hero::after { display: none !important; }
 #home-hero .home-hero-tagline { color: #f1c76f !important; font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; }
@@ -8249,8 +8249,8 @@ body:not(#_), body *:not(#_):not(svg):not(svg *) { font-family: 'Inter', -apple-
 #tab-events .card-stats { border: 0 !important; padding-top: 0 !important; gap: 20px !important; }
 #tab-events .stat-num { font-size: 17px !important; letter-spacing: -.02em; }
 #tab-events .stat-label { font-size: 13px !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ink-soft) !important; }
-#tab-events .card-stat.is-premium .stat-num, #tab-events .card-stat.is-premium .stat-label { color: #8a5a00 !important; }
-html:not([data-theme="light"]):not([data-theme="sepia"]) #tab-events .card-stat.is-premium :is(.stat-num, .stat-label) { color: #edc063 !important; }
+#tab-events .card-stat.is-exam .stat-num, #tab-events .card-stat.is-exam .stat-label { color: #8a5a00 !important; }
+html:not([data-theme="light"]):not([data-theme="sepia"]) #tab-events .card-stat.is-exam :is(.stat-num, .stat-label) { color: #edc063 !important; }
 #tab-events .card-cta { font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--accent) !important; }
 #tab-events .card-progress-wrap:has(.cp-label:empty) { display: none; }
 #tab-events .cp-label { font-size: 13px; color: var(--ink-soft); }
@@ -8258,7 +8258,7 @@ html:not([data-theme="light"]):not([data-theme="sepia"]) #tab-events .card-stat.
 /* ── Search ─────────────────────────────────────────────────────── */
 #topbar #event-search { height: 40px; min-height: 0; padding-block: 0 !important; border-radius: 11px !important; background: var(--bg-card) !important; border: 1px solid var(--rule) !important; box-shadow: none !important; }
 
-/* ── Premium, on the home page and under every event ────────────── */
+/* ── Mock exams, on the home page and under every event ─────────── */
 .pm-card:not([hidden]) { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 34px; align-items: center; margin: 0 0 44px; padding: 34px; border-radius: 24px; color: #f7f4f6; background: radial-gradient(520px 340px at 96% 0%, rgba(222,48,48,.4), transparent 70%), radial-gradient(420px 300px at 0% 105%, rgba(227,173,72,.22), transparent 70%), #0b0a0c; border: 1px solid rgba(241,199,111,.28); }
 .pm-card .pm-tag { font-size: 14px; font-weight: 600; color: #f1c76f; margin: 0 0 8px; }
 .pm-card h2 { font-size: clamp(23px, 3vw, 31px); font-weight: 700; line-height: 1.1; letter-spacing: -.036em; color: #fff; margin: 0 0 10px; text-wrap: balance; }
@@ -8272,12 +8272,9 @@ html:not([data-theme="light"]):not([data-theme="sepia"]) #tab-events .card-stat.
 .pm-card .pm-tile:hover { background: rgba(255,255,255,.13); }
 .pm-card .pm-tile b { display: block; font-size: 15.5px; font-weight: 600; letter-spacing: -.015em; }
 .pm-card .pm-tile span { font-size: 13.5px; line-height: 1.4; color: #cfc7d1; }
-.pm-card .pm-x { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: none; color: #cfc7d1; font-size: 22px; line-height: 1; cursor: pointer; }
 .pm-card :focus-visible { outline: 2px solid #fff !important; outline-offset: 2px; }
-#ev-premium { max-width: 1000px; margin: 46px auto 30px; }
-#sb-price.on { color: #8a5a00; }
-html:not([data-theme="light"]):not([data-theme="sepia"]) #sb-price.on { color: #edc063; }
-@media (max-width: 760px) { .pm-card:not([hidden]) { grid-template-columns: 1fr; gap: 22px; padding: 26px 20px 20px; } .pm-card .pm-tile { padding: 13px; } #ev-premium { margin: 36px 0 24px; } }
+#ev-practice { max-width: 1000px; margin: 46px auto 30px; }
+html:not([data-theme="light"]):not([data-theme="sepia"]) @media (max-width: 760px) { .pm-card:not([hidden]) { grid-template-columns: 1fr; gap: 22px; padding: 26px 20px 20px; } .pm-card .pm-tile { padding: 13px; } #ev-practice { margin: 36px 0 24px; } }
 @media print { .pm-card { display: none !important; } }
 
 @media (max-width: 768px) {

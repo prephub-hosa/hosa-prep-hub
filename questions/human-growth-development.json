@@ -1,0 +1,387 @@
+{
+ "huma-00": {
+  "q": "A child thinks a tall glass holds more juice than a wide one with the same amount. Which idea has the child not learned yet?",
+  "o": [
+   "Conservation",
+   "Object permanence",
+   "Abstract thinking",
+   "Attachment"
+  ],
+  "c": "Theories",
+  "w": "Conservation means knowing the amount stays the same when the shape changes. It usually develops around age 7."
+ },
+ "huma-01": {
+  "q": "During which stage do the major organs form?",
+  "o": [
+   "Embryonic",
+   "Germinal",
+   "Fetal",
+   "Neonatal"
+  ],
+  "c": "Prenatal",
+  "w": "The embryonic stage runs from about week 3 to week 8. It is when teratogens do the most harm."
+ },
+ "huma-02": {
+  "q": "A baby looks for a toy hidden under a blanket. What does this show?",
+  "o": [
+   "Object permanence",
+   "Conservation",
+   "Egocentrism",
+   "Stranger anxiety"
+  ],
+  "c": "Infancy",
+  "w": "The baby knows the toy still exists when it is out of sight. This starts at about 8 months."
+ },
+ "huma-03": {
+  "q": "According to Erikson, what is the main conflict of the teenage years?",
+  "o": [
+   "Identity vs. role confusion",
+   "Trust vs. mistrust",
+   "Intimacy vs. isolation",
+   "Industry vs. inferiority"
+  ],
+  "c": "Adolescence",
+  "w": "Teenagers work out who they are. Intimacy vs. isolation comes next, in young adulthood."
+ },
+ "huma-04": {
+  "q": "Which stage of grief is shown by \"If I get better, I'll never smoke again\"?",
+  "o": [
+   "Bargaining",
+   "Denial",
+   "Acceptance",
+   "Depression"
+  ],
+  "c": "Aging and death",
+  "w": "Bargaining tries to trade something for more time. The Kübler-Ross stages don't always come in order."
+ },
+ "huma-05": {
+  "q": "Which theorist described how children move from the sensorimotor to the formal operational stage?",
+  "o": [
+   "Piaget",
+   "Erikson",
+   "Kohlberg",
+   "Freud"
+  ],
+  "c": "Theories",
+  "w": "Piaget's four stages describe thinking. Erikson's eight stages describe social and emotional conflicts."
+ },
+ "huma-06": {
+  "q": "A child learns to tie shoes with help from a parent, who helps less each time. This is called:",
+  "o": [
+   "Scaffolding",
+   "Conditioning",
+   "Assimilation",
+   "Imprinting"
+  ],
+  "c": "Theories",
+  "w": "Scaffolding comes from Vygotsky's ideas about learning just beyond what a child can do alone."
+ },
+ "huma-07": {
+  "q": "A child hits a doll after watching an adult do it. Whose theory does this support?",
+  "o": [
+   "Bandura",
+   "Piaget",
+   "Freud",
+   "Kohlberg"
+  ],
+  "c": "Theories",
+  "w": "Bandura's Bobo doll study showed that children learn by watching others."
+ },
+ "huma-08": {
+  "q": "A teenager says, \"Stealing is wrong because it's against the law.\" Which level of moral reasoning is this?",
+  "o": [
+   "Conventional",
+   "Preconventional",
+   "Postconventional",
+   "Preoperational"
+  ],
+  "c": "Theories",
+  "w": "Conventional reasoning is about rules and social order. Preconventional is about punishment and reward."
+ },
+ "huma-09": {
+  "q": "Which layer of Bronfenbrenner's model includes the family and school a child deals with directly?",
+  "o": [
+   "Microsystem",
+   "Exosystem",
+   "Macrosystem",
+   "Chronosystem"
+  ],
+  "c": "Theories",
+  "w": "The microsystem is the closest layer. The macrosystem is the wider culture."
+ },
+ "huma-10": {
+  "q": "Identical twins raised apart grow up with similar personalities. This best supports the influence of:",
+  "o": [
+   "Nature",
+   "Nurture",
+   "Culture",
+   "Scaffolding"
+  ],
+  "c": "Theories",
+  "w": "Same genes in different homes points to heredity."
+ },
+ "huma-11": {
+  "q": "Which conflict comes first in Erikson's theory?",
+  "o": [
+   "Trust vs. mistrust",
+   "Autonomy vs. shame",
+   "Initiative vs. guilt",
+   "Integrity vs. despair"
+  ],
+  "c": "Theories",
+  "w": "Trust vs. mistrust is the first year of life. Integrity vs. despair is the last stage."
+ },
+ "huma-12": {
+  "q": "A toddler who knows \"dog\" calls a cow a dog. This is an example of:",
+  "o": [
+   "Assimilation",
+   "Accommodation",
+   "Conservation",
+   "Habituation"
+  ],
+  "c": "Theories",
+  "w": "Assimilation fits something new into an idea you already have. Accommodation changes the idea."
+ },
+ "huma-13": {
+  "q": "A substance that can harm a developing baby is called a:",
+  "o": [
+   "Teratogen",
+   "Pathogen",
+   "Allergen",
+   "Mutagen"
+  ],
+  "c": "Prenatal",
+  "w": "Alcohol, some medicines and rubella are teratogens."
+ },
+ "huma-14": {
+  "q": "How long is a full-term pregnancy, counted from the last menstrual period?",
+  "o": [
+   "About 40 weeks",
+   "About 32 weeks",
+   "About 36 weeks",
+   "About 44 weeks"
+  ],
+  "c": "Prenatal",
+  "w": "Birth before 37 weeks is preterm."
+ },
+ "huma-15": {
+  "q": "A newborn's APGAR score at 1 minute is 9. What does this mean?",
+  "o": [
+   "The baby is adjusting well",
+   "The baby needs resuscitation",
+   "The baby is premature",
+   "The baby has a low birth weight"
+  ],
+  "c": "Prenatal",
+  "w": "APGAR runs from 0 to 10, and 7 or more is reassuring. It is not a measure of later health or intelligence."
+ },
+ "huma-16": {
+  "q": "Which newborn is described as having a low birth weight?",
+  "o": [
+   "2,300 g",
+   "2,700 g",
+   "3,200 g",
+   "4,000 g"
+  ],
+  "c": "Prenatal",
+  "w": "Low birth weight is under 2,500 g, about 5.5 lb."
+ },
+ "huma-17": {
+  "q": "What does the \"A\" for Activity in APGAR measure?",
+  "o": [
+   "Muscle tone",
+   "Heart rate",
+   "Skin color",
+   "Breathing"
+  ],
+  "c": "Prenatal",
+  "w": "The five parts are appearance (color), pulse, grimace (reflexes), activity (muscle tone) and respiration."
+ },
+ "huma-18": {
+  "q": "You stroke a newborn's cheek and the baby turns toward your finger. Which reflex is this?",
+  "o": [
+   "Rooting",
+   "Moro",
+   "Babinski",
+   "Grasping"
+  ],
+  "c": "Infancy",
+  "w": "Rooting helps a baby find food. Moro is the startle reflex."
+ },
+ "huma-19": {
+  "q": "At about what age do most babies walk alone?",
+  "o": [
+   "12 to 15 months",
+   "4 to 6 months",
+   "7 to 9 months",
+   "24 to 30 months"
+  ],
+  "c": "Infancy",
+  "w": "Most walk soon after the first birthday. Sitting alone comes at about 6 months."
+ },
+ "huma-20": {
+  "q": "In the Strange Situation, a child is upset when the mother leaves and quickly calmed when she returns. This is:",
+  "o": [
+   "Secure attachment",
+   "Avoidant attachment",
+   "Resistant attachment",
+   "Disorganized attachment"
+  ],
+  "c": "Infancy",
+  "w": "Securely attached children use the parent as a safe base. Avoidant children seem not to care."
+ },
+ "huma-21": {
+  "q": "A healthy newborn's weight usually ______ by the first birthday.",
+  "o": [
+   "triples",
+   "doubles",
+   "stays the same",
+   "quadruples"
+  ],
+  "c": "Infancy",
+  "w": "Birth weight doubles by about 5 months and triples by about 12 months."
+ },
+ "huma-22": {
+  "q": "Motor control develops from the head down to the feet. This pattern is called:",
+  "o": [
+   "Cephalocaudal",
+   "Proximodistal",
+   "Bilateral",
+   "Dorsoventral"
+  ],
+  "c": "Infancy",
+  "w": "Cephalocaudal is head to tail. Proximodistal is from the center of the body outward."
+ },
+ "huma-23": {
+  "q": "A 3-year-old plays beside another child but not with them. This is:",
+  "o": [
+   "Parallel play",
+   "Cooperative play",
+   "Solitary play",
+   "Competitive play"
+  ],
+  "c": "Childhood",
+  "w": "Parallel play is typical of toddlers. Cooperative play, with shared goals, comes later."
+ },
+ "huma-24": {
+  "q": "Which activity is a fine motor skill?",
+  "o": [
+   "Buttoning a shirt",
+   "Kicking a ball",
+   "Climbing stairs",
+   "Hopping on one foot"
+  ],
+  "c": "Childhood",
+  "w": "Fine motor skills use the small muscles of the hands. The others use large muscles."
+ },
+ "huma-25": {
+  "q": "A child understands that a friend can believe something that isn't true. This is called:",
+  "o": [
+   "Theory of mind",
+   "Object permanence",
+   "Reversibility",
+   "Self-concept"
+  ],
+  "c": "Childhood",
+  "w": "Most children develop theory of mind at about age 4."
+ },
+ "huma-26": {
+  "q": "A teenager refuses to go out because \"everyone will stare at my pimple.\" This is the:",
+  "o": [
+   "Imaginary audience",
+   "Personal fable",
+   "Identity crisis",
+   "Peer pressure effect"
+  ],
+  "c": "Adolescence",
+  "w": "The imaginary audience is the belief that others are always watching. The personal fable is feeling unique and invincible."
+ },
+ "huma-27": {
+  "q": "Which is a secondary sex characteristic?",
+  "o": [
+   "Facial hair",
+   "Ovaries",
+   "Testes",
+   "Uterus"
+  ],
+  "c": "Adolescence",
+  "w": "Secondary characteristics are visible changes not needed for reproduction. The others are reproductive organs."
+ },
+ "huma-28": {
+  "q": "Which gland triggers puberty by releasing hormones that act on the ovaries or testes?",
+  "o": [
+   "Pituitary",
+   "Thyroid",
+   "Adrenal",
+   "Pancreas"
+  ],
+  "c": "Adolescence",
+  "w": "The pituitary releases LH and FSH after a signal from the hypothalamus."
+ },
+ "huma-29": {
+  "q": "Which kind of intelligence usually stays steady or grows with age?",
+  "o": [
+   "Crystallized",
+   "Fluid",
+   "Spatial",
+   "Processing speed"
+  ],
+  "c": "Adulthood",
+  "w": "Crystallized intelligence is stored knowledge, like vocabulary. Fluid intelligence tends to decline."
+ },
+ "huma-30": {
+  "q": "Menopause is confirmed after how long without a period?",
+  "o": [
+   "12 months",
+   "3 months",
+   "6 months",
+   "24 months"
+  ],
+  "c": "Adulthood",
+  "w": "The average age is about 51. The years of change before it are perimenopause."
+ },
+ "huma-31": {
+  "q": "A 50-year-old mentors younger workers and coaches a team. Which Erikson stage does this show?",
+  "o": [
+   "Generativity vs. stagnation",
+   "Integrity vs. despair",
+   "Intimacy vs. isolation",
+   "Initiative vs. guilt"
+  ],
+  "c": "Adulthood",
+  "w": "Generativity means caring for the next generation, the task of middle adulthood."
+ },
+ "huma-32": {
+  "q": "Which is a normal part of aging, not a disease?",
+  "o": [
+   "Needing brighter light to read",
+   "Getting lost on a familiar street",
+   "Forgetting a child's name for good",
+   "Sudden confusion"
+  ],
+  "c": "Aging and death",
+  "w": "Vision changes are expected. The others need medical attention."
+ },
+ "huma-33": {
+  "q": "Hospice care is mainly meant to:",
+  "o": [
+   "Keep a dying patient comfortable",
+   "Cure the disease",
+   "Prepare the patient for surgery",
+   "Extend life with machines"
+  ],
+  "c": "Aging and death",
+  "w": "Hospice is usually for people expected to live 6 months or less. Palliative care can start at any stage of illness."
+ },
+ "huma-34": {
+  "q": "Which theory says that staying busy and social leads to happier aging?",
+  "o": [
+   "Activity theory",
+   "Disengagement theory",
+   "Continuity theory",
+   "Wear-and-tear theory"
+  ],
+  "c": "Aging and death",
+  "w": "Disengagement theory says the opposite: that pulling back is natural."
+ }
+}
