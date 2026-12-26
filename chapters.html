@@ -3,13 +3,7 @@
 <head>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✚</text></svg>">
 <script>try{if(!localStorage.getItem("hosa-theme-default-light")){localStorage.setItem("hosa-theme-default-light","1");if(localStorage.getItem("hosa-theme")==="dark")localStorage.removeItem("hosa-theme");}var t=localStorage.getItem("hosa-theme")||"light";if(t!=="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-S4BPXCT41X"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-S4BPXCT41X');
-</script>
+<script src="analytics.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.json">
@@ -36,12 +30,12 @@
 <style>
   :root {
     --bg: #fafafa; --bg-card: #ffffff; --ink: #111111; --ink-soft: #5a5a5a;
-    --ink-faint: #8a8a8a; --rule: rgba(17,17,17,0.10); --accent: #b91c1c;
+    --ink-faint: #6b6b6b; --rule: rgba(17,17,17,0.10); --accent: #b91c1c;
   }
-  :root[data-theme="sepia"] { --bg:#f3ead6; --bg-card:#fbf5e7; --ink:#2b2213; --ink-soft:#5b4c33; --ink-faint:#8a7857; --rule:#ddd0b4; --accent:#9a3412; }
+  :root[data-theme="sepia"] { --bg:#f3ead6; --bg-card:#fbf5e7; --ink:#2b2213; --ink-soft:#5b4c33; --ink-faint:#6d5d40; --rule:#ddd0b4; --accent:#9a3412; }
   html:not([data-theme]) {
     --bg:#050505; --bg-card:#121212; --ink:#ffffff; --ink-soft:#b5b5b5;
-    --ink-faint:#7c7c7c; --rule:#262626; --accent:#ef4444;
+    --ink-faint:#949494; --rule:#262626; --accent:#ef4444;
   }
   * { box-sizing: border-box; }
   body {
@@ -363,7 +357,7 @@
       <input id="ch-school" class="inp" type="text" placeholder="Diamond Bar High School" maxlength="120" autocomplete="organization">
     </div>
     <div class="fg">
-      <label class="lbl" for="ch-name">Chapter name <span style="font-variant:normal;letter-spacing:0;opacity:.6;">(if different)</span></label>
+      <label class="lbl" for="ch-name">Chapter name <span style="font-variant:normal;letter-spacing:0;">(if different)</span></label>
       <input id="ch-name" class="inp" type="text" placeholder="Diamond Bar HOSA" maxlength="120">
     </div>
     <div class="fg">
@@ -390,6 +384,7 @@
       <input id="ch-email" class="inp" type="email" placeholder="you@school.edu" autocomplete="email">
       <p class="hint">Only used to send your chapter link and dashboard access. Nothing else.</p>
     </div>
+    <p class="hint" style="margin-bottom:12px;">Your name and email go only to the person who runs the site. The chapter and school names are public. <a href="legal.html#privacy">Privacy</a></p>
     <button class="btn" id="ch-submit" type="button">Create our chapter link →</button>
     <div class="err" id="ch-error"></div>
   </div>
@@ -441,7 +436,7 @@
   </div>
 
   <div class="foot">
-    Questions? Use the feedback button on any page. HOSA Prep Hub is a student-built study tool and is not affiliated with or endorsed by HOSA&ndash;Future Health Professionals.
+    Questions? Use the feedback button on any page. HOSA Prep Hub is a student-built study tool and is not affiliated with or endorsed by HOSA&ndash;Future Health Professionals. <a href="legal.html">Terms, refunds and privacy</a>
   </div>
 </div>
 

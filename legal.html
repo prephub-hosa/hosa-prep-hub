@@ -2,13 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-S4BPXCT41X"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-S4BPXCT41X');
-</script>
+<script src="analytics.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms, refunds and privacy — HOSA Prep Hub</title>
 <meta name="description" content="The terms for HOSA Prep Hub and Premium, how refunds work, and what we store.">
@@ -21,12 +15,12 @@
 <style>
   :root {
     --bg: #fafafa; --bg-card: #ffffff; --ink: #111111; --ink-soft: #5a5a5a;
-    --ink-faint: #8a8a8a; --rule: rgba(17,17,17,0.10); --accent: #b91c1c;
+    --ink-faint: #6b6b6b; --rule: rgba(17,17,17,0.10); --accent: #b91c1c;
   }
-  :root[data-theme="sepia"] { --bg:#f3ead6; --bg-card:#fbf5e7; --ink:#2b2213; --ink-soft:#5b4c33; --ink-faint:#8a7857; --rule:#ddd0b4; --accent:#9a3412; }
+  :root[data-theme="sepia"] { --bg:#f3ead6; --bg-card:#fbf5e7; --ink:#2b2213; --ink-soft:#5b4c33; --ink-faint:#6d5d40; --rule:#ddd0b4; --accent:#9a3412; }
   html:not([data-theme]) {
     --bg:#050505; --bg-card:#121212; --ink:#ffffff; --ink-soft:#b5b5b5;
-    --ink-faint:#7c7c7c; --rule:#262626; --accent:#ef4444;
+    --ink-faint:#949494; --rule:#262626; --accent:#ef4444;
   }
   * { box-sizing: border-box; }
   body {
@@ -112,15 +106,20 @@
   <h2 id="privacy">Privacy</h2>
   <p>What we store, and why:</p>
   <ul>
-    <li><strong>Your account:</strong> email, name, username, school and study progress, so it follows you between devices.</li>
+    <li><strong>Your account:</strong> email, username and study progress, plus your name and school if you add them, so it all follows you between devices.</li>
     <li><strong>Public parts:</strong> your username, XP and chapter appear on the leaderboard, which anyone can see. Your chapter can read what you post in its chat.</li>
     <li><strong>Without an account:</strong> progress stays in your browser. We also store a random ID with a summary of your activity, and any name or school you give us.</li>
     <li><strong>Payments:</strong> Stripe takes the payment and uses your billing address to work out tax. We never see your card number. We store that you paid, when, and how much.</li>
-    <li><strong>Visits:</strong> we count page views, and use Google Analytics to see how the site is used. The home page shows site-wide totals, never anything about one person.</li>
+    <li><strong>Visits:</strong> we count page views, and use Google Analytics (outside Europe and the UK) to see how the site is used. The home page shows site-wide totals, never anything about one person.</li>
     <li><strong>Feedback:</strong> what you write, your email if you give it, and basic browser details.</li>
   </ul>
-  <p>The site uses Google Firebase for accounts and data, Stripe for payments, and Cloudflare or Vercel for hosting. We don&rsquo;t sell your information or show ads.</p>
+  <p>The site uses Google Firebase for accounts and data, Stripe and Link for payments, Google Analytics, Google Fonts, and Cloudflare or Vercel for hosting. Like any website you load, they can see your IP address and browser type. We don&rsquo;t sell your information or show ads.</p>
+  <p>We keep your account and progress until you ask us to delete them. The account isn&rsquo;t for children under 13, and if we learn one signed up we&rsquo;ll delete it.</p>
   <p>To see or delete your information, use the feedback button on any page and include the email on your account. Parents and guardians can ask for their child.</p>
+
+  <h2 id="cookies">Cookies</h2>
+  <p>Google Analytics sets cookies (their names start with <code>_ga</code>) that count visits and show which pages get used. We keep its advertising features off. It doesn&rsquo;t load if you&rsquo;re in Europe or the UK, or if your browser sends a Do Not Track or Global Privacy Control signal. You can also block it with <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google&rsquo;s opt-out add-on</a>.</p>
+  <p>Your browser&rsquo;s storage also keeps your sign-in, theme, study progress and a random visitor ID, so the site works. Clearing your browser data removes them. If you study without an account, that erases your progress.</p>
 
   <h2 id="contact">Contact</h2>
   <p>Questions about an order, a refund or the site? Use the feedback button on any page and leave your email so we can reply. For help with a payment, you can also contact <a href="https://support.link.com/topics/sold-through-link" rel="noopener">Link support</a>.</p>
