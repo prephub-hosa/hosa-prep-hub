@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="analytics.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock Exams — HOSA Prep Hub</title>
+<meta name="description" content="Free mock exams for all 91 events, exam-style questions with explanations, weak spot drills, audio review and a daily plan to your HOSA competition date.">
+<script>try{var t=localStorage.getItem('hosa-theme');if(t!=='dark')document.documentElement.setAttribute('data-theme',t||'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="practice.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><i>✚</i> HOSA Prep Hub</a>
+  <a class="back" href="index.html">Back to the site</a>
+</div></header>
+
+<main>
+  <div id="app" aria-live="polite"><p class="sub wrap" style="padding-top:30px">Loading&hellip;</p></div>
+  <div class="foot wrap">
+    HOSA Prep Hub is a student-built study tool. It is not affiliated with or endorsed by HOSA&ndash;Future Health Professionals. Practice questions are original and are not real HOSA test questions.
+    &nbsp;<a href="legal.html#terms">Terms</a> &middot; <a href="legal.html#privacy">Privacy</a> &middot; <a href="legal.html#contact">Contact</a>
+  </div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="terms.js"></script>
+<script src="practice-events.js"></script>
+<script src="practice-tools.js"></script>
+<script src="practice.js"></script>
+<script src="pwa.js" defer></script>
+<script src="feedback-widget.js" defer></script>
+<script id="hosa-analytics">
+(function(){
+  var PAGE_KEY=(function(){var p=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');return(!p||p==='index')?'home':p;})();
+  var t0=Date.now();
+  var today=new Date().toISOString().slice(0,10);
+  var vid=localStorage.getItem('hosa-guest-id');
+  if(!vid){vid='g-'+Math.random().toString(36).slice(2,9)+Date.now().toString(36);localStorage.setItem('hosa-guest-id',vid);}
+  var ua=navigator.userAgent;
+  var dev=/Mobi|Android/i.test(ua)?'mobile':/iPad|Tablet/i.test(ua)?'tablet':'desktop';
+  var ref=document.referrer,src='direct';
+  if(ref){if(/google\./i.test(ref))src='google';else if(/bing\.|yahoo\./i.test(ref))src='search';else if(/instagram\.|facebook\.|twitter\.|tiktok\.|reddit\./i.test(ref))src='social';else src='other';}
+  var pushed=false;
+  function push(uid){
+    if(pushed)return;pushed=true;
+    var id=uid||vid;
+    var inc=firebase.database.ServerValue.increment(1);
+    var u={};
+    u['analytics/pv/'+today+'/'+PAGE_KEY]=inc;
+    u['analytics/vis/'+today+'/'+id]=true;
+    u['analytics/vis-alltime/'+id]=true;
+    u['analytics/dev/'+today+'/'+dev]=inc;
+    u['analytics/src/'+today+'/'+src]=inc;
+    firebase.database().ref().update(u).catch(function(){});
+  }
+  firebase.auth().onAuthStateChanged(function(user){push(user?user.uid:null);});
+  setTimeout(function(){push(null);},4000);
+  window.addEventListener('pagehide',function(){
+    var dur=Math.round((Date.now()-t0)/1000);
+    if(dur<5)return;
+    var id=(firebase.auth().currentUser||{}).uid||vid;
+    firebase.database().ref('analytics/sess').push({id:id,page:PAGE_KEY,sec:dur,dev:dev,src:src,ts:new Date().toISOString()}).catch(function(){});
+  });
+})();
+</script>
+</body>
+</html>

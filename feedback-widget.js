@@ -58,6 +58,7 @@
         '<button type="button" id="fb-cancel" style="padding:9px 18px;background:transparent;color:var(--ink-soft,#9a948c);border:1px solid var(--rule,#302d28);border-radius:4px;cursor:pointer;font-family:inherit;font-size:14px;">Cancel</button>' +
         '<button type="button" id="fb-submit" style="padding:9px 20px;background:#c9372d;color:#fff;border:none;border-radius:4px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;">Send →</button>' +
       '</div>' +
+      '<div style="margin-top:12px;font-size:12.5px;color:var(--ink-soft,#9a948c);">This goes to the person who runs the site. <a href="legal.html#privacy" style="color:inherit;">Privacy and terms</a></div>' +
       '<div id="fb-status" style="margin-top:14px;font-size:13px;min-height:18px;"></div>' +
     '</div>';
 

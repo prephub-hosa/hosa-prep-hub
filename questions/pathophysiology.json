@@ -1,0 +1,420 @@
+{
+ "path-00": {
+  "q": "A 60-year-old has crushing chest pain radiating to the left arm and an elevated troponin. Which condition is most likely?",
+  "o": [
+   "Myocardial infarction",
+   "Stable angina",
+   "Pericarditis",
+   "Aortic stenosis"
+  ],
+  "c": "Cardiovascular",
+  "w": "Troponin is released when heart muscle dies. Stable angina causes chest pain without cell death, so troponin stays normal."
+ },
+ "path-01": {
+  "q": "A teenager has weight loss, extreme thirst, frequent urination and fruity-smelling breath. These suggest:",
+  "o": [
+   "Diabetic ketoacidosis",
+   "Hypoglycemia",
+   "Hypothyroidism",
+   "Cushing syndrome"
+  ],
+  "c": "Endocrine",
+  "w": "Without insulin, the body burns fat and makes ketones, which smell fruity and make the blood acidic."
+ },
+ "path-02": {
+  "q": "Which change is typical of emphysema?",
+  "o": [
+   "Destruction of alveolar walls",
+   "Fluid in the pleural space",
+   "Reversible airway spasm",
+   "Collapse of the trachea"
+  ],
+  "c": "Respiratory",
+  "w": "Emphysema destroys alveolar walls, reducing surface area for gas exchange. Reversible spasm describes asthma."
+ },
+ "path-03": {
+  "q": "A patient suddenly has right-sided weakness and cannot speak. Where is the stroke most likely located?",
+  "o": [
+   "Left cerebral hemisphere",
+   "Right cerebral hemisphere",
+   "Cerebellum",
+   "Spinal cord"
+  ],
+  "c": "Neurological",
+  "w": "Each hemisphere controls the opposite side of the body, and language is usually on the left."
+ },
+ "path-04": {
+  "q": "Which finding is most typical of nephrotic syndrome?",
+  "o": [
+   "Heavy protein loss in urine",
+   "Glucose in urine",
+   "Bacteria in urine",
+   "Very dilute urine"
+  ],
+  "c": "Renal",
+  "w": "Damaged glomeruli leak protein. Low blood albumin then causes edema."
+ },
+ "path-05": {
+  "q": "Sickle cell disease causes pain crises mainly because the misshapen cells:",
+  "o": [
+   "Block small blood vessels",
+   "Carry too much oxygen",
+   "Attack the joints",
+   "Multiply uncontrollably"
+  ],
+  "c": "Hematologic",
+  "w": "Rigid sickled cells obstruct small vessels, so the tissue beyond them is starved of oxygen."
+ },
+ "path-06": {
+  "q": "Pain that begins near the navel and moves to the right lower abdomen, with fever, suggests:",
+  "o": [
+   "Appendicitis",
+   "Cholecystitis",
+   "Pancreatitis",
+   "Diverticulitis"
+  ],
+  "c": "Gastrointestinal",
+  "w": "This migration of pain is classic for appendicitis. Diverticulitis usually hurts in the left lower abdomen."
+ },
+ "path-07": {
+  "q": "Which disease is an autoimmune attack on the joint lining?",
+  "o": [
+   "Rheumatoid arthritis",
+   "Osteoarthritis",
+   "Gout",
+   "Osteoporosis"
+  ],
+  "c": "Musculoskeletal",
+  "w": "Rheumatoid arthritis inflames the synovium. Osteoarthritis is mostly wear of cartilage and gout is caused by uric acid crystals."
+ },
+ "path-08": {
+  "q": "A patient with heart failure has crackles in the lungs and shortness of breath lying flat. Which side is mainly failing?",
+  "o": [
+   "Left ventricle",
+   "Right ventricle",
+   "Right atrium",
+   "Tricuspid valve"
+  ],
+  "c": "Cardiovascular",
+  "w": "When the left ventricle fails, blood backs up into the lungs. Right-sided failure backs up into the body, causing leg swelling."
+ },
+ "path-09": {
+  "q": "Swollen ankles, distended neck veins and an enlarged liver point to:",
+  "o": [
+   "Right-sided heart failure",
+   "Left-sided heart failure",
+   "Aortic aneurysm",
+   "Atrial fibrillation"
+  ],
+  "c": "Cardiovascular",
+  "w": "Blood backs up into the systemic veins when the right ventricle cannot pump it forward."
+ },
+ "path-10": {
+  "q": "Untreated strep throat can lead to damage of the heart valves through:",
+  "o": [
+   "Rheumatic fever",
+   "Kawasaki disease",
+   "Scurvy",
+   "Marfan syndrome"
+  ],
+  "c": "Cardiovascular",
+  "w": "Antibodies made against strep can cross-react with heart tissue, most often the mitral valve."
+ },
+ "path-11": {
+  "q": "An irregularly irregular pulse with no clear P waves on ECG indicates:",
+  "o": [
+   "Atrial fibrillation",
+   "Sinus bradycardia",
+   "Ventricular fibrillation",
+   "Heart block"
+  ],
+  "c": "Cardiovascular",
+  "w": "The atria quiver instead of contracting. Blood can pool and clot, which raises stroke risk."
+ },
+ "path-12": {
+  "q": "Long-term high blood pressure most directly causes the left ventricle to:",
+  "o": [
+   "Thicken",
+   "Thin out immediately",
+   "Stop filling",
+   "Shrink"
+  ],
+  "c": "Cardiovascular",
+  "w": "Pumping against high resistance makes the muscle hypertrophy, as any overworked muscle does."
+ },
+ "path-13": {
+  "q": "A patient has weight gain, cold intolerance, fatigue and dry skin. Which lab result fits?",
+  "o": [
+   "High TSH and low T4",
+   "Low TSH and high T4",
+   "High cortisol",
+   "Low insulin"
+  ],
+  "c": "Endocrine",
+  "w": "These are signs of primary hypothyroidism. The pituitary raises TSH to push the failing thyroid."
+ },
+ "path-14": {
+  "q": "Bulging eyes, weight loss and heat intolerance are typical of:",
+  "o": [
+   "Graves disease",
+   "Hashimoto thyroiditis",
+   "Addison disease",
+   "Acromegaly"
+  ],
+  "c": "Endocrine",
+  "w": "Graves disease is an autoimmune cause of hyperthyroidism."
+ },
+ "path-15": {
+  "q": "Type 2 diabetes begins mainly as:",
+  "o": [
+   "Resistance to insulin",
+   "Autoimmune destruction of beta cells",
+   "A lack of glucagon",
+   "Pancreatic infection"
+  ],
+  "c": "Endocrine",
+  "w": "Cells respond poorly to insulin. Autoimmune beta cell destruction is type 1."
+ },
+ "path-16": {
+  "q": "Bronze skin, low blood pressure and fatigue suggest too little cortisol, as in:",
+  "o": [
+   "Addison disease",
+   "Cushing syndrome",
+   "Graves disease",
+   "Diabetes insipidus"
+  ],
+  "c": "Endocrine",
+  "w": "The adrenal cortex fails. High ACTH contributes to the darkened skin."
+ },
+ "path-17": {
+  "q": "A patient passes large amounts of very dilute urine but has normal blood sugar. The problem is probably with:",
+  "o": [
+   "Antidiuretic hormone",
+   "Insulin",
+   "Thyroxine",
+   "Epinephrine"
+  ],
+  "c": "Endocrine",
+  "w": "Diabetes insipidus results from too little ADH or a kidney that ignores it."
+ },
+ "path-18": {
+  "q": "During an asthma attack, air is trapped mainly because of:",
+  "o": [
+   "Bronchospasm and mucus in the airways",
+   "Alveolar wall destruction",
+   "Fluid around the lungs",
+   "Scarring of lung tissue"
+  ],
+  "c": "Respiratory",
+  "w": "Narrowed, inflamed airways make it hard to exhale, which produces wheezing."
+ },
+ "path-19": {
+  "q": "A tall, thin 20-year-old has sudden sharp chest pain and no breath sounds on one side. This suggests:",
+  "o": [
+   "Spontaneous pneumothorax",
+   "Pneumonia",
+   "Asthma",
+   "Pulmonary edema"
+  ],
+  "c": "Respiratory",
+  "w": "Air enters the pleural space and the lung collapses, so no air movement is heard there."
+ },
+ "path-20": {
+  "q": "After long bed rest, a patient has sudden shortness of breath and chest pain. The most likely cause is a clot that travelled from the:",
+  "o": [
+   "Deep veins of the leg",
+   "Coronary arteries",
+   "Carotid artery",
+   "Left atrium"
+  ],
+  "c": "Respiratory",
+  "w": "Most pulmonary emboli begin as deep vein thromboses in the leg or pelvis."
+ },
+ "path-21": {
+  "q": "Cystic fibrosis produces thick mucus because of a defect in the transport of:",
+  "o": [
+   "Chloride",
+   "Iron",
+   "Calcium",
+   "Glucose"
+  ],
+  "c": "Respiratory",
+  "w": "The CFTR channel fails to move chloride normally, so less water enters the secretions."
+ },
+ "path-22": {
+  "q": "Resting tremor, rigidity and slow movement result from the loss of which neurotransmitter?",
+  "o": [
+   "Dopamine",
+   "Acetylcholine",
+   "Serotonin",
+   "GABA"
+  ],
+  "c": "Neurological",
+  "w": "Parkinson disease destroys dopamine-producing cells in the substantia nigra."
+ },
+ "path-23": {
+  "q": "Multiple sclerosis damages:",
+  "o": [
+   "Myelin in the central nervous system",
+   "The neuromuscular junction",
+   "Peripheral muscle fibers",
+   "Cerebral arteries"
+  ],
+  "c": "Neurological",
+  "w": "Loss of myelin slows or blocks nerve signals. Myasthenia gravis affects the neuromuscular junction."
+ },
+ "path-24": {
+  "q": "Fever, severe headache and a stiff neck should raise immediate concern for:",
+  "o": [
+   "Meningitis",
+   "Migraine",
+   "Bell palsy",
+   "Concussion"
+  ],
+  "c": "Neurological",
+  "w": "Inflamed meninges cause neck stiffness. Bacterial meningitis can be fatal within hours."
+ },
+ "path-25": {
+  "q": "Drooping eyelids and weakness that worsen with use and improve with rest suggest:",
+  "o": [
+   "Myasthenia gravis",
+   "Muscular dystrophy",
+   "Parkinson disease",
+   "Sciatica"
+  ],
+  "c": "Neurological",
+  "w": "Antibodies block acetylcholine receptors, so muscles tire with repeated use."
+ },
+ "path-26": {
+  "q": "A patient's potassium is dangerously high because of kidney failure. The greatest immediate danger is:",
+  "o": [
+   "Cardiac arrhythmia",
+   "Bone fracture",
+   "Jaundice",
+   "Hearing loss"
+  ],
+  "c": "Renal",
+  "w": "High potassium disrupts the electrical activity of the heart."
+ },
+ "path-27": {
+  "q": "Sudden, severe flank pain radiating to the groin with blood in the urine suggests:",
+  "o": [
+   "Kidney stone",
+   "Cystitis",
+   "Glomerulonephritis",
+   "Kidney cyst"
+  ],
+  "c": "Renal",
+  "w": "A stone stretching the ureter causes waves of intense pain called renal colic."
+ },
+ "path-28": {
+  "q": "People with chronic kidney disease often become anemic because the kidneys make less:",
+  "o": [
+   "Erythropoietin",
+   "Aldosterone",
+   "Bile",
+   "Vitamin K"
+  ],
+  "c": "Renal",
+  "w": "Erythropoietin signals bone marrow to make red blood cells."
+ },
+ "path-29": {
+  "q": "Pale skin, fatigue and small, pale red cells on a smear suggest:",
+  "o": [
+   "Iron deficiency anemia",
+   "Vitamin B12 deficiency",
+   "Hemophilia",
+   "Polycythemia"
+  ],
+  "c": "Hematologic",
+  "w": "Too little iron means too little hemoglobin, so cells are microcytic and hypochromic. B12 deficiency makes large cells."
+ },
+ "path-30": {
+  "q": "Hemophilia A is a deficiency of:",
+  "o": [
+   "Clotting factor VIII",
+   "Clotting factor IX",
+   "Platelets",
+   "Vitamin K"
+  ],
+  "c": "Hematologic",
+  "w": "Factor IX deficiency is hemophilia B. Both are X-linked and mostly affect males."
+ },
+ "path-31": {
+  "q": "Pernicious anemia occurs because the stomach fails to make:",
+  "o": [
+   "Intrinsic factor",
+   "Hydrochloric acid only",
+   "Pepsin",
+   "Gastrin"
+  ],
+  "c": "Hematologic",
+  "w": "Without intrinsic factor, vitamin B12 cannot be absorbed in the ileum."
+ },
+ "path-32": {
+  "q": "Most peptic ulcers not caused by NSAIDs are associated with:",
+  "o": [
+   "Helicobacter pylori",
+   "Escherichia coli",
+   "Spicy food",
+   "Clostridioides difficile"
+  ],
+  "c": "Gastrointestinal",
+  "w": "H. pylori weakens the protective mucus lining. Treatment includes antibiotics."
+ },
+ "path-33": {
+  "q": "Which feature distinguishes Crohn disease from ulcerative colitis?",
+  "o": [
+   "It can affect any part of the digestive tract",
+   "It is limited to the colon",
+   "It affects only the inner lining",
+   "It always begins in the rectum"
+  ],
+  "c": "Gastrointestinal",
+  "w": "Crohn disease can skip areas anywhere from mouth to anus and involves the full wall thickness."
+ },
+ "path-34": {
+  "q": "A patient with cirrhosis has a swollen, fluid-filled abdomen. This is:",
+  "o": [
+   "Ascites",
+   "Ileus",
+   "Hernia",
+   "Peritonitis"
+  ],
+  "c": "Gastrointestinal",
+  "w": "Portal hypertension and low albumin push fluid into the abdominal cavity."
+ },
+ "path-35": {
+  "q": "Severe upper abdominal pain radiating to the back with high lipase suggests:",
+  "o": [
+   "Acute pancreatitis",
+   "Hepatitis",
+   "Gastritis",
+   "Appendicitis"
+  ],
+  "c": "Gastrointestinal",
+  "w": "Digestive enzymes activate inside the pancreas. Gallstones and alcohol are the common causes."
+ },
+ "path-36": {
+  "q": "A sudden, red, extremely painful big toe with uric acid crystals in the joint fluid is:",
+  "o": [
+   "Gout",
+   "Bursitis",
+   "Osteomyelitis",
+   "Rheumatoid arthritis"
+  ],
+  "c": "Musculoskeletal",
+  "w": "Uric acid crystals trigger intense inflammation, most often in the big toe."
+ },
+ "path-37": {
+  "q": "An older woman breaks a hip after a minor fall. Which underlying condition is most likely?",
+  "o": [
+   "Osteoporosis",
+   "Rickets",
+   "Osteomyelitis",
+   "Scoliosis"
+  ],
+  "c": "Musculoskeletal",
+  "w": "Low bone density makes bones fragile. Falling estrogen after menopause speeds bone loss."
+ }
+}

@@ -1,0 +1,387 @@
+{
+ "medi-00": {
+  "q": "A patient weighs 154 lb. What is the weight in kilograms?",
+  "o": [
+   "70 kg",
+   "77 kg",
+   "339 kg",
+   "64 kg"
+  ],
+  "c": "Conversions",
+  "w": "Divide pounds by 2.2: 154 ÷ 2.2 = 70 kg. Multiplying by 2.2 gives 339 kg, which is a clue you went the wrong way."
+ },
+ "medi-01": {
+  "q": "The order is 0.5 g of a drug. Tablets are 250 mg each. How many tablets do you give?",
+  "o": [
+   "2 tablets",
+   "0.5 tablet",
+   "4 tablets",
+   "5 tablets"
+  ],
+  "c": "Dosage",
+  "w": "Match the units first: 0.5 g = 500 mg. Then 500 ÷ 250 = 2 tablets."
+ },
+ "medi-02": {
+  "q": "An IV of 1,000 mL runs over 8 hours. What rate goes on the pump?",
+  "o": [
+   "125 mL/hr",
+   "80 mL/hr",
+   "250 mL/hr",
+   "100 mL/hr"
+  ],
+  "c": "IV rates",
+  "w": "Volume ÷ time: 1,000 ÷ 8 = 125 mL/hr."
+ },
+ "medi-03": {
+  "q": "A thermometer reads 39°C. What is this in Fahrenheit?",
+  "o": [
+   "102.2°F",
+   "98.6°F",
+   "100.4°F",
+   "106.2°F"
+  ],
+  "c": "Temperature",
+  "w": "Multiply by 1.8 and add 32: 39 × 1.8 = 70.2, and 70.2 + 32 = 102.2°F."
+ },
+ "medi-04": {
+  "q": "How many grams of dextrose are in 500 mL of a 5% dextrose solution?",
+  "o": [
+   "25 g",
+   "5 g",
+   "50 g",
+   "2.5 g"
+  ],
+  "c": "Percentages",
+  "w": "5% means 5 g in every 100 mL. 500 mL holds five of those: 5 × 5 = 25 g."
+ },
+ "medi-05": {
+  "q": "How many milliliters are in 3 tablespoons?",
+  "o": [
+   "45 mL",
+   "15 mL",
+   "30 mL",
+   "90 mL"
+  ],
+  "c": "Conversions",
+  "w": "One tablespoon is 15 mL, so 3 × 15 = 45 mL."
+ },
+ "medi-06": {
+  "q": "A patient drinks 12 fluid ounces of juice. What is recorded on the intake sheet?",
+  "o": [
+   "360 mL",
+   "240 mL",
+   "120 mL",
+   "300 mL"
+  ],
+  "c": "Conversions",
+  "w": "One fluid ounce is 30 mL, so 12 × 30 = 360 mL."
+ },
+ "medi-07": {
+  "q": "A tablet is labeled 0.125 mg. How many micrograms is that?",
+  "o": [
+   "125 mcg",
+   "12.5 mcg",
+   "1,250 mcg",
+   "1.25 mcg"
+  ],
+  "c": "Conversions",
+  "w": "1 mg = 1,000 mcg. Move the decimal three places right: 0.125 mg = 125 mcg."
+ },
+ "medi-08": {
+  "q": "A patient is 5 feet 6 inches tall. What is the height in centimeters, to the nearest whole number?",
+  "o": [
+   "168 cm",
+   "142 cm",
+   "165 cm",
+   "172 cm"
+  ],
+  "c": "Conversions",
+  "w": "5 ft 6 in is 66 inches. 66 × 2.54 = 167.6, which rounds to 168 cm."
+ },
+ "medi-09": {
+  "q": "A newborn weighs 3,400 g. What is the weight in pounds, to the nearest tenth?",
+  "o": [
+   "7.5 lb",
+   "3.4 lb",
+   "1.5 lb",
+   "6.8 lb"
+  ],
+  "c": "Conversions",
+  "w": "3,400 g = 3.4 kg. 3.4 × 2.2 = 7.48, which rounds to 7.5 lb."
+ },
+ "medi-10": {
+  "q": "The order is 375 mg. The liquid is 125 mg per 5 mL. How many milliliters do you give?",
+  "o": [
+   "15 mL",
+   "3 mL",
+   "10 mL",
+   "25 mL"
+  ],
+  "c": "Dosage",
+  "w": "375 ÷ 125 = 3 doses of 5 mL each, so 3 × 5 = 15 mL. Stopping at 3 is the common mistake."
+ },
+ "medi-11": {
+  "q": "A child weighs 20 kg. The order is 15 mg/kg per dose. How much is one dose?",
+  "o": [
+   "300 mg",
+   "150 mg",
+   "35 mg",
+   "200 mg"
+  ],
+  "c": "Dosage",
+  "w": "Weight × dose per kilogram: 20 × 15 = 300 mg."
+ },
+ "medi-12": {
+  "q": "A child weighs 33 lb. The order is 10 mg/kg per dose. How much is one dose?",
+  "o": [
+   "150 mg",
+   "330 mg",
+   "726 mg",
+   "100 mg"
+  ],
+  "c": "Dosage",
+  "w": "Convert first: 33 ÷ 2.2 = 15 kg. Then 15 × 10 = 150 mg. Using pounds gives 330 mg, a serious overdose."
+ },
+ "medi-13": {
+  "q": "A patient gets 40 mg/kg/day in 4 equal doses. The patient weighs 25 kg. How much is each dose?",
+  "o": [
+   "250 mg",
+   "1,000 mg",
+   "160 mg",
+   "400 mg"
+  ],
+  "c": "Dosage",
+  "w": "Daily total: 40 × 25 = 1,000 mg. Divide by 4 doses: 250 mg."
+ },
+ "medi-14": {
+  "q": "Heparin 5,000 units is ordered. The vial holds 10,000 units per mL. How much do you draw up?",
+  "o": [
+   "0.5 mL",
+   "2 mL",
+   "0.05 mL",
+   "5 mL"
+  ],
+  "c": "Dosage",
+  "w": "Ordered ÷ on hand: 5,000 ÷ 10,000 = 0.5 mL."
+ },
+ "medi-15": {
+  "q": "The order is 0.75 mg. Scored tablets are 0.5 mg. How many tablets do you give?",
+  "o": [
+   "1.5 tablets",
+   "0.5 tablet",
+   "1 tablet",
+   "2.5 tablets"
+  ],
+  "c": "Dosage",
+  "w": "0.75 ÷ 0.5 = 1.5. Half tablets are fine here because the tablets are scored."
+ },
+ "medi-16": {
+  "q": "A drug is taken 500 mg every 6 hours. What is the total in 24 hours?",
+  "o": [
+   "2 g",
+   "1.5 g",
+   "3 g",
+   "500 mg"
+  ],
+  "c": "Dosage",
+  "w": "Every 6 hours is 4 doses a day: 4 × 500 = 2,000 mg, or 2 g."
+ },
+ "medi-17": {
+  "q": "An IV runs at 125 mL/hr with 15 gtt/mL tubing. What is the drip rate?",
+  "o": [
+   "31 gtt/min",
+   "125 gtt/min",
+   "8 gtt/min",
+   "21 gtt/min"
+  ],
+  "c": "IV rates",
+  "w": "125 × 15 ÷ 60 = 31.25, rounded to 31. Drops are always whole numbers."
+ },
+ "medi-18": {
+  "q": "With microdrip tubing (60 gtt/mL), an IV runs at 50 mL/hr. What is the drip rate?",
+  "o": [
+   "50 gtt/min",
+   "60 gtt/min",
+   "25 gtt/min",
+   "83 gtt/min"
+  ],
+  "c": "IV rates",
+  "w": "50 × 60 ÷ 60 = 50. With microdrip tubing, gtt/min always equals mL/hr."
+ },
+ "medi-19": {
+  "q": "A 100 mL antibiotic must run in 30 minutes. What rate goes on the pump?",
+  "o": [
+   "200 mL/hr",
+   "100 mL/hr",
+   "50 mL/hr",
+   "300 mL/hr"
+  ],
+  "c": "IV rates",
+  "w": "Pumps run in mL per hour. 100 mL in half an hour is 100 ÷ 0.5 = 200 mL/hr."
+ },
+ "medi-20": {
+  "q": "A 1,000 mL bag starts at 0800 and runs at 100 mL/hr. When will it be empty?",
+  "o": [
+   "1800",
+   "1600",
+   "2000",
+   "1000"
+  ],
+  "c": "IV rates",
+  "w": "1,000 ÷ 100 = 10 hours. 0800 plus 10 hours is 1800, or 6:00 p.m."
+ },
+ "medi-21": {
+  "q": "500 mL runs over 4 hours with 20 gtt/mL tubing. What is the drip rate?",
+  "o": [
+   "42 gtt/min",
+   "125 gtt/min",
+   "21 gtt/min",
+   "10 gtt/min"
+  ],
+  "c": "IV rates",
+  "w": "500 × 20 = 10,000 drops over 240 minutes. 10,000 ÷ 240 = 41.7, rounded to 42."
+ },
+ "medi-22": {
+  "q": "Convert 2:45 p.m. to 24-hour time.",
+  "o": [
+   "1445",
+   "0245",
+   "1245",
+   "1545"
+  ],
+  "c": "Time",
+  "w": "After noon, add 12 to the hour: 2 + 12 = 14, so 1445."
+ },
+ "medi-23": {
+  "q": "A drug is given at 2200 and is due again in 8 hours. When is the next dose?",
+  "o": [
+   "0600",
+   "0800",
+   "3000",
+   "0500"
+  ],
+  "c": "Time",
+  "w": "2200 plus 2 hours is midnight. Six more hours is 0600."
+ },
+ "medi-24": {
+  "q": "A patient's temperature is 101.3°F. What is this in Celsius?",
+  "o": [
+   "38.5°C",
+   "37.0°C",
+   "39.5°C",
+   "40.1°C"
+  ],
+  "c": "Temperature",
+  "w": "Subtract 32, then divide by 1.8: 69.3 ÷ 1.8 = 38.5°C."
+ },
+ "medi-25": {
+  "q": "A 10 lb weight loss from 200 lb is what percent of body weight?",
+  "o": [
+   "5%",
+   "10%",
+   "20%",
+   "2%"
+  ],
+  "c": "Percentages",
+  "w": "Part ÷ whole × 100: 10 ÷ 200 × 100 = 5%."
+ },
+ "medi-26": {
+  "q": "How many grams of sodium chloride are in 1,000 mL of 0.9% normal saline?",
+  "o": [
+   "9 g",
+   "0.9 g",
+   "90 g",
+   "0.09 g"
+  ],
+  "c": "Percentages",
+  "w": "0.9% means 0.9 g in every 100 mL. 1,000 mL has ten of those: 9 g."
+ },
+ "medi-27": {
+  "q": "Of 80 patients screened, 12 test positive. What percent is that?",
+  "o": [
+   "15%",
+   "12%",
+   "6.7%",
+   "18%"
+  ],
+  "c": "Percentages",
+  "w": "12 ÷ 80 = 0.15, which is 15%. Dividing 80 by 12 gives 6.7, the wrong way round."
+ },
+ "medi-28": {
+  "q": "A solution is labeled 1:1,000. How many milligrams of drug are in 1 mL?",
+  "o": [
+   "1 mg",
+   "0.1 mg",
+   "10 mg",
+   "1,000 mg"
+  ],
+  "c": "Ratios",
+  "w": "1:1,000 means 1 g in 1,000 mL. That is 1,000 mg in 1,000 mL, or 1 mg per mL."
+ },
+ "medi-29": {
+  "q": "Solve for x: 250 mg / 5 mL = 400 mg / x mL.",
+  "o": [
+   "8 mL",
+   "10 mL",
+   "3.1 mL",
+   "20 mL"
+  ],
+  "c": "Ratios",
+  "w": "Cross-multiply: 250x = 2,000, so x = 8 mL."
+ },
+ "medi-30": {
+  "q": "You need 200 mL of a 1:4 solution, meaning 1 part drug to 4 parts total. How much drug do you use?",
+  "o": [
+   "50 mL",
+   "40 mL",
+   "25 mL",
+   "160 mL"
+  ],
+  "c": "Ratios",
+  "w": "One of every 4 total parts is drug: 200 ÷ 4 = 50 mL."
+ },
+ "medi-31": {
+  "q": "An adult weighs 81 kg and is 1.8 m tall. What is the BMI?",
+  "o": [
+   "25",
+   "45",
+   "22",
+   "29"
+  ],
+  "c": "Formulas",
+  "w": "BMI is kg ÷ m². 1.8 × 1.8 = 3.24, and 81 ÷ 3.24 = 25. Forgetting to square the height gives 45."
+ },
+ "medi-32": {
+  "q": "Blood pressure is 120/80 mmHg. What is the mean arterial pressure, to the nearest whole number?",
+  "o": [
+   "93 mmHg",
+   "100 mmHg",
+   "107 mmHg",
+   "40 mmHg"
+  ],
+  "c": "Formulas",
+  "w": "MAP = (systolic + 2 × diastolic) ÷ 3: (120 + 160) ÷ 3 = 93.3. The heart spends longer in diastole, so it counts twice."
+ },
+ "medi-33": {
+  "q": "A patient takes in 2,150 mL and puts out 1,725 mL. What is the fluid balance?",
+  "o": [
+   "+425 mL",
+   "-425 mL",
+   "+3,875 mL",
+   "+575 mL"
+  ],
+  "c": "Formulas",
+  "w": "Intake minus output: 2,150 − 1,725 = +425 mL. A positive number means the patient kept fluid."
+ },
+ "medi-34": {
+  "q": "Heart rate is 70 beats per minute and stroke volume is 80 mL. What is cardiac output?",
+  "o": [
+   "5.6 L/min",
+   "8.8 L/min",
+   "0.9 L/min",
+   "56 L/min"
+  ],
+  "c": "Formulas",
+  "w": "Cardiac output = heart rate × stroke volume: 70 × 80 = 5,600 mL, or 5.6 L per minute."
+ }
+}

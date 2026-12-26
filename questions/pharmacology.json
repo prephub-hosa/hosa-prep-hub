@@ -1,0 +1,420 @@
+{
+ "phar-00": {
+  "q": "A provider orders 500 mg of a drug. Tablets on hand are 250 mg. How many tablets are given?",
+  "o": [
+   "2",
+   "0.5",
+   "1",
+   "4"
+  ],
+  "c": "Calculations",
+  "w": "Desired ÷ on hand: 500 ÷ 250 = 2 tablets."
+ },
+ "phar-01": {
+  "q": "A patient taking an ACE inhibitor such as lisinopril commonly reports which side effect?",
+  "o": [
+   "Dry cough",
+   "Hair loss",
+   "Ringing in the ears",
+   "Green urine"
+  ],
+  "c": "Cardiovascular",
+  "w": "ACE inhibitors raise bradykinin levels, which can cause a persistent dry cough."
+ },
+ "phar-02": {
+  "q": "Drugs whose generic names end in -olol, such as metoprolol, work by blocking:",
+  "o": [
+   "Beta receptors",
+   "Calcium channels",
+   "Histamine receptors",
+   "Sodium pumps in the kidney"
+  ],
+  "c": "Cardiovascular",
+  "w": "-olol marks beta blockers, which slow the heart and lower blood pressure."
+ },
+ "phar-03": {
+  "q": "Taking too much acetaminophen most seriously damages the:",
+  "o": [
+   "Liver",
+   "Lungs",
+   "Skin",
+   "Thyroid"
+  ],
+  "c": "Analgesics",
+  "w": "A toxic by-product builds up in overdose and destroys liver cells. The antidote is acetylcysteine."
+ },
+ "phar-04": {
+  "q": "A patient develops hives and trouble breathing after amoxicillin. Which class should be avoided in future?",
+  "o": [
+   "Penicillins",
+   "Statins",
+   "Antifungals",
+   "Diuretics"
+  ],
+  "c": "Antibiotics",
+  "w": "Amoxicillin is a penicillin. A severe reaction to one is a reason to avoid the class."
+ },
+ "phar-05": {
+  "q": "Which route avoids absorption entirely because the drug enters the bloodstream directly?",
+  "o": [
+   "Intravenous",
+   "Oral",
+   "Subcutaneous",
+   "Transdermal"
+  ],
+  "c": "Principles",
+  "w": "IV drugs have 100% bioavailability and act quickly."
+ },
+ "phar-06": {
+  "q": "A patient on insulin is shaky, sweaty and confused. What should be suspected first?",
+  "o": [
+   "Hypoglycemia",
+   "Hyperglycemia",
+   "Allergic reaction",
+   "Infection"
+  ],
+  "c": "Endocrine",
+  "w": "Too much insulin or too little food drops blood sugar. A conscious patient is given fast-acting sugar."
+ },
+ "phar-07": {
+  "q": "The generic name of a drug differs from the brand name in that it is:",
+  "o": [
+   "The official nonproprietary name",
+   "Owned by one company",
+   "Always capitalized",
+   "The chemical formula"
+  ],
+  "c": "Principles",
+  "w": "Generic names are nonproprietary and lowercase. Brand names are trademarks and capitalized."
+ },
+ "phar-08": {
+  "q": "An order is for 0.25 mg of a drug. How many micrograms is that?",
+  "o": [
+   "250 mcg",
+   "25 mcg",
+   "2.5 mcg",
+   "2,500 mcg"
+  ],
+  "c": "Calculations",
+  "w": "1 mg = 1,000 mcg, so 0.25 × 1,000 = 250 mcg."
+ },
+ "phar-09": {
+  "q": "A liquid is labelled 125 mg per 5 mL. The dose ordered is 250 mg. How much is given?",
+  "o": [
+   "10 mL",
+   "2.5 mL",
+   "5 mL",
+   "15 mL"
+  ],
+  "c": "Calculations",
+  "w": "250 ÷ 125 × 5 = 10 mL."
+ },
+ "phar-10": {
+  "q": "A child weighs 44 lb. The dose is 10 mg/kg. What dose is given?",
+  "o": [
+   "200 mg",
+   "440 mg",
+   "100 mg",
+   "968 mg"
+  ],
+  "c": "Calculations",
+  "w": "44 ÷ 2.2 = 20 kg, then 20 × 10 = 200 mg."
+ },
+ "phar-11": {
+  "q": "1,000 mL of IV fluid is to run over 8 hours. What is the pump rate?",
+  "o": [
+   "125 mL/hr",
+   "80 mL/hr",
+   "100 mL/hr",
+   "250 mL/hr"
+  ],
+  "c": "Calculations",
+  "w": "1,000 ÷ 8 = 125 mL per hour."
+ },
+ "phar-12": {
+  "q": "The abbreviation \"tid\" on a prescription means:",
+  "o": [
+   "Three times a day",
+   "Twice a day",
+   "Four times a day",
+   "At bedtime"
+  ],
+  "c": "Calculations",
+  "w": "bid is twice a day, qid is four times a day and hs is at bedtime."
+ },
+ "phar-13": {
+  "q": "A patient on warfarin should have which test monitored?",
+  "o": [
+   "INR",
+   "Blood glucose",
+   "Hemoglobin A1c",
+   "Serum amylase"
+  ],
+  "c": "Cardiovascular",
+  "w": "INR measures how long blood takes to clot. Too high means a bleeding risk."
+ },
+ "phar-14": {
+  "q": "The antidote for warfarin overdose is:",
+  "o": [
+   "Vitamin K",
+   "Protamine sulfate",
+   "Naloxone",
+   "Atropine"
+  ],
+  "c": "Cardiovascular",
+  "w": "Warfarin blocks vitamin K-dependent clotting factors. Protamine sulfate reverses heparin."
+ },
+ "phar-15": {
+  "q": "A patient on furosemide should be watched for low levels of:",
+  "o": [
+   "Potassium",
+   "Iron",
+   "Glucose",
+   "Vitamin C"
+  ],
+  "c": "Cardiovascular",
+  "w": "Loop diuretics increase potassium loss in urine, which can cause arrhythmias."
+ },
+ "phar-16": {
+  "q": "Nitroglycerin relieves angina mainly by:",
+  "o": [
+   "Widening blood vessels",
+   "Speeding the heart",
+   "Thickening the blood",
+   "Blocking pain signals in the brain"
+  ],
+  "c": "Cardiovascular",
+  "w": "Vasodilation reduces the heart's workload. Headache and low blood pressure are common effects."
+ },
+ "phar-17": {
+  "q": "A patient taking a statin reports severe muscle pain and dark urine. This may signal:",
+  "o": [
+   "Rhabdomyolysis",
+   "Hypoglycemia",
+   "Pneumonia",
+   "Glaucoma"
+  ],
+  "c": "Cardiovascular",
+  "w": "Statins can rarely cause muscle breakdown, which can damage the kidneys."
+ },
+ "phar-18": {
+  "q": "Before giving digoxin to an adult, a nurse counts the apical pulse for a full minute. The dose is usually held if the rate is below:",
+  "o": [
+   "60",
+   "80",
+   "100",
+   "120"
+  ],
+  "c": "Cardiovascular",
+  "w": "Digoxin slows the heart. A rate under 60 in an adult is the usual cutoff for holding and calling the provider."
+ },
+ "phar-19": {
+  "q": "A patient who took too much oxycodone is breathing 6 times a minute. Which drug reverses this?",
+  "o": [
+   "Naloxone",
+   "Flumazenil",
+   "Epinephrine",
+   "Vitamin K"
+  ],
+  "c": "Analgesics",
+  "w": "Naloxone blocks opioid receptors. Flumazenil reverses benzodiazepines."
+ },
+ "phar-20": {
+  "q": "Why should aspirin generally not be given to a child with a viral illness?",
+  "o": [
+   "Risk of Reye syndrome",
+   "Risk of tooth staining",
+   "It does not lower fever",
+   "Risk of high blood sugar"
+  ],
+  "c": "Analgesics",
+  "w": "Reye syndrome is rare but can cause fatal brain and liver damage."
+ },
+ "phar-21": {
+  "q": "Long-term use of NSAIDs such as ibuprofen most commonly harms the:",
+  "o": [
+   "Stomach lining",
+   "Lungs",
+   "Thyroid",
+   "Inner ear"
+  ],
+  "c": "Analgesics",
+  "w": "NSAIDs reduce protective prostaglandins, which can lead to ulcers and bleeding."
+ },
+ "phar-22": {
+  "q": "Which is a common side effect of opioids that patients do not become tolerant to?",
+  "o": [
+   "Constipation",
+   "Diarrhea",
+   "Insomnia",
+   "Dilated pupils"
+  ],
+  "c": "Analgesics",
+  "w": "Opioids slow the bowel for as long as they are taken, so a laxative is often given too."
+ },
+ "phar-23": {
+  "q": "Tetracyclines are usually avoided in young children because they can:",
+  "o": [
+   "Stain developing teeth",
+   "Cause Reye syndrome",
+   "Stop hair growth",
+   "Cause deafness in all children"
+  ],
+  "c": "Antibiotics",
+  "w": "They bind calcium in forming teeth and bone."
+ },
+ "phar-24": {
+  "q": "A patient taking metronidazole should be told to avoid:",
+  "o": [
+   "Alcohol",
+   "Grapes",
+   "Sunlight at all times",
+   "Tap water"
+  ],
+  "c": "Antibiotics",
+  "w": "The combination can cause flushing, vomiting and a racing heart."
+ },
+ "phar-25": {
+  "q": "Why must a full course of antibiotics be taken as prescribed even after feeling better?",
+  "o": [
+   "To make sure the infection is fully treated",
+   "To prevent weight gain",
+   "To make the drug addictive",
+   "To build up iron"
+  ],
+  "c": "Antibiotics",
+  "w": "Stopping early without advice can leave surviving bacteria and allow the infection to return."
+ },
+ "phar-26": {
+  "q": "Antibiotics are not effective against:",
+  "o": [
+   "Influenza",
+   "Strep throat",
+   "Urinary tract infection",
+   "Bacterial pneumonia"
+  ],
+  "c": "Antibiotics",
+  "w": "Influenza is caused by a virus. Unnecessary antibiotics encourage resistance."
+ },
+ "phar-27": {
+  "q": "Ototoxicity and kidney damage are the main concerns with which class?",
+  "o": [
+   "Aminoglycosides, such as gentamicin",
+   "Penicillins, such as amoxicillin",
+   "Antihistamines, such as loratadine",
+   "Statins, such as atorvastatin"
+  ],
+  "c": "Antibiotics",
+  "w": "Blood levels are monitored to prevent damage to hearing and kidneys."
+ },
+ "phar-28": {
+  "q": "Metformin lowers blood sugar mainly by:",
+  "o": [
+   "Reducing glucose made by the liver",
+   "Replacing insulin",
+   "Blocking all carbohydrate digestion",
+   "Increasing glucagon"
+  ],
+  "c": "Endocrine",
+  "w": "It also improves insulin sensitivity and rarely causes hypoglycemia by itself."
+ },
+ "phar-29": {
+  "q": "Levothyroxine is best taken:",
+  "o": [
+   "In the morning on an empty stomach",
+   "At bedtime with milk",
+   "With an iron tablet",
+   "Only when tired"
+  ],
+  "c": "Endocrine",
+  "w": "Food, iron and calcium reduce its absorption."
+ },
+ "phar-30": {
+  "q": "Which insulin has no pronounced peak and gives about 24 hours of coverage?",
+  "o": [
+   "Insulin glargine",
+   "Insulin lispro",
+   "Regular insulin",
+   "Insulin aspart"
+  ],
+  "c": "Endocrine",
+  "w": "Glargine is long-acting. Lispro and aspart are rapid-acting, taken around meals."
+ },
+ "phar-31": {
+  "q": "A patient who suddenly stops long-term prednisone is at risk of:",
+  "o": [
+   "Adrenal insufficiency",
+   "High cortisol",
+   "Kidney stones",
+   "Hyperthyroidism"
+  ],
+  "c": "Endocrine",
+  "w": "The adrenal glands need time to resume cortisol production, so the dose is tapered."
+ },
+ "phar-32": {
+  "q": "Drugs ending in -pam or -lam, such as lorazepam, are:",
+  "o": [
+   "Benzodiazepines",
+   "Beta blockers",
+   "Antibiotics",
+   "Antihistamines"
+  ],
+  "c": "CNS",
+  "w": "They enhance GABA and are used for anxiety and seizures. They can be habit-forming."
+ },
+ "phar-33": {
+  "q": "Sertraline and fluoxetine treat depression by increasing the availability of:",
+  "o": [
+   "Serotonin",
+   "Histamine",
+   "Insulin",
+   "Acetylcholine"
+  ],
+  "c": "CNS",
+  "w": "They are SSRIs, which block serotonin reuptake. Full effect can take several weeks."
+ },
+ "phar-34": {
+  "q": "A patient on lithium must be monitored closely because the drug has:",
+  "o": [
+   "A narrow therapeutic range",
+   "No side effects",
+   "A very short shelf life",
+   "No effect on the kidneys"
+  ],
+  "c": "CNS",
+  "w": "The gap between a helpful and a toxic level is small, so blood levels are checked."
+ },
+ "phar-35": {
+  "q": "Which drug is given first for anaphylaxis?",
+  "o": [
+   "Epinephrine",
+   "Diphenhydramine",
+   "Albuterol",
+   "Prednisone"
+  ],
+  "c": "CNS",
+  "w": "Epinephrine opens the airways and raises blood pressure within minutes. The others are add-ons."
+ },
+ "phar-36": {
+  "q": "The first-pass effect refers to a drug being:",
+  "o": [
+   "Broken down by the liver before reaching the general circulation",
+   "Absorbed through the skin",
+   "Excreted in sweat",
+   "Given as a first dose"
+  ],
+  "c": "Principles",
+  "w": "This is why some oral doses are much larger than IV doses of the same drug."
+ },
+ "phar-37": {
+  "q": "A drug's half-life is 4 hours. After 8 hours, how much of the original amount remains?",
+  "o": [
+   "25%",
+   "50%",
+   "12.5%",
+   "0%"
+  ],
+  "c": "Principles",
+  "w": "Two half-lives have passed: 100% to 50% to 25%."
+ }
+}

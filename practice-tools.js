@@ -1,5 +1,5 @@
-/* Premium's two study tools that are not exams: Listen, which reads an
-   event's terms aloud, and the printable study guide. premium.js draws the
+/* The two study tools that are not exams: Listen, which reads an
+   event's terms aloud, and the printable study guide. practice.js draws the
    page around them and passes in what they need:
    { esc, on, deck, nameOf, picker, body, mastered, hush } */
 (function (global) {
@@ -101,5 +101,5 @@
     }).catch(function () { X.body('<div class="note">Couldn’t build the guide. Check your connection and try again.</div>'); });
   }
 
-  global.HosaPremiumTools = { listen: listen, guide: guide };
+  global.HosaPracticeTools = { listen: listen, guide: guide };
 })(window);

@@ -10,13 +10,7 @@
      for 4.9 s, and the page stayed blank for exactly that long. Asking for
      it first takes a quarter off first paint. -->
 <link rel="stylesheet" href="aura.css?v=42">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-S4BPXCT41X"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-S4BPXCT41X');
-</script>
+<script src="analytics.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.json">
@@ -1271,7 +1265,6 @@ body:not(.has-studied) .home-hero-right { display: none; }
   #chapter-cta:not([hidden]) { padding: 20px; }
   .home-duo { gap: 14px; margin-bottom: 34px; }
 }
-.sb-price:not(:empty) { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--accent); }
 
 /* Sidebar: the chapter entry is the one thing we want every member to find. */
 .sb-item-chapter {
@@ -1466,7 +1459,7 @@ body:not(.has-studied) .home-hero-right { display: none; }
 <script src="sets-ui.js" defer></script>
 <script>try{window.HosaChapterLink.rescueMisdirectedJoin();}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="premium-link.js" defer></script>
+<script src="practice-link.js" defer></script>
 <script src="site-stats.js" defer></script>
 <script src="reminder.js" defer></script>
 <script src="feedback-widget.js" defer></script>
@@ -1771,6 +1764,8 @@ body { display: flex; min-height: 100vh; overflow-x: hidden; }
 .sb-item.active { background: var(--highlight); color: var(--accent); font-weight: 600; }
 .sb-item svg { flex-shrink: 0; opacity: 0.7; }
 .sb-item.active svg { opacity: 1; }
+.sb-legal { font-family:'Source Serif 4',Georgia,serif; font-size:12px; line-height:1.7; color:var(--ink-soft); margin:12px 0 0; }
+.sb-legal a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
 .sb-footer {
   margin-top: auto;
   padding: 16px 20px;
@@ -2452,8 +2447,8 @@ footer { display: none; }
         <p style="font-family:'Source Serif 4',Georgia,serif;font-size:11.5px;color:var(--ink-soft);margin:5px 0 0;opacity:.7;">Shown on the leaderboard. Letters, numbers, . _ - only.</p>
       </div>
       <div class="field-group">
-        <label class="field-label" for="signup-school">School / HOSA chapter<span class="req" aria-hidden="true">*</span></label>
-        <input id="signup-school" type="text" class="field-input" placeholder="Lincoln High School" autocomplete="organization" required aria-required="true">
+        <label class="field-label" for="signup-school">School / HOSA chapter <span style="font-variant:normal;letter-spacing:0;opacity:.8;">(optional)</span></label>
+        <input id="signup-school" type="text" class="field-input" placeholder="Lincoln High School" autocomplete="organization">
       </div>
       <div class="field-group">
         <label class="field-label" for="signup-email">Email<span class="req" aria-hidden="true">*</span></label>
@@ -2467,6 +2462,10 @@ footer { display: none; }
         <label class="field-label" for="signup-confirm">Confirm Password<span class="req" aria-hidden="true">*</span></label>
         <input id="signup-confirm" type="password" class="field-input" placeholder="••••••••" required aria-required="true">
       </div>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-family:'Source Serif 4',Georgia,serif;font-size:14px;line-height:1.5;color:var(--ink);margin:4px 0 6px;cursor:pointer;">
+        <input id="signup-ok" type="checkbox" style="width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent);">
+        <span>I&rsquo;m 13 or older, and I agree to the <a href="legal.html#terms" target="_blank" rel="noopener" style="color:var(--accent);">terms</a> and <a href="legal.html#privacy" target="_blank" rel="noopener" style="color:var(--accent);">privacy policy</a>.</span>
+      </label>
       <div id="signup-error" class="auth-error"></div>
       <button type="submit" class="auth-btn">Create Account →</button>
     </form>
@@ -2507,10 +2506,10 @@ footer { display: none; }
       Rewards
     </button>
   </div>
-  <div class="sb-section" data-premium-link hidden>
-    <a class="sb-item" href="premium.html" style="text-decoration:none;">
+  <div class="sb-section">
+    <a class="sb-item" href="practice.html" style="text-decoration:none;">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.2 7 22l5-3 5 3-1.2-8.8"/></svg>
-      Premium<span class="sb-price" id="sb-price"></span>
+      Mock Exams
     </a>
   </div>
   <div class="sb-label">Events</div>
@@ -2595,6 +2594,7 @@ footer { display: none; }
   </div>
   <div class="sb-footer">
     <button id="theme-toggle">🌙 Dark mode</button>
+    <p class="sb-legal"><a href="legal.html#privacy">Privacy</a> &middot; <a href="legal.html#terms">Terms</a> &middot; <a href="legal.html#contact">Contact</a><br>Student-built. Not affiliated with HOSA.</p>
   </div>
 </nav>
 <div id="sb-overlay"></div>
@@ -2773,9 +2773,8 @@ footer { display: none; }
       </section>
 
       <!-- Real totals, filled by site-stats.js. Hidden until there are some. -->
-      <!-- Filled in by premium-link.js: the pitch for students who can buy
-           Premium, shortcuts for those who have it. -->
-      <section id="premium-promo" class="pm-card" aria-label="Premium" hidden></section>
+      <!-- Filled in by practice-link.js. -->
+      <section id="practice-card" class="pm-card" aria-label="Mock exams" hidden></section>
 
       <section id="live-stats" aria-labelledby="ls-title" hidden>
         <div class="ls-kicker">Live data and statistics</div>
@@ -4805,7 +4804,7 @@ footer { display: none; }
         <div class="strategy-card">
           <div class="strategy-icon">🎯</div>
           <div class="strategy-title">Know your advancement target</div>
-          <div class="strategy-text">Top 15% of scorers typically advance from area to state; top 10–15% advance from state to NLC. That usually means a score of 85–88+ for most events. Track your timed test scores in Your Library and trend them week over week.</div>
+          <div class="strategy-text">How many people advance, and the score it takes, changes by state, event and year. Ask your advisor what recent finalists scored. Then set a goal, track your timed test scores in Your Library and watch the trend week over week.</div>
         </div>
       </div>
 
@@ -4818,11 +4817,11 @@ footer { display: none; }
         </div>
         <div class="faq-item">
           <div class="faq-q"><span>What score do I need to advance?</span><span class="faq-icon">+</span></div>
-          <div class="faq-a"><div class="faq-a-inner">It depends on your state and the year's competition. Generally: top 15% of scorers advance from area/chapter to state, and top 10–15% advance from state to NLC. In practice, that's usually 83–90+ for most written events. Some states are more competitive than others — aim for 88+ and you'll be safe in most states.</div></div>
+          <div class="faq-a"><div class="faq-a-inner">It depends on your state, your event and that year's competition, so no single score guarantees it. Your advisor or your state association can tell you how many people advance and what recent scores looked like. A steady 85+ on timed tests here is a solid goal to work toward, not a promise.</div></div>
         </div>
         <div class="faq-item">
           <div class="faq-q"><span>Does this site cover everything on the HOSA exam?</span><span class="faq-icon">+</span></div>
-          <div class="faq-a"><div class="faq-a-inner">HOSA Prep Hub covers the key terms, concepts, and clinical knowledge from each event's official test plan. The flashcards and quizzes target the highest-yield content — the stuff most likely to appear on your exam. That said, no prep site is exhaustive. Review the official HOSA test plan for your event and cross-reference with what you've studied here.</div></div>
+          <div class="faq-a"><div class="faq-a-inner">No. HOSA Prep Hub covers key terms, concepts, and clinical knowledge for each event. We haven't seen the real exam, and no prep site covers everything. Review the official HOSA test plan for your event and cross-reference with what you've studied here.</div></div>
         </div>
         <div class="faq-item">
           <div class="faq-q"><span>How long should I prepare?</span><span class="faq-icon">+</span></div>
@@ -4842,7 +4841,7 @@ footer { display: none; }
         </div>
         <div class="faq-item">
           <div class="faq-q"><span>Is this site free? Do I need an account?</span><span class="faq-icon">+</span></div>
-          <div class="faq-a"><div class="faq-a-inner">Yes, studying is free. You can study all 91 events without creating an account — your progress saves to your browser's local storage automatically. Creating an account (also free) lets you sync your progress across devices through Firebase. An optional Premium adds mock exams, a competition plan and unlimited timed tests. It is a one-time payment, not a subscription.</div></div>
+          <div class="faq-a"><div class="faq-a-inner">Yes, all of it is free, and there is nothing to buy. You can study all 91 events and take mock exams without creating an account — your progress saves to your browser's local storage automatically. Creating an account (also free) lets you sync your progress across devices through Firebase.</div></div>
         </div>
       </div>
     </div><!-- /tab-inner -->
@@ -4863,8 +4862,7 @@ footer { display: none; }
         <section id="lb-you-section" style="margin-bottom:16px;"></section>
         <section id="lb-list-section"></section>
         <p class="lb-footnote">
-          Players above are seeded for demonstration. Your row updates live based on your real XP.
-          As you study, you'll automatically climb the ranks.
+          These are real students on the site. Your row updates as you earn XP.
         </p>
       </div>
     </div>
@@ -4987,9 +4985,8 @@ function _saveSchool(school) {
   try { gtag('event', 'school_captured'); } catch(e) {}
 }
 function _askedSchool() {
-  // Keyed on an actual answer, not on having seen the prompt: there is no way
-  // past it now, so a reload without answering must ask again.
-  try { return !!(localStorage.getItem(_SCHOOL_LS) || '').trim(); }
+  // Keyed on an answer or a Skip, so a reload without either asks again.
+  try { return !!(localStorage.getItem(_SCHOOL_LS) || '').trim() || localStorage.getItem('hosa::school-skipped') === '1'; }
   catch(e) { return true; }
 }
 // ── Chapter join link (?chapter=slug) ──────────────────────────────
@@ -5091,6 +5088,9 @@ function _showSchoolPrompt() {
   if (_askedSchool()) return;
   if (_chapterSlug()) return;        // arrived via a chapter link — already identified
   if (document.getElementById('school-prompt')) return;
+  // Never on top of the sign-up or sign-in form; ask once that is closed.
+  var gate = document.getElementById('auth-gate');
+  if (gate && getComputedStyle(gate).display !== 'none') { setTimeout(_showSchoolPrompt, 1500); return; }
   // Signed-in users already gave their school at sign-up.
   try { if (firebase.auth().currentUser) return; } catch(e) {}
   var ov = document.createElement('div');
@@ -5106,7 +5106,7 @@ function _showSchoolPrompt() {
       + '<div style="font-family:\'Fraunces\',Georgia,serif;font-size:22px;font-weight:500;color:var(--ink);'
         + 'line-height:1.3;margin-bottom:8px;">What school or HOSA chapter are you with?</div>'
       + '<div style="font-family:\'Source Serif 4\',Georgia,serif;font-size:13.5px;color:var(--ink-soft);'
-        + 'line-height:1.6;margin-bottom:18px;">It helps us reach more chapters. No account needed &mdash; '
+        + 'line-height:1.6;margin-bottom:18px;">Optional. It helps us reach more chapters. No account needed &mdash; '
         + 'all 91 events are free to study.</div>'
       + '<input id="school-prompt-input" type="text" autocomplete="organization" '
         + 'placeholder="Lincoln High School" style="display:block;width:100%;box-sizing:border-box;'
@@ -5118,6 +5118,9 @@ function _showSchoolPrompt() {
         + '<button type="button" id="school-prompt-save" disabled style="background:var(--accent);color:#fff;border:none;'
           + 'border-radius:6px;padding:11px 20px;font-family:\'Source Serif 4\',Georgia,serif;font-size:15px;'
           + 'font-weight:600;cursor:pointer;opacity:0.45;transition:opacity .15s;">Continue &rarr;</button>'
+        + '<button type="button" id="school-prompt-skip" style="background:none;border:0;padding:11px 8px;color:var(--ink-soft);'
+          + 'font-family:\'Source Serif 4\',Georgia,serif;font-size:15px;cursor:pointer;text-decoration:underline;'
+          + 'text-underline-offset:3px;">Skip</button>'
       + '</div>'
     + '</div>';
   document.body.appendChild(ov);
@@ -5143,9 +5146,12 @@ function _showSchoolPrompt() {
   }
   input.addEventListener('input', sync);
   save.addEventListener('click', submit);
+  ov.querySelector('#school-prompt-skip').addEventListener('click', function() {
+    try { localStorage.setItem('hosa::school-skipped', '1'); } catch(e) {}
+    ov.remove();
+  });
   input.addEventListener('keydown', function(e) { if (e.key === 'Enter') submit(); });
-  // No skip: the overlay ignores backdrop clicks and Escape, and keeps focus
-  // in the field.
+  // Backdrop clicks and Escape do nothing here; Skip is the way past.
   ov.addEventListener('mousedown', function(e) {
     if (e.target === ov) { e.preventDefault(); try { input.focus(); } catch(_e) {} }
   });
@@ -5513,7 +5519,7 @@ if (formSignup) formSignup.addEventListener('submit', async e => {
   const username = document.getElementById('signup-username').value.trim();
   const school   = document.getElementById('signup-school').value.trim();
   errorEl.textContent = '';
-  if (!school)              { errorEl.textContent = 'Please enter your school or HOSA chapter.'; return; }
+  if (!document.getElementById('signup-ok').checked) { errorEl.textContent = 'Please confirm you\u2019re 13 or older and agree to the terms.'; return; }
   if (username.length < 3)  { errorEl.textContent = 'Username must be at least 3 characters.'; return; }
   if (!/^[A-Za-z0-9._-]+$/.test(username)) {
     errorEl.textContent = 'Username can only use letters, numbers, and . _ -';
@@ -6838,7 +6844,7 @@ function friendlyError(code) {
     { icon: '⏱', tag: 'Exam Strategy', tip: 'HOSA written exams are 100 questions in 60 minutes — 36 seconds per question. Practice under timed pressure, not just content recall.' },
     { icon: '📖', tag: 'Study Order', tip: 'Start with Medical Terminology before any clinical event. It unlocks the vocabulary used across all other events.' },
     { icon: '🔁', tag: 'Flashcard Science', tip: 'Rate cards honestly. "Don\'t Know" is how the algorithm finds your weak spots — overrating leads to false confidence on exam day.' },
-    { icon: '🎯', tag: 'Competition', tip: 'Top 15% of scorers typically advance at state. A score of 85+ is your target for most events. Track your quiz average in Your Library.' },
+    { icon: '🎯', tag: 'Competition', tip: 'Cutoffs change by state and year, so ask your advisor. A steady 85+ on timed tests is a solid goal. Track your quiz average in Your Library.' },
     { icon: '💊', tag: 'Pharmacology', tip: 'The Pharmacology exam tests drug class mechanisms more than individual drug names. Learn the category, then drill the exceptions.' },
     { icon: '🧬', tag: 'Pathophysiology', tip: 'Group diseases by body system. Mastering one system deeply beats shallow coverage of all nine — start with cardiovascular.' },
     { icon: '🧠', tag: 'Study Science', tip: 'Spaced repetition works best when practiced daily. 15 focused minutes every day beats a 3-hour cram session the night before the exam.' },
@@ -6849,7 +6855,7 @@ function friendlyError(code) {
     { icon: '📅', tag: 'Scheduling', tip: 'Set your exam date in the countdown widget. Students with a concrete deadline study 40% more consistently than those without one.' },
     { icon: '🗺️', tag: 'Event Stacking', tip: 'Studying two events? Pair Anatomy & Physiology with Pathophysiology — they share 60% of their vocabulary. One reinforces the other every session.' },
     { icon: '💡', tag: 'Memory Tips', tip: 'Create a mnemonic for the cranial nerves: "On Old Olympus\' Towering Top, A Finn And German Viewed Some Hops" — Olfactory, Optic, Oculomotor, Trochlear, Trigeminal...' },
-    { icon: '🏆', tag: 'NLC Prep', tip: 'NLC scoring is tighter than state. Top NLC scorers average 92+ on most events. If you\'re a state qualifier, increase your daily goal and switch to Timed Test mode daily.' },
+    { icon: '🏆', tag: 'NLC Prep', tip: 'NLC is tougher than state. If you\'re a state qualifier, increase your daily goal and switch to Timed Test mode daily.' },
   ];
   var stipIdx = Math.floor(Math.random() * TIPS.length);
   var stipTimer;

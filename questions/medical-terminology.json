@@ -1,0 +1,420 @@
+{
+ "medi-00": {
+  "q": "A patient's operative report lists a cholecystectomy. What was removed?",
+  "o": [
+   "Gallbladder",
+   "Urinary bladder",
+   "Colon",
+   "Bile duct stones only"
+  ],
+  "c": "Surgery",
+  "w": "Cholecyst/o means gallbladder and -ectomy means surgical removal. Cyst/o alone would be the urinary bladder."
+ },
+ "medi-01": {
+  "q": "A nurse charts that a patient has dysphagia. The patient most likely says:",
+  "o": [
+   "\"It is hard to swallow.\"",
+   "\"It is hard to speak.\"",
+   "\"It is hard to breathe.\"",
+   "\"It hurts to urinate.\""
+  ],
+  "c": "Symptoms",
+  "w": "Dys- means difficult or painful and -phagia means swallowing. Dysphasia is trouble with speech, dyspnea with breathing and dysuria with urination."
+ },
+ "medi-02": {
+  "q": "Which procedure lets a physician look directly inside the colon?",
+  "o": [
+   "Colonoscopy",
+   "Colostomy",
+   "Colectomy",
+   "Colopexy"
+  ],
+  "c": "Diagnostics",
+  "w": "-scopy is visual examination. -stomy creates an opening, -ectomy removes, and -pexy fixes in place."
+ },
+ "medi-03": {
+  "q": "A heart rate of 48 beats per minute at rest is described as:",
+  "o": [
+   "Bradycardia",
+   "Tachycardia",
+   "Bradypnea",
+   "Hypotension"
+  ],
+  "c": "Prefixes",
+  "w": "Brady- means slow and cardi/o means heart. Bradypnea is slow breathing."
+ },
+ "medi-04": {
+  "q": "A lab report notes leukopenia. Which finding does this describe?",
+  "o": [
+   "Too few white blood cells",
+   "Too many white blood cells",
+   "Too few platelets",
+   "Too few red blood cells"
+  ],
+  "c": "Blood",
+  "w": "Leuk/o means white and -penia means deficiency. Too many white cells is leukocytosis."
+ },
+ "medi-05": {
+  "q": "A nephrologist specializes in which organ?",
+  "o": [
+   "Kidney",
+   "Liver",
+   "Nerves",
+   "Lung"
+  ],
+  "c": "Anatomy",
+  "w": "Nephr/o means kidney. Hepat/o is liver, neur/o is nerve and pneum/o is lung."
+ },
+ "medi-06": {
+  "q": "In the word arthrocentesis, the suffix means:",
+  "o": [
+   "Surgical puncture to remove fluid",
+   "Surgical repair",
+   "Abnormal condition",
+   "Visual examination"
+  ],
+  "c": "Suffixes",
+  "w": "-centesis is a puncture to withdraw fluid; arthrocentesis draws fluid from a joint."
+ },
+ "medi-07": {
+  "q": "Which term describes profuse sweating, often seen during a heart attack?",
+  "o": [
+   "Diaphoresis",
+   "Diuresis",
+   "Dialysis",
+   "Diastole"
+  ],
+  "c": "Symptoms",
+  "w": "Diaphoresis is heavy sweating. Diuresis is increased urine output."
+ },
+ "medi-08": {
+  "q": "A surgeon repairs a drooping eyelid. Which term names the procedure?",
+  "o": [
+   "Blepharoplasty",
+   "Blepharitis",
+   "Rhinoplasty",
+   "Keratotomy"
+  ],
+  "c": "Surgery",
+  "w": "Blephar/o means eyelid and -plasty means surgical repair. Rhin/o is nose and kerat/o is cornea."
+ },
+ "medi-09": {
+  "q": "After a bowel resection, a surgeon brings part of the ileum through the abdominal wall to drain stool. This is an:",
+  "o": [
+   "Ileostomy",
+   "Ileectomy",
+   "Ileitis",
+   "Ileotomy"
+  ],
+  "c": "Surgery",
+  "w": "-stomy creates an artificial opening. -otomy is only an incision."
+ },
+ "medi-10": {
+  "q": "A patient with a wandering kidney has it fixed surgically in place. The term is:",
+  "o": [
+   "Nephropexy",
+   "Nephrectomy",
+   "Nephrolithotomy",
+   "Nephroptosis"
+  ],
+  "c": "Surgery",
+  "w": "-pexy means surgical fixation. Nephroptosis is the dropped kidney itself."
+ },
+ "medi-11": {
+  "q": "Which term means surgical crushing of a stone?",
+  "o": [
+   "Lithotripsy",
+   "Lithotomy",
+   "Lithiasis",
+   "Lithectomy"
+  ],
+  "c": "Surgery",
+  "w": "-tripsy means crushing. Lithotomy is an incision to remove a stone and lithiasis is the presence of stones."
+ },
+ "medi-12": {
+  "q": "A tenorrhaphy involves which action?",
+  "o": [
+   "Suturing a tendon",
+   "Removing a tendon",
+   "Cutting a ligament",
+   "Replacing a joint"
+  ],
+  "c": "Surgery",
+  "w": "Ten/o means tendon and -rrhaphy means suturing."
+ },
+ "medi-13": {
+  "q": "A patient coughs up blood from the respiratory tract. The correct term is:",
+  "o": [
+   "Hemoptysis",
+   "Hematemesis",
+   "Epistaxis",
+   "Melena"
+  ],
+  "c": "Symptoms",
+  "w": "-ptysis means spitting. Hematemesis is vomiting blood, epistaxis is a nosebleed and melena is black stool containing digested blood."
+ },
+ "medi-14": {
+  "q": "A patient must sit upright on three pillows to breathe comfortably. This is:",
+  "o": [
+   "Orthopnea",
+   "Apnea",
+   "Eupnea",
+   "Hyperpnea"
+  ],
+  "c": "Symptoms",
+  "w": "Orth/o means straight or upright and -pnea means breathing."
+ },
+ "medi-15": {
+  "q": "A child reports pain in the ear. Which term should be charted?",
+  "o": [
+   "Otalgia",
+   "Otorrhea",
+   "Otitis",
+   "Tinnitus"
+  ],
+  "c": "Symptoms",
+  "w": "Ot/o means ear and -algia means pain. Otorrhea is discharge and tinnitus is ringing."
+ },
+ "medi-16": {
+  "q": "A patient wakes several times each night to urinate. The term is:",
+  "o": [
+   "Nocturia",
+   "Enuresis",
+   "Oliguria",
+   "Anuria"
+  ],
+  "c": "Symptoms",
+  "w": "Noct/o means night. Oliguria is scanty urine and anuria is almost none. Enuresis is involuntary urination."
+ },
+ "medi-17": {
+  "q": "Which term means a yellow discoloration of the skin and eyes?",
+  "o": [
+   "Jaundice",
+   "Cyanosis",
+   "Erythema",
+   "Pallor"
+  ],
+  "c": "Symptoms",
+  "w": "Jaundice (icterus) comes from excess bilirubin. Cyanosis is blue, erythema is red and pallor is pale."
+ },
+ "medi-18": {
+  "q": "A recording of the brain's electrical activity is an:",
+  "o": [
+   "Electroencephalogram",
+   "Electrocardiogram",
+   "Electromyogram",
+   "Echocardiogram"
+  ],
+  "c": "Diagnostics",
+  "w": "Encephal/o means brain and -gram means record."
+ },
+ "medi-19": {
+  "q": "Which suffix names the instrument used to record, rather than the record itself?",
+  "o": [
+   "-graph",
+   "-gram",
+   "-graphy",
+   "-scopy"
+  ],
+  "c": "Diagnostics",
+  "w": "-graph is the instrument, -gram the record and -graphy the process."
+ },
+ "medi-20": {
+  "q": "Amniocentesis obtains a sample of:",
+  "o": [
+   "Fluid surrounding the fetus",
+   "Cerebrospinal fluid",
+   "Fluid from the chest cavity",
+   "Joint fluid"
+  ],
+  "c": "Diagnostics",
+  "w": "The puncture withdraws amniotic fluid, often for genetic testing."
+ },
+ "medi-21": {
+  "q": "A stethoscope is used for auscultation, which means:",
+  "o": [
+   "Listening to body sounds",
+   "Tapping the body surface",
+   "Feeling with the hands",
+   "Looking at the body"
+  ],
+  "c": "Diagnostics",
+  "w": "Percussion is tapping, palpation is feeling and inspection is looking."
+ },
+ "medi-22": {
+  "q": "A fracture is described as distal to the elbow. The injury is:",
+  "o": [
+   "Between the elbow and the fingers",
+   "Between the elbow and the shoulder",
+   "On the back of the elbow",
+   "Exactly at the elbow"
+  ],
+  "c": "Anatomy",
+  "w": "Distal means farther from the point of attachment to the trunk."
+ },
+ "medi-23": {
+  "q": "Which plane divides the body into front and back portions?",
+  "o": [
+   "Frontal (coronal)",
+   "Sagittal",
+   "Transverse",
+   "Midsagittal"
+  ],
+  "c": "Anatomy",
+  "w": "The sagittal plane divides left from right and the transverse plane divides upper from lower."
+ },
+ "medi-24": {
+  "q": "Hepatosplenomegaly means enlargement of the:",
+  "o": [
+   "Liver and spleen",
+   "Heart and spleen",
+   "Liver and stomach",
+   "Kidney and spleen"
+  ],
+  "c": "Anatomy",
+  "w": "Hepat/o is liver, splen/o is spleen and -megaly is enlargement."
+ },
+ "medi-25": {
+  "q": "Pain in the costal region is felt near the:",
+  "o": [
+   "Ribs",
+   "Hip",
+   "Skull",
+   "Heel"
+  ],
+  "c": "Anatomy",
+  "w": "Cost/o means rib. Intercostal muscles lie between the ribs."
+ },
+ "medi-26": {
+  "q": "The combining form for the fallopian tube is also used for the eustachian tube. It is:",
+  "o": [
+   "Salping/o",
+   "Hyster/o",
+   "Oophor/o",
+   "Colp/o"
+  ],
+  "c": "Anatomy",
+  "w": "Salping/o means tube. Hyster/o is uterus, oophor/o is ovary and colp/o is vagina."
+ },
+ "medi-27": {
+  "q": "An injection given within a vein is:",
+  "o": [
+   "Intravenous",
+   "Intervenous",
+   "Paravenous",
+   "Supravenous"
+  ],
+  "c": "Prefixes",
+  "w": "Intra- means within. Inter- means between and para- means beside."
+ },
+ "medi-28": {
+  "q": "A woman in her first pregnancy is called a:",
+  "o": [
+   "Primigravida",
+   "Multigravida",
+   "Nullipara",
+   "Multipara"
+  ],
+  "c": "Prefixes",
+  "w": "Primi- means first and gravida refers to pregnancy. Nullipara means having never given birth to a viable infant."
+ },
+ "medi-29": {
+  "q": "Paralysis of all four limbs is:",
+  "o": [
+   "Quadriplegia",
+   "Paraplegia",
+   "Hemiplegia",
+   "Diplopia"
+  ],
+  "c": "Prefixes",
+  "w": "Quadri- means four. Paraplegia affects the lower body and hemiplegia one side."
+ },
+ "medi-30": {
+  "q": "Low blood sugar is hypoglycemia. Which part of the word means blood?",
+  "o": [
+   "-emia",
+   "hypo-",
+   "glyc/o",
+   "-lycem"
+  ],
+  "c": "Prefixes",
+  "w": "-emia refers to a blood condition. Hypo- is low and glyc/o is sugar."
+ },
+ "medi-31": {
+  "q": "Which prefix would describe a condition affecting both sides of the body?",
+  "o": [
+   "Bi-",
+   "Uni-",
+   "Semi-",
+   "Mono-"
+  ],
+  "c": "Prefixes",
+  "w": "Bilateral means two sides. Uni- and mono- mean one and semi- means half."
+ },
+ "medi-32": {
+  "q": "Which term means a deficiency of platelets?",
+  "o": [
+   "Thrombocytopenia",
+   "Thrombocytosis",
+   "Erythropenia",
+   "Pancytosis"
+  ],
+  "c": "Blood",
+  "w": "Thrombocyt/o means platelet and -penia means deficiency."
+ },
+ "medi-33": {
+  "q": "A drug that prevents clot formation is called an:",
+  "o": [
+   "Anticoagulant",
+   "Antipyretic",
+   "Analgesic",
+   "Antiemetic"
+  ],
+  "c": "Blood",
+  "w": "Anti- means against. Antipyretics reduce fever, analgesics relieve pain and antiemetics relieve vomiting."
+ },
+ "medi-34": {
+  "q": "The formation of red blood cells is called:",
+  "o": [
+   "Erythropoiesis",
+   "Hemolysis",
+   "Hemostasis",
+   "Phagocytosis"
+  ],
+  "c": "Blood",
+  "w": "-poiesis means formation. Hemolysis is destruction of red cells and hemostasis is stopping bleeding."
+ },
+ "medi-35": {
+  "q": "Osteomalacia describes bone that is:",
+  "o": [
+   "Softened",
+   "Hardened",
+   "Inflamed",
+   "Infected"
+  ],
+  "c": "Suffixes",
+  "w": "-malacia means softening. Hardening is -sclerosis."
+ },
+ "medi-36": {
+  "q": "Which word means a tumor made of fatty tissue?",
+  "o": [
+   "Lipoma",
+   "Lymphoma",
+   "Myoma",
+   "Osteoma"
+  ],
+  "c": "Suffixes",
+  "w": "Lip/o means fat and -oma means tumor or mass. My/o is muscle."
+ },
+ "medi-37": {
+  "q": "Arteriosclerosis is best defined as:",
+  "o": [
+   "Hardening of the arteries",
+   "Narrowing of a valve",
+   "Inflammation of a vein",
+   "Rupture of an artery"
+  ],
+  "c": "Suffixes",
+  "w": "-sclerosis means hardening. Narrowing is -stenosis and rupture is -rrhexis."
+ }
+}

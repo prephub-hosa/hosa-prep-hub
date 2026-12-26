@@ -1,0 +1,420 @@
+{
+ "beha-00": {
+  "q": "For the past month, a student has had low mood, no interest in activities, poor sleep and trouble concentrating nearly every day. This best fits:",
+  "o": [
+   "Major depressive disorder",
+   "Bipolar I disorder",
+   "Normal sadness",
+   "Generalized anxiety disorder"
+  ],
+  "c": "Mood",
+  "w": "A major depressive episode needs at least two weeks of five or more symptoms, including low mood or loss of interest."
+ },
+ "beha-01": {
+  "q": "Which feature separates bipolar I disorder from major depression?",
+  "o": [
+   "A manic episode",
+   "Low mood",
+   "Poor sleep",
+   "Low energy"
+  ],
+  "c": "Mood",
+  "w": "At least one manic episode is required for bipolar I."
+ },
+ "beha-02": {
+  "q": "Sudden intense fear with a racing heart, sweating and a feeling of dying, peaking within minutes, is a:",
+  "o": [
+   "Panic attack",
+   "Delusion",
+   "Manic episode",
+   "Compulsion"
+  ],
+  "c": "Anxiety",
+  "w": "Panic attacks peak quickly. Repeated unexpected attacks with ongoing worry suggest panic disorder."
+ },
+ "beha-03": {
+  "q": "Hearing voices that nobody else hears is a:",
+  "o": [
+   "Hallucination",
+   "Delusion",
+   "Illusion",
+   "Phobia"
+  ],
+  "c": "Psychotic",
+  "w": "A hallucination is a perception with no stimulus. A delusion is a fixed false belief."
+ },
+ "beha-04": {
+  "q": "Which therapy helps people identify and change unhelpful thoughts and behaviors?",
+  "o": [
+   "Cognitive behavioral therapy",
+   "Electroconvulsive therapy",
+   "Art therapy",
+   "Hypnosis"
+  ],
+  "c": "Therapy",
+  "w": "CBT is structured, goal-focused and well supported by research."
+ },
+ "beha-05": {
+  "q": "A friend says they are thinking about ending their life. What is the best first response?",
+  "o": [
+   "Take it seriously, stay with them and get help",
+   "Promise to keep it secret",
+   "Tell them others have it worse",
+   "Change the subject"
+  ],
+  "c": "Safety",
+  "w": "Asking directly does not plant the idea. In the US, calling or texting 988 reaches a crisis line."
+ },
+ "beha-06": {
+  "q": "Needing more of a substance to get the same effect is called:",
+  "o": [
+   "Tolerance",
+   "Withdrawal",
+   "Relapse",
+   "Detoxification"
+  ],
+  "c": "Substance",
+  "w": "Withdrawal is the set of symptoms that appears when use stops."
+ },
+ "beha-07": {
+  "q": "Which neurotransmitter do SSRIs mainly affect?",
+  "o": [
+   "Serotonin",
+   "Dopamine",
+   "GABA",
+   "Glutamate"
+  ],
+  "c": "Neuro",
+  "w": "Selective serotonin reuptake inhibitors keep more serotonin available between nerve cells."
+ },
+ "beha-08": {
+  "q": "For a week, a patient has slept two hours a night, talked rapidly, spent recklessly and felt invincible. This describes:",
+  "o": [
+   "Mania",
+   "Depression",
+   "Panic disorder",
+   "Dysthymia"
+  ],
+  "c": "Mood",
+  "w": "Mania involves elevated or irritable mood with high energy for at least a week, or any length if hospitalization is needed."
+ },
+ "beha-09": {
+  "q": "Mild depression that lasts for at least two years in an adult is called:",
+  "o": [
+   "Persistent depressive disorder",
+   "Cyclothymic disorder",
+   "Adjustment disorder",
+   "Seasonal mania"
+  ],
+  "c": "Mood",
+  "w": "It was formerly called dysthymia. In children and teens the period is one year."
+ },
+ "beha-10": {
+  "q": "A patient's depression returns every winter and lifts every spring. A common treatment is:",
+  "o": [
+   "Light therapy",
+   "Exposure therapy",
+   "Antipsychotics",
+   "Fasting"
+  ],
+  "c": "Mood",
+  "w": "Seasonal patterns are linked to reduced daylight. Bright light in the morning often helps."
+ },
+ "beha-11": {
+  "q": "Loss of the ability to feel pleasure is called:",
+  "o": [
+   "Anhedonia",
+   "Apathy syndrome",
+   "Alogia",
+   "Akathisia"
+  ],
+  "c": "Mood",
+  "w": "Anhedonia is one of the two core symptoms of depression. Akathisia is restlessness."
+ },
+ "beha-12": {
+  "q": "Why are young people watched closely when they start an antidepressant?",
+  "o": [
+   "Suicidal thoughts can increase early in treatment",
+   "The drugs work within an hour",
+   "They always cause mania",
+   "They stop growth"
+  ],
+  "c": "Mood",
+  "w": "US antidepressants carry a boxed warning for people up to age 24."
+ },
+ "beha-13": {
+  "q": "Excessive worry about many things on most days for six months or more is:",
+  "o": [
+   "Generalized anxiety disorder",
+   "Panic disorder",
+   "Specific phobia",
+   "Agoraphobia"
+  ],
+  "c": "Anxiety",
+  "w": "The worry is broad and hard to control, not tied to one trigger."
+ },
+ "beha-14": {
+  "q": "A veteran has flashbacks, nightmares and avoids reminders of combat for more than a month. This suggests:",
+  "o": [
+   "Post-traumatic stress disorder",
+   "Acute stress disorder",
+   "Schizophrenia",
+   "Obsessive-compulsive disorder"
+  ],
+  "c": "Anxiety",
+  "w": "Acute stress disorder lasts from three days to one month after trauma. Beyond that, PTSD is considered."
+ },
+ "beha-15": {
+  "q": "A person washes their hands dozens of times to relieve a fear of germs. The washing is a:",
+  "o": [
+   "Compulsion",
+   "Obsession",
+   "Delusion",
+   "Phobia"
+  ],
+  "c": "Anxiety",
+  "w": "The intrusive fear is the obsession. The repeated act that relieves it is the compulsion."
+ },
+ "beha-16": {
+  "q": "Gradually facing a feared situation until the fear fades is:",
+  "o": [
+   "Exposure therapy",
+   "Free association",
+   "Aversion therapy",
+   "Dialysis"
+  ],
+  "c": "Anxiety",
+  "w": "Systematic desensitization pairs gradual exposure with relaxation."
+ },
+ "beha-17": {
+  "q": "Fear of situations where escape might be difficult, such as crowds or public transport, is:",
+  "o": [
+   "Agoraphobia",
+   "Acrophobia",
+   "Claustrophobia",
+   "Social anxiety disorder"
+  ],
+  "c": "Anxiety",
+  "w": "Acrophobia is fear of heights and claustrophobia is fear of enclosed spaces."
+ },
+ "beha-18": {
+  "q": "A patient firmly believes the government has implanted a chip in their tooth. This is a:",
+  "o": [
+   "Delusion",
+   "Hallucination",
+   "Compulsion",
+   "Flashback"
+  ],
+  "c": "Psychotic",
+  "w": "It is a fixed false belief held despite evidence against it."
+ },
+ "beha-19": {
+  "q": "Flat affect, little speech and social withdrawal are which type of schizophrenia symptoms?",
+  "o": [
+   "Negative",
+   "Positive",
+   "Manic",
+   "Somatic"
+  ],
+  "c": "Psychotic",
+  "w": "Negative symptoms are things taken away. Positive symptoms, such as hallucinations, are things added."
+ },
+ "beha-20": {
+  "q": "Long-term use of some antipsychotics can cause involuntary lip-smacking and tongue movements called:",
+  "o": [
+   "Tardive dyskinesia",
+   "Serotonin syndrome",
+   "Delirium tremens",
+   "Catatonia"
+  ],
+  "c": "Psychotic",
+  "w": "It can be permanent, so patients are screened regularly."
+ },
+ "beha-21": {
+  "q": "A patient taking clozapine needs regular blood tests because the drug can lower:",
+  "o": [
+   "White blood cells",
+   "Blood sugar",
+   "Red blood cells only",
+   "Calcium"
+  ],
+  "c": "Psychotic",
+  "w": "Clozapine can cause severe neutropenia, which raises the risk of infection."
+ },
+ "beha-22": {
+  "q": "Unstable relationships, fear of abandonment, impulsivity and self-harm are typical of:",
+  "o": [
+   "Borderline personality disorder",
+   "Schizoid personality disorder",
+   "Narcissistic personality disorder",
+   "Avoidant personality disorder"
+  ],
+  "c": "Personality",
+  "w": "Dialectical behavior therapy was developed for this condition."
+ },
+ "beha-23": {
+  "q": "A persistent disregard for the rights of others, without remorse, describes:",
+  "o": [
+   "Antisocial personality disorder",
+   "Avoidant personality disorder",
+   "Dependent personality disorder",
+   "Schizotypal personality disorder"
+  ],
+  "c": "Personality",
+  "w": "Antisocial here means against society's rules, not shy."
+ },
+ "beha-24": {
+  "q": "A grandiose sense of importance and a need for admiration describe:",
+  "o": [
+   "Narcissistic personality disorder",
+   "Paranoid personality disorder",
+   "Borderline personality disorder",
+   "Obsessive-compulsive personality disorder"
+  ],
+  "c": "Personality",
+  "w": "Low empathy is another key feature."
+ },
+ "beha-25": {
+  "q": "A patient who stopped heavy drinking two days ago is confused, shaking and seeing things. This medical emergency is:",
+  "o": [
+   "Delirium tremens",
+   "Korsakoff syndrome",
+   "Serotonin syndrome",
+   "Panic attack"
+  ],
+  "c": "Substance",
+  "w": "Severe alcohol withdrawal can be fatal and is treated with benzodiazepines."
+ },
+ "beha-26": {
+  "q": "Which medication is used to reduce opioid cravings and withdrawal?",
+  "o": [
+   "Buprenorphine",
+   "Disulfiram",
+   "Lithium",
+   "Haloperidol"
+  ],
+  "c": "Substance",
+  "w": "Buprenorphine partly activates opioid receptors. Disulfiram is used for alcohol."
+ },
+ "beha-27": {
+  "q": "Heavy alcohol use can cause Wernicke encephalopathy through a lack of:",
+  "o": [
+   "Thiamine (vitamin B1)",
+   "Vitamin C",
+   "Iron",
+   "Vitamin D"
+  ],
+  "c": "Substance",
+  "w": "Confusion, eye movement problems and unsteady walking are the classic signs."
+ },
+ "beha-28": {
+  "q": "Pinpoint pupils, slow breathing and unresponsiveness suggest an overdose of:",
+  "o": [
+   "Opioids",
+   "Stimulants",
+   "Cannabis",
+   "Caffeine"
+  ],
+  "c": "Substance",
+  "w": "Naloxone reverses it. Stimulants usually widen the pupils and speed the heart."
+ },
+ "beha-29": {
+  "q": "Schizophrenia's positive symptoms are most associated with excess activity of:",
+  "o": [
+   "Dopamine",
+   "GABA",
+   "Serotonin only",
+   "Acetylcholine"
+  ],
+  "c": "Neuro",
+  "w": "Most antipsychotics block dopamine D2 receptors."
+ },
+ "beha-30": {
+  "q": "A child is often inattentive, fidgety and impulsive both at home and at school. Which condition fits best?",
+  "o": [
+   "ADHD",
+   "Autism spectrum disorder",
+   "Conduct disorder",
+   "Tourette syndrome"
+  ],
+  "c": "Neuro",
+  "w": "Symptoms must appear before age 12 and in two or more settings."
+ },
+ "beha-31": {
+  "q": "Difficulty with social communication together with restricted, repetitive behaviors describes:",
+  "o": [
+   "Autism spectrum disorder",
+   "ADHD",
+   "Selective mutism",
+   "Separation anxiety disorder"
+  ],
+  "c": "Neuro",
+  "w": "Signs usually appear in early childhood, and support needs vary widely."
+ },
+ "beha-32": {
+  "q": "An older patient becomes confused over a few hours, with attention that comes and goes. This is most likely:",
+  "o": [
+   "Delirium",
+   "Alzheimer disease",
+   "Depression",
+   "Normal aging"
+  ],
+  "c": "Neuro",
+  "w": "Delirium is sudden and often reversible, with a cause such as infection. Dementia develops slowly."
+ },
+ "beha-33": {
+  "q": "An intense fear of gaining weight together with a significantly low body weight is typical of:",
+  "o": [
+   "Anorexia nervosa",
+   "Bulimia nervosa",
+   "Binge-eating disorder",
+   "Pica"
+  ],
+  "c": "Eating",
+  "w": "People with bulimia are often near or above typical weight."
+ },
+ "beha-34": {
+  "q": "Eating nonfood items such as dirt or paper for at least a month is:",
+  "o": [
+   "Pica",
+   "Rumination disorder",
+   "Bulimia nervosa",
+   "Polyphagia"
+  ],
+  "c": "Eating",
+  "w": "It can be associated with iron deficiency or pregnancy."
+ },
+ "beha-35": {
+  "q": "Electroconvulsive therapy is used mainly for:",
+  "o": [
+   "Severe depression that has not responded to other treatment",
+   "Mild test anxiety",
+   "Common phobias",
+   "Smoking cessation"
+  ],
+  "c": "Therapy",
+  "w": "It is done under general anesthesia. Short-term memory loss is the main side effect."
+ },
+ "beha-36": {
+  "q": "Which statement is an example of therapeutic communication?",
+  "o": [
+   "\"Tell me more about how you have been feeling.\"",
+   "\"Everything will be fine.\"",
+   "\"You should not feel that way.\"",
+   "\"Why did you do that?\""
+  ],
+  "c": "Therapy",
+  "w": "Open-ended prompts invite sharing. False reassurance and \"why\" questions can shut a person down."
+ },
+ "beha-37": {
+  "q": "A patient tells a therapist about a serious plan to harm a specific person. In many states the therapist must:",
+  "o": [
+   "Take steps to protect or warn that person",
+   "Keep it confidential in all cases",
+   "End treatment at once",
+   "Tell the news media"
+  ],
+  "c": "Safety",
+  "w": "The duty to protect comes from the Tarasoff case and is an exception to confidentiality."
+ }
+}

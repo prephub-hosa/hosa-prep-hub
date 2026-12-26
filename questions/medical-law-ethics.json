@@ -1,0 +1,420 @@
+{
+ "medi-00": {
+  "q": "Before surgery, who is responsible for explaining the risks and alternatives to the patient?",
+  "o": [
+   "The provider performing the procedure",
+   "The receptionist",
+   "The patient's family",
+   "The insurance company"
+  ],
+  "c": "Consent",
+  "w": "Informed consent is the provider's duty. Staff may witness the signature but do not replace the explanation."
+ },
+ "medi-01": {
+  "q": "A medical assistant looks up a neighbor's chart out of curiosity. This is:",
+  "o": [
+   "A HIPAA violation",
+   "Allowed because they work there",
+   "Allowed if nobody is told",
+   "Only a problem if it is printed"
+  ],
+  "c": "Privacy",
+  "w": "Access must be needed for the job. Looking without a work reason is a violation even if nothing is shared."
+ },
+ "medi-02": {
+  "q": "Restraining a competent patient against their will without a legal reason is:",
+  "o": [
+   "False imprisonment",
+   "Slander",
+   "Libel",
+   "Abandonment"
+  ],
+  "c": "Torts",
+  "w": "False imprisonment is unlawful restriction of a person's freedom."
+ },
+ "medi-03": {
+  "q": "Which ethical principle means \"do no harm\"?",
+  "o": [
+   "Nonmaleficence",
+   "Beneficence",
+   "Autonomy",
+   "Justice"
+  ],
+  "c": "Ethics",
+  "w": "Beneficence means doing good, autonomy is self-determination and justice is fairness."
+ },
+ "medi-04": {
+  "q": "Which is NOT one of the four elements needed to prove negligence?",
+  "o": [
+   "Intent to harm",
+   "Duty",
+   "Breach of duty",
+   "Damages"
+  ],
+  "c": "Negligence",
+  "w": "The four are duty, breach (dereliction), direct cause and damages. Intent is not needed."
+ },
+ "medi-05": {
+  "q": "An unconscious patient needs life-saving treatment and no family can be found. Treatment may proceed under:",
+  "o": [
+   "Implied consent",
+   "Expressed consent",
+   "Written consent",
+   "Power of attorney"
+  ],
+  "c": "Consent",
+  "w": "In an emergency the law presumes a reasonable person would agree to be saved."
+ },
+ "medi-06": {
+  "q": "A document naming someone to make medical decisions if the patient cannot is a:",
+  "o": [
+   "Durable power of attorney for health care",
+   "Last will and testament",
+   "Release of information",
+   "Living trust"
+  ],
+  "c": "Documents",
+  "w": "A living will states treatment wishes. A health care proxy or durable power of attorney names a person."
+ },
+ "medi-07": {
+  "q": "A nurse suspects a child is being abused. The nurse must:",
+  "o": [
+   "Report the suspicion to the authorities",
+   "Wait until there is proof",
+   "Ask the parents for permission",
+   "Tell only a coworker"
+  ],
+  "c": "Reporting",
+  "w": "Health workers are mandated reporters. Reasonable suspicion is enough, and good-faith reports are protected."
+ },
+ "medi-08": {
+  "q": "A health worker threatens to give an injection the patient has refused. Even without touching the patient, this may be:",
+  "o": [
+   "Assault",
+   "Battery",
+   "Libel",
+   "Malpractice"
+  ],
+  "c": "Torts",
+  "w": "Assault is causing fear of unwanted contact. Battery is the contact itself."
+ },
+ "medi-09": {
+  "q": "Drawing blood from a competent patient who clearly refused is:",
+  "o": [
+   "Battery",
+   "Assault only",
+   "Invasion of privacy",
+   "Slander"
+  ],
+  "c": "Torts",
+  "w": "Battery is touching without consent, even if it is meant to help."
+ },
+ "medi-10": {
+  "q": "A clinic worker tells friends a false story that damages a doctor's reputation. This spoken harm is:",
+  "o": [
+   "Slander",
+   "Libel",
+   "Fraud",
+   "Battery"
+  ],
+  "c": "Torts",
+  "w": "Slander is spoken and libel is written. Both are forms of defamation."
+ },
+ "medi-11": {
+  "q": "A false, damaging statement about a colleague posted online is best described as:",
+  "o": [
+   "Libel",
+   "Slander",
+   "Assault",
+   "Negligence"
+  ],
+  "c": "Torts",
+  "w": "Libel is defamation in a written or other fixed form."
+ },
+ "medi-12": {
+  "q": "A surgical sponge is left inside a patient. The rule that \"the thing speaks for itself\" is:",
+  "o": [
+   "Res ipsa loquitur",
+   "Respondeat superior",
+   "Stare decisis",
+   "Habeas corpus"
+  ],
+  "c": "Negligence",
+  "w": "The injury would not normally happen without negligence."
+ },
+ "medi-13": {
+  "q": "A clinic is sued because of its employee's mistake at work. The doctrine making the employer responsible is:",
+  "o": [
+   "Respondeat superior",
+   "Res ipsa loquitur",
+   "Res judicata",
+   "Quid pro quo"
+  ],
+  "c": "Negligence",
+  "w": "It means \"let the master answer\". Employers can be liable for acts within the scope of the job."
+ },
+ "medi-14": {
+  "q": "The standard of care is best defined as what:",
+  "o": [
+   "A reasonable professional with similar training would do",
+   "The best specialist in the country would do",
+   "The patient asks for",
+   "The insurance plan covers"
+  ],
+  "c": "Negligence",
+  "w": "It compares conduct with that of a reasonably careful peer in similar circumstances."
+ },
+ "medi-15": {
+  "q": "A provider stops treating a patient who still needs care, without notice or a substitute. This is:",
+  "o": [
+   "Abandonment",
+   "Assault",
+   "Arbitration",
+   "Triage"
+  ],
+  "c": "Negligence",
+  "w": "A provider must give reasonable notice and time to find another provider."
+ },
+ "medi-16": {
+  "q": "The time limit for filing a malpractice lawsuit is set by the:",
+  "o": [
+   "Statute of limitations",
+   "Good Samaritan law",
+   "Uniform Anatomical Gift Act",
+   "Patient Self-Determination Act"
+  ],
+  "c": "Negligence",
+  "w": "The period varies by state and may begin when the injury is discovered."
+ },
+ "medi-17": {
+  "q": "Which situation generally allows sharing health information without the patient's authorization?",
+  "o": [
+   "Sending records to a specialist treating the patient",
+   "Telling the patient's employer",
+   "Posting a case with the name on social media",
+   "Telling a reporter"
+  ],
+  "c": "Privacy",
+  "w": "HIPAA allows disclosure for treatment, payment and health care operations."
+ },
+ "medi-18": {
+  "q": "HIPAA's \"minimum necessary\" standard means staff should:",
+  "o": [
+   "Share only what is needed for the purpose",
+   "Never share any information",
+   "Share the entire chart each time",
+   "Share only by paper"
+  ],
+  "c": "Privacy",
+  "w": "It limits routine uses and disclosures. It does not apply to disclosures for treatment."
+ },
+ "medi-19": {
+  "q": "A caller says they are a patient's brother and asks for test results. The best response is to:",
+  "o": [
+   "Decline unless the patient has authorized it",
+   "Give the results",
+   "Give only the abnormal results",
+   "Ask the caller to guess"
+  ],
+  "c": "Privacy",
+  "w": "Family ties alone do not give access to a competent adult's results."
+ },
+ "medi-20": {
+  "q": "A nurse posts a photo from work. No name is given, but a patient's distinctive tattoo is visible. This is:",
+  "o": [
+   "A likely privacy violation",
+   "Fine because no name is shown",
+   "Fine if the account is private",
+   "Fine if deleted within a day"
+  ],
+  "c": "Privacy",
+  "w": "Any detail that could identify the patient can be protected health information."
+ },
+ "medi-21": {
+  "q": "Which patient can usually consent to their own treatment?",
+  "o": [
+   "A legally emancipated minor",
+   "A sedated adult",
+   "Any 12-year-old",
+   "An adult ruled incompetent by a court"
+  ],
+  "c": "Consent",
+  "w": "Emancipated minors are treated as adults for medical decisions in most states."
+ },
+ "medi-22": {
+  "q": "A patient rolls up a sleeve when told their blood pressure will be taken. This is:",
+  "o": [
+   "Implied consent",
+   "Informed written consent",
+   "Battery",
+   "A waiver of rights"
+  ],
+  "c": "Consent",
+  "w": "Actions can show agreement to a simple, low-risk procedure."
+ },
+ "medi-23": {
+  "q": "After signing a surgical consent form, a competent patient changes their mind. The patient:",
+  "o": [
+   "May withdraw consent at any time",
+   "Must go through with it",
+   "Needs a court order",
+   "Must get family approval"
+  ],
+  "c": "Consent",
+  "w": "Consent can be withdrawn at any point before the procedure starts, and usually during it if it is safe to stop."
+ },
+ "medi-24": {
+  "q": "A competent adult refuses a blood transfusion for religious reasons, knowing they may die. The provider should:",
+  "o": [
+   "Respect the refusal",
+   "Give it while the patient sleeps",
+   "Ask the family to override it",
+   "Call the police"
+  ],
+  "c": "Consent",
+  "w": "Autonomy gives competent adults the right to refuse even life-saving care."
+ },
+ "medi-25": {
+  "q": "A patient has a DNR order and stops breathing. Staff should:",
+  "o": [
+   "Not start CPR",
+   "Start CPR and then check",
+   "Call the family for permission",
+   "Give half the usual effort"
+  ],
+  "c": "Documents",
+  "w": "DNR means do not resuscitate. Comfort care and other treatment continue."
+ },
+ "medi-26": {
+  "q": "Which federal law requires hospitals to tell patients about advance directives?",
+  "o": [
+   "Patient Self-Determination Act",
+   "EMTALA",
+   "OSHA",
+   "Stark Law"
+  ],
+  "c": "Documents",
+  "w": "It applies to facilities that receive Medicare or Medicaid funds."
+ },
+ "medi-27": {
+  "q": "A mistake in a paper chart should be corrected by:",
+  "o": [
+   "Drawing one line through it, then initialing and dating",
+   "Erasing it",
+   "Covering it with correction fluid",
+   "Removing the page"
+  ],
+  "c": "Documents",
+  "w": "The original entry must stay readable, because the chart is a legal record."
+ },
+ "medi-28": {
+  "q": "In a lawsuit, care that was not charted is usually treated as:",
+  "o": [
+   "Care that was not done",
+   "Care that was done well",
+   "Confidential",
+   "The patient's fault"
+  ],
+  "c": "Documents",
+  "w": "\"If it was not documented, it was not done\" is a common courtroom assumption."
+ },
+ "medi-29": {
+  "q": "EMTALA requires hospital emergency departments to:",
+  "o": [
+   "Screen and stabilize patients regardless of ability to pay",
+   "Treat only insured patients",
+   "Give free care for a year",
+   "Accept only ambulance arrivals"
+  ],
+  "c": "Regulation",
+  "w": "It prevents \"patient dumping\" by hospitals that take part in Medicare."
+ },
+ "medi-30": {
+  "q": "A Good Samaritan law generally protects someone who:",
+  "o": [
+   "Gives reasonable emergency aid without expecting payment",
+   "Works a paid hospital shift",
+   "Acts with gross negligence",
+   "Refuses to help"
+  ],
+  "c": "Regulation",
+  "w": "Protection applies to good-faith help at the scene, not to paid duty or reckless acts."
+ },
+ "medi-31": {
+  "q": "Billing Medicare for a service that was never provided is:",
+  "o": [
+   "Fraud",
+   "A clerical courtesy",
+   "Negligence only",
+   "Defamation"
+  ],
+  "c": "Regulation",
+  "w": "Knowingly submitting false claims breaks federal law, including the False Claims Act."
+ },
+ "medi-32": {
+  "q": "Which agency sets and enforces workplace safety rules such as the Bloodborne Pathogens Standard?",
+  "o": [
+   "OSHA",
+   "FDA",
+   "CDC",
+   "CMS"
+  ],
+  "c": "Regulation",
+  "w": "OSHA enforces workplace safety. The CDC issues recommendations but does not enforce them."
+ },
+ "medi-33": {
+  "q": "A person practices nursing after their license has expired. The main issue is:",
+  "o": [
+   "Practicing without a valid license",
+   "A HIPAA violation",
+   "Breach of contract by the patient",
+   "Libel"
+  ],
+  "c": "Regulation",
+  "w": "Licensure is required by state law, and practicing without it can be a crime."
+ },
+ "medi-34": {
+  "q": "Two patients need the only ICU bed. Deciding fairly, by medical need, reflects:",
+  "o": [
+   "Justice",
+   "Autonomy",
+   "Fidelity",
+   "Veracity"
+  ],
+  "c": "Ethics",
+  "w": "Justice is the fair distribution of care and resources. Veracity is truthfulness."
+ },
+ "medi-35": {
+  "q": "A nurse tells a patient the truth about a medication error. This shows:",
+  "o": [
+   "Veracity",
+   "Paternalism",
+   "Justice",
+   "Confidentiality"
+  ],
+  "c": "Ethics",
+  "w": "Veracity is the duty to be honest with patients."
+ },
+ "medi-36": {
+  "q": "Overriding a competent patient's choice \"for their own good\" is called:",
+  "o": [
+   "Paternalism",
+   "Beneficence",
+   "Fidelity",
+   "Advocacy"
+  ],
+  "c": "Ethics",
+  "w": "It conflicts with autonomy, even when the intention is kind."
+ },
+ "medi-37": {
+  "q": "A health worker's scope of practice is mainly defined by:",
+  "o": [
+   "State law and licensing boards",
+   "The patient's preference",
+   "A coworker's opinion",
+   "The worker's confidence"
+  ],
+  "c": "Ethics",
+  "w": "Working outside the scope is illegal even if the worker knows how to do the task."
+ }
+}
